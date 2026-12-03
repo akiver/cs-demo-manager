@@ -8,5 +8,10 @@ export function getCfgFolderLocation() {
 export function defineCfgFolderLocation(cfgFolderPath?: string) {
   // This env variable tells CS to save user's config (keybindings, video...) in the specified folder.
   // It allows us to not override user's config when starting CS from the application.
-  process.env.USRLOCALCSGO = cfgFolderPath ?? getCfgFolderLocation();
+  // Env variables are case-sensitive on Linux and each game reads a different name:
+  // - CS:GO reads the hardcoded name "USRLOCALCSGO"
+  // - CS2 reads "USRLOCAL" + the game folder name it was started with, which is lowercase ("csgo")
+  const folderPath = cfgFolderPath ?? getCfgFolderLocation();
+  process.env.USRLOCALCSGO = folderPath;
+  process.env.USRLOCALcsgo = folderPath;
 }
