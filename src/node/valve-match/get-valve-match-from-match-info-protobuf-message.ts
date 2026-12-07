@@ -183,6 +183,11 @@ export function getValveMatchFromMatchInfoProtobufMesssage(matchInfoMessage: CDa
 
     const { accountIds } = lastRoundReservation;
     for (const [playerIndex, steamId3] of accountIds.entries()) {
+      // accountIds has a fixed length of 10, so some slots may be empty (0) when it's not a 5v5 match
+      if (steamId3 === 0) {
+        continue;
+      }
+
       const startMatchTeamNumber = getPlayerStartedTeamNumber(accountIds, steamId3);
       const steamId64 = steamId3ToSteamId64(steamId3);
       const player: ValvePlayer = {
