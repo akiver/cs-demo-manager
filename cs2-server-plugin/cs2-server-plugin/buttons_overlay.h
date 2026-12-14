@@ -10,9 +10,6 @@ bool IsButtonsOverlayVisible();
 // Takes an InputBitMask_t value.
 void SetButtonsOverlayPressedButtons(uint64_t buttons);
 
-// Speed of the spectated player, in units per second.
-void SetButtonsOverlaySpeed(float speed);
-
 // Moves the panel's right middle point to these fractions of the display size, clamped to [0, 1], so it keeps its
 // place when the resolution changes.
 void SetButtonsOverlayPosition(float fractionX, float fractionY);

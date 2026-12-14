@@ -11,7 +11,6 @@ struct ButtonsPanelLayout {
 
 struct ButtonsPanelState {
     uint64_t buttons;  // InputBitMask_t value.
-    float speed;       // Spectated player's speed in units per second.
     // Position of the panel's right middle point as fractions of the display size.
     float fractionX;
     float fractionY;

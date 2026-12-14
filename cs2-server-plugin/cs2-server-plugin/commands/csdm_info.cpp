@@ -7,6 +7,7 @@
 #include "playback_overlay.h"
 #include "player_controllers.h"
 #include "player_names.h"
+#include "player_speed.h"
 #include "plugin.h"
 #include "sequences.h"
 #include "user_commands.h"
@@ -30,6 +31,7 @@ CON_COMMAND(csdm_info, "Prints CS:DM plugin info") {
     LogNetMessagesState();
     LogUserCommandsState();
     LogButtonsOverlayTargetState();
+    LogPlayerSpeedState();
     LogPlayerControllersState();
     LogReplacedPlayerNamesState();
     LogVoiceActivityState();

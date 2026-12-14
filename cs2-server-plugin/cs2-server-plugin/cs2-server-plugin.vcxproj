@@ -188,6 +188,8 @@ del *.pdb</Command>
     <ClInclude Include="buttons_overlay.h" />
     <ClInclude Include="buttons_overlay_target.h" />
     <ClInclude Include="ui\buttons_panel.h" />
+    <ClInclude Include="speed_overlay.h" />
+    <ClInclude Include="ui\speed_panel.h" />
     <ClInclude Include="clock.h" />
     <ClInclude Include="maths.h" />
     <ClInclude Include="ui\overlay_palette.h" />
@@ -209,6 +211,7 @@ del *.pdb</Command>
     <ClInclude Include="ui\playback_round_timeline.h" />
     <ClInclude Include="ui\playback_toolbar.h" />
     <ClInclude Include="player_slots.h" />
+    <ClInclude Include="player_speed.h" />
     <ClInclude Include="player_voices.h" />
     <ClInclude Include="player_names.h" />
     <ClInclude Include="voice_activity.h" />
@@ -251,6 +254,8 @@ del *.pdb</Command>
     <ClCompile Include="buttons_overlay.cpp" />
     <ClCompile Include="buttons_overlay_target.cpp" />
     <ClCompile Include="ui\buttons_panel.cpp" />
+    <ClCompile Include="speed_overlay.cpp" />
+    <ClCompile Include="ui\speed_panel.cpp" />
     <ClCompile Include="playback_overlay.cpp" />
     <ClCompile Include="playback_overlay_windows.cpp" />
     <ClCompile Include="playback_seek.cpp" />
@@ -269,6 +274,7 @@ del *.pdb</Command>
     <ClCompile Include="ui\playback_match_timeline.cpp" />
     <ClCompile Include="ui\playback_round_timeline.cpp" />
     <ClCompile Include="ui\playback_toolbar.cpp" />
+    <ClCompile Include="player_speed.cpp" />
     <ClCompile Include="player_voices.cpp" />
     <ClCompile Include="player_names.cpp" />
     <ClCompile Include="voice_activity.cpp" />
@@ -288,6 +294,7 @@ del *.pdb</Command>
     <ClCompile Include="overlay_positions.cpp" />
     <ClCompile Include="cvars\csdm_buttons_overlay_pos.cpp" />
     <ClCompile Include="cvars\csdm_playback_overlay_pos.cpp" />
+    <ClCompile Include="cvars\csdm_speed_overlay_pos.cpp" />
     <ClCompile Include="cvars\csdm_voice_indicator_pos.cpp" />
     <ClCompile Include="commands\csdm_info.cpp" />
     <ClCompile Include="commands\csdm_dump_net_messages.cpp" />
@@ -319,6 +326,8 @@ del *.pdb</Command>
     <ClCompile Include="commands\csdm_unlock_player.cpp" />
     <ClCompile Include="commands\csdm_cameras.cpp" />
     <ClCompile Include="cvars\csdm_buttons_overlay.cpp" />
+    <ClCompile Include="cvars\csdm_speed_overlay.cpp" />
+    <ClCompile Include="cvars\csdm_speed_overlay_graph.cpp" />
     <ClCompile Include="cvars\csdm_match_timeline.cpp" />
     <ClCompile Include="cvars\csdm_round_timeline.cpp" />
     <ClCompile Include="cvars\csdm_round_timeline_spectated_only.cpp" />

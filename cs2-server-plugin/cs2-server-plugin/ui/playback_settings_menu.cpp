@@ -30,6 +30,27 @@ void DrawSettingsMenu(const PlaybackPanelState& state, PlaybackPanelActions& act
         if (ImGui::Checkbox("Pressed keys", &isButtonsOverlayVisible)) {
             AddAction(actions, MakeAction(PLAYBACK_ACTION_TOGGLE_BUTTONS_OVERLAY));
         }
+        bool isSpeedOverlayVisible = state.isSpeedOverlayVisible;
+        if (ImGui::Checkbox("Speed", &isSpeedOverlayVisible)) {
+            AddAction(actions, MakeAction(PLAYBACK_ACTION_TOGGLE_SPEED_OVERLAY));
+        }
+        if (ImGui::IsItemHovered()) {
+            SetPanelTooltip(state, "Show the speed of the spectated player, the panel can be moved by dragging it");
+        }
+        ImGui::Indent();
+        ImGui::BeginDisabled(!state.isSpeedOverlayVisible);
+        bool isSpeedGraphVisible = state.isSpeedGraphVisible;
+        if (ImGui::Checkbox("Speed graph", &isSpeedGraphVisible)) {
+            AddAction(actions, MakeAction(PLAYBACK_ACTION_TOGGLE_SPEED_GRAPH));
+        }
+        ImGui::EndDisabled();
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
+            SetPanelTooltip(state,
+                            "Plot the speed over the last seconds under it. The dashed line is the speed under which "
+                            "moving doesn't make the weapon less accurate, a cross is a kill of the player when the "
+                            "demo has been analyzed");
+        }
+        ImGui::Unindent();
         bool isMatchTimelineVisible = state.isMatchTimelineVisible;
         if (ImGui::Checkbox("Match timeline", &isMatchTimelineVisible)) {
             AddAction(actions, MakeAction(PLAYBACK_ACTION_TOGGLE_MATCH_TIMELINE));

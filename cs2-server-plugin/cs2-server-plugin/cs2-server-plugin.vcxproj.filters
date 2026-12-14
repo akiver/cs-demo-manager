@@ -138,6 +138,15 @@
     <ClInclude Include="ui\voice_indicator_panel.h">
       <Filter>Header Files\ui</Filter>
     </ClInclude>
+    <ClInclude Include="speed_overlay.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ui\speed_panel.h">
+      <Filter>Header Files\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="player_speed.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="ui\overlay_toasts.h">
       <Filter>Header Files\ui</Filter>
     </ClInclude>
@@ -275,6 +284,15 @@
     <ClCompile Include="ui\voice_indicator_panel.cpp">
       <Filter>Source Files\ui</Filter>
     </ClCompile>
+    <ClCompile Include="speed_overlay.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\speed_panel.cpp">
+      <Filter>Source Files\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="player_speed.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="ui\overlay_toasts.cpp">
       <Filter>Source Files\ui</Filter>
     </ClCompile>
@@ -318,6 +336,15 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="cvars\csdm_voice_indicator_pos.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="cvars\csdm_speed_overlay.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="cvars\csdm_speed_overlay_graph.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="cvars\csdm_speed_overlay_pos.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="overlay_positions.cpp">

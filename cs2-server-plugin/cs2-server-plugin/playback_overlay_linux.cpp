@@ -13,6 +13,7 @@
 #include "playback_overlay.h"
 #include "playback_overlay_state.h"
 #include "plugin.h"
+#include "speed_overlay.h"
 #include "voice_indicator.h"
 #include "websocket.h"
 
@@ -96,6 +97,8 @@ void PushPanelState() {
     state.speed = playbackSpeed;
     state.isXrayEnabled = isXrayEnabled;
     state.isButtonsOverlayVisible = IsButtonsOverlayVisible();
+    state.isSpeedOverlayVisible = IsSpeedOverlayVisible();
+    state.isSpeedGraphVisible = IsSpeedOverlayGraphVisible();
     state.isVoiceIndicatorVisible = IsVoiceIndicatorVisible();
     state.isMatchTimelineVisible = isMatchTimelineVisible;
     state.isRoundTimelineVisible = isRoundTimelineVisible;

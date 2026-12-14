@@ -13,6 +13,8 @@ struct PlaybackPanelState {
     float speed;
     bool isXrayEnabled;
     bool isButtonsOverlayVisible;
+    bool isSpeedOverlayVisible;
+    bool isSpeedGraphVisible;
     bool isVoiceIndicatorVisible;
     bool isMatchTimelineVisible;
     bool isRoundTimelineVisible;

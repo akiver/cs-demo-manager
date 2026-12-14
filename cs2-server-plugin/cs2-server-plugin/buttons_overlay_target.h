@@ -2,8 +2,8 @@
 
 #include <cstdint>
 
-// Called every frame with the current demo tick: points the buttons overlay at the spectated player.
-void UpdateButtonsOverlayTarget(int tick);
+// Points the buttons overlay at the spectated player. Called every frame.
+void UpdateButtonsOverlayTarget();
 
 // Shows `buttons` when `playerSlot` is the one the overlay points at.
 void OnPlayerButtonsChanged(int playerSlot, uint64_t buttons);

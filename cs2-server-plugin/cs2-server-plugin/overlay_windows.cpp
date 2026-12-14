@@ -19,6 +19,7 @@
 #include "overlay.h"
 #include "playback_overlay.h"
 #include "plugin.h"
+#include "speed_overlay.h"
 #include "ui/overlay_font.h"
 #include "ui/overlay_toasts.h"
 #include "ui/playback_panel.h"
@@ -477,6 +478,7 @@ static void BuildOverlayFrame() {
 
     ImVec2 displaySize = ImGui::GetIO().DisplaySize;
     ButtonsOverlayDrawFrame(displaySize.x, displaySize.y);
+    SpeedOverlayDrawFrame();
     PlaybackOverlayDrawFrame();
     VoiceIndicatorDrawFrame();
     ImVec2 playbackPanelPosition;
@@ -906,6 +908,7 @@ void InstallOverlay() {
 
 void RemoveOverlay() {
     SetButtonsOverlayVisible(false);
+    SetSpeedOverlayVisible(false);
     SetPlaybackPanelVisible(false);
     SetVoiceIndicatorVisible(false);
     ButtonsOverlayCancelDrag();
@@ -925,7 +928,8 @@ void RemoveOverlay() {
 }
 
 bool IsAnyPanelVisible() {
-    return IsButtonsOverlayVisible() || IsPlaybackPanelVisible() || IsVoiceIndicatorDrawn() || HasOverlayToasts();
+    return IsButtonsOverlayVisible() || IsSpeedOverlayVisible() || IsPlaybackPanelVisible() ||
+           IsVoiceIndicatorDrawn() || HasOverlayToasts();
 }
 
 void ShowOverlayToast(const char* text) { QueueOverlayToast(text); }

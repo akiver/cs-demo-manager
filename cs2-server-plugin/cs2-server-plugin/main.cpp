@@ -20,6 +20,7 @@
 #include "playback_overlay.h"
 #include "player_controllers.h"
 #include "player_names.h"
+#include "player_speed.h"
 #include "player_voices.h"
 #include "plugin.h"
 #include "sequences.h"
@@ -246,6 +247,7 @@ void NewFrameStageNotify(void* thisptr, ClientFrameStage_t stage) {
         ResetUserCommandsState();
         ResetSpectatedPlayer();
         ResetButtonsOverlayTarget();
+        ResetPlayerSpeedState();
         ResetPlayerVoicesState();
         ResetReplacedPlayerNames();
         ResetPlaybackSpectatedPlayer();
@@ -261,7 +263,8 @@ void NewFrameStageNotify(void* thisptr, ClientFrameStage_t stage) {
     }
 
     RefreshSpectatedPlayer();
-    UpdateButtonsOverlayTarget(newTick);
+    UpdateButtonsOverlayTarget();
+    UpdatePlayerSpeedState(newTick);
     UpdatePlayerVoicesState();
     UpdatePlaybackSpectatedPlayer();
     UpdatePlaybackPlayerLock(newTick);

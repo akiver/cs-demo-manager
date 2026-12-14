@@ -11,6 +11,7 @@
 #include "playback_overlay.h"
 #include "plugin.h"
 #include "sdl.h"
+#include "speed_overlay.h"
 #include "ui/playback_controls.h"
 #include "voice_indicator.h"
 
@@ -513,11 +514,13 @@ void InstallOverlay() {
             return;
         }
 
-        if (!ButtonsOverlayConnectLayer(layerLib) || !PlaybackOverlayConnectLayer(layerLib) ||
-            !VoiceIndicatorConnectLayer(layerLib) || !ConnectLayerInput(layerLib)) {
+        if (!ButtonsOverlayConnectLayer(layerLib) || !SpeedOverlayConnectLayer(layerLib) ||
+            !PlaybackOverlayConnectLayer(layerLib) || !VoiceIndicatorConnectLayer(layerLib) ||
+            !ConnectLayerInput(layerLib)) {
             Log("Overlay: the Vulkan layer loaded in the game doesn't export what the plugin expects, it is probably "
                 "not the one shipped with this version, nothing will be drawn");
             ButtonsOverlayDisconnectLayer();
+            SpeedOverlayDisconnectLayer();
             PlaybackOverlayDisconnectLayer();
             VoiceIndicatorDisconnectLayer();
             DisconnectLayerInput();
@@ -544,6 +547,7 @@ void InstallOverlay() {
 
 void RemoveOverlay() {
     SetButtonsOverlayVisible(false);
+    SetSpeedOverlayVisible(false);
     SetPlaybackPanelVisible(false);
     SetVoiceIndicatorVisible(false);
     RemoveSdlEventFilter();
@@ -553,6 +557,7 @@ void RemoveOverlay() {
     }
 
     ButtonsOverlayDisconnectLayer();
+    SpeedOverlayDisconnectLayer();
     PlaybackOverlayDisconnectLayer();
     VoiceIndicatorDisconnectLayer();
     DisconnectLayerInput();
@@ -565,4 +570,6 @@ void RemoveOverlay() {
     layerLib = NULL;
 }
 
-bool IsAnyPanelVisible() { return IsButtonsOverlayVisible() || IsPlaybackPanelVisible() || IsVoiceIndicatorDrawn(); }
+bool IsAnyPanelVisible() {
+    return IsButtonsOverlayVisible() || IsSpeedOverlayVisible() || IsPlaybackPanelVisible() || IsVoiceIndicatorDrawn();
+}

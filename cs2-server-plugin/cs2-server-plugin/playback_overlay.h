@@ -74,6 +74,9 @@ void SetPlaybackTimeline(const PlaybackTimeline& timeline);
 // Loads the file containing the timeline data the app wrote to <demoPath>.timeline.json when the demo has been
 // analyzed, for the seek bar of the panel.
 void LoadPlaybackTimelineFile(const std::string& demoPath);
+// Writes the ticks from `firstTick` to `lastTick` at which the player killed someone else, according to the timeline.
+// Returns how many were written, `maxCount` at most. There are none when the demo hasn't been analyzed by the app.
+int GetPlaybackKillTicks(uint64_t killerSteamId, int firstTick, int lastTick, int* ticks, int maxCount);
 // Logs the round time the timeline file gives the round clock.
 void LogPlaybackRoundClockState();
 

@@ -22,7 +22,14 @@ class ISchemaSystem;
     X(TEAM_NUM, "CBaseEntity", "m_iTeamNum", true)                                              \
     X(PAWN_IS_ALIVE, "CCSPlayerController", "m_bPawnIsAlive", true)                             \
     X(GAME_SCENE_NODE, "CBaseEntity", "m_pGameSceneNode", true)                                 \
-    X(SCENE_NODE_ABS_ORIGIN, "CGameSceneNode", "m_vecAbsOrigin", true)
+    X(SCENE_NODE_ABS_ORIGIN, "CGameSceneNode", "m_vecAbsOrigin", true)                          \
+    X(ENTITY_ABS_VELOCITY, "CBaseEntity", "m_vecAbsVelocity", true)                             \
+    X(ENTITY_SUBCLASS_ID, "CBaseEntity", "m_nSubclassID", true)                                 \
+    X(PAWN_WEAPON_SERVICES, "CBasePlayerPawn", "m_pWeaponServices", true)                       \
+    X(ACTIVE_WEAPON, "CPlayer_WeaponServices", "m_hActiveWeapon", true)                         \
+    X(WEAPON_MODE, "CCSWeaponBase", "m_weaponMode", true)                                       \
+    X(WEAPON_MAX_SPEED, "CCSWeaponBaseVData", "m_flMaxSpeed", true)                             \
+    X(WEAPON_INACCURACY_MOVE, "CCSWeaponBaseVData", "m_flInaccuracyMove", true)
 
 enum SchemaFieldId {
 #define SCHEMA_FIELD_ID(id, className, fieldName, isOptional) FIELD_##id,

@@ -15,6 +15,7 @@
 #include "player_controllers.h"
 #include "player_voices.h"
 #include "plugin.h"
+#include "speed_overlay.h"
 #include "voice_indicator.h"
 
 std::atomic<bool> isPlaybackPanelVisible{false};
@@ -186,6 +187,29 @@ void SetPlaybackTimeline(const PlaybackTimeline& timeline) {
     PushTimeline();
 }
 
+int GetPlaybackKillTicks(uint64_t killerSteamId, int firstTick, int lastTick, int* ticks, int maxCount) {
+    // Bots have no SteamID, so their kills can't be told apart.
+    if (killerSteamId == 0) {
+        return 0;
+    }
+
+    std::lock_guard<std::mutex> lock(timelineMutex);
+    int count = 0;
+    for (const TimelineKill& kill : playbackTimeline.kills) {
+        if (count >= maxCount) {
+            break;
+        }
+
+        if (kill.killerSteamId == killerSteamId && kill.victimSteamId != killerSteamId && kill.tick >= firstTick &&
+            kill.tick <= lastTick) {
+            ticks[count] = kill.tick;
+            count++;
+        }
+    }
+
+    return count;
+}
+
 void SetPlaybackDemoChecksum(const std::string& checksum) {
     std::lock_guard<std::mutex> lock(demoPathMutex);
     playbackDemoChecksum = checksum;
@@ -246,6 +270,15 @@ void ApplyPlaybackAction(const PlaybackAction& action) {
 
         case PLAYBACK_ACTION_TOGGLE_BUTTONS_OVERLAY:
             QueueEngineCommand(IsButtonsOverlayVisible() ? "csdm_buttons_overlay 0" : "csdm_buttons_overlay 1");
+            break;
+
+        case PLAYBACK_ACTION_TOGGLE_SPEED_OVERLAY:
+            QueueEngineCommand(IsSpeedOverlayVisible() ? "csdm_speed_overlay 0" : "csdm_speed_overlay 1");
+            break;
+
+        case PLAYBACK_ACTION_TOGGLE_SPEED_GRAPH:
+            QueueEngineCommand(IsSpeedOverlayGraphVisible() ? "csdm_speed_overlay_graph 0"
+                                                            : "csdm_speed_overlay_graph 1");
             break;
 
         case PLAYBACK_ACTION_TOGGLE_VOICE_INDICATOR:

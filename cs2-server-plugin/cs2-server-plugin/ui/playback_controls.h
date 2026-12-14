@@ -38,6 +38,11 @@ constexpr float buttonsOverlayDefaultFractionY = 0.5f;
 constexpr float voiceIndicatorDefaultFractionX = 0.02f;
 constexpr float voiceIndicatorDefaultFractionY = 0.5f;
 
+// The speed panel is placed by its bottom center. The default puts it in the middle of the lower part of the screen,
+// above the game's own HUD.
+constexpr float speedOverlayDefaultFractionX = 0.5f;
+constexpr float speedOverlayDefaultFractionY = 0.85f;
+
 // Seconds without mouse activity before the playback panel hides, 0 to keep it shown, which is the default.
 constexpr float playbackPanelDefaultAutoHideDelay = 0.f;
 // What the auto-hide checkbox of the settings menu turns on, and the range of its slider.
@@ -97,6 +102,8 @@ struct OverlayPlaybackState {
     float speed;
     bool isXrayEnabled;
     bool isButtonsOverlayVisible;
+    bool isSpeedOverlayVisible;
+    bool isSpeedGraphVisible;
     bool isVoiceIndicatorVisible;
     bool isMatchTimelineVisible;
     bool isRoundTimelineVisible;
@@ -214,6 +221,8 @@ enum PlaybackActionType {
     PLAYBACK_ACTION_SET_SPEED,
     PLAYBACK_ACTION_TOGGLE_XRAY,
     PLAYBACK_ACTION_TOGGLE_BUTTONS_OVERLAY,
+    PLAYBACK_ACTION_TOGGLE_SPEED_OVERLAY,
+    PLAYBACK_ACTION_TOGGLE_SPEED_GRAPH,
     PLAYBACK_ACTION_TOGGLE_VOICE_INDICATOR,
     PLAYBACK_ACTION_TOGGLE_MATCH_TIMELINE,
     PLAYBACK_ACTION_TOGGLE_ROUND_TIMELINE,

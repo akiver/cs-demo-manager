@@ -16,7 +16,6 @@
 
 static std::atomic<bool> isOverlayVisible{false};
 static std::atomic<uint64_t> pressedButtons{0};
-static std::atomic<float> spectatedPlayerSpeed{0.f};
 
 // The panel's right middle point as fractions of the display size.
 static std::atomic<float> panelFractionX{buttonsOverlayDefaultFractionX};
@@ -136,7 +135,6 @@ void ButtonsOverlayDrawFrame(float width, float height) {
     if (isOverlayVisible && isPlaybackActive) {
         ButtonsPanelState state = {};
         state.buttons = pressedButtons;
-        state.speed = spectatedPlayerSpeed;
         state.fractionX = panelFractionX;
         state.fractionY = panelFractionY;
         state.isHighlighted = IsPanelHighlighted();
@@ -156,8 +154,6 @@ bool IsButtonsOverlayVisible() { return isOverlayVisible; }
 
 void SetButtonsOverlayPressedButtons(uint64_t buttons) { pressedButtons = buttons; }
 
-void SetButtonsOverlaySpeed(float speed) { spectatedPlayerSpeed = speed; }
-
 void SetButtonsOverlayPosition(float fractionX, float fractionY) {
     panelFractionX = ClampToRange(fractionX, 0.f, 1.f);
     panelFractionY = ClampToRange(fractionY, 0.f, 1.f);
@@ -176,7 +172,6 @@ void GetButtonsOverlayPosition(float* fractionX, float* fractionY) {
 
 typedef void (*OverlaySetVisibleFn)(int isVisible);
 typedef void (*OverlaySetPressedButtonsFn)(uint64_t buttons);
-typedef void (*OverlaySetSpeedFn)(float speed);
 typedef void (*OverlaySetPositionFn)(float fractionX, float fractionY);
 typedef void (*OverlaySetHighlightedFn)(int isHighlighted);
 typedef int (*OverlayGetPanelRectFn)(float* x, float* y, float* width, float* height, float* displayWidth,
@@ -184,7 +179,6 @@ typedef int (*OverlayGetPanelRectFn)(float* x, float* y, float* width, float* he
 
 static OverlaySetVisibleFn layerSetVisible = NULL;
 static OverlaySetPressedButtonsFn layerSetPressedButtons = NULL;
-static OverlaySetSpeedFn layerSetSpeed = NULL;
 static OverlaySetPositionFn layerSetPosition = NULL;
 static OverlaySetHighlightedFn layerSetHighlighted = NULL;
 static OverlayGetPanelRectFn layerGetPanelRect = NULL;
@@ -193,7 +187,6 @@ static OverlayGetPanelRectFn layerGetPanelRect = NULL;
 // the same on both platforms.
 static std::atomic<bool> isOverlayVisible{false};
 static std::atomic<uint64_t> pressedButtons{0};
-static std::atomic<float> spectatedPlayerSpeed{0.f};
 // The panel's right middle point as fractions of the display size.
 static std::atomic<float> panelFractionX{buttonsOverlayDefaultFractionX};
 static std::atomic<float> panelFractionY{buttonsOverlayDefaultFractionY};
@@ -313,19 +306,17 @@ static void PushVisibilityToLayer() {
 bool ButtonsOverlayConnectLayer(void* layerLib) {
     layerSetVisible = (OverlaySetVisibleFn)dlsym(layerLib, "CsdmOverlaySetVisible");
     layerSetPressedButtons = (OverlaySetPressedButtonsFn)dlsym(layerLib, "CsdmOverlaySetPressedButtons");
-    layerSetSpeed = (OverlaySetSpeedFn)dlsym(layerLib, "CsdmOverlaySetSpeed");
     layerSetPosition = (OverlaySetPositionFn)dlsym(layerLib, "CsdmOverlaySetPosition");
     layerSetHighlighted = (OverlaySetHighlightedFn)dlsym(layerLib, "CsdmOverlaySetHighlighted");
     layerGetPanelRect = (OverlayGetPanelRectFn)dlsym(layerLib, "CsdmOverlayGetPanelRect");
-    if (layerSetVisible == NULL || layerSetPressedButtons == NULL || layerSetSpeed == NULL ||
-        layerSetPosition == NULL || layerSetHighlighted == NULL || layerGetPanelRect == NULL) {
+    if (layerSetVisible == NULL || layerSetPressedButtons == NULL || layerSetPosition == NULL ||
+        layerSetHighlighted == NULL || layerGetPanelRect == NULL) {
         return false;
     }
 
     // The layer starts hidden and empty, so replay everything set before it was connected.
     PushPanelPositionToLayer();
     layerSetPressedButtons(pressedButtons);
-    layerSetSpeed(spectatedPlayerSpeed);
     PushVisibilityToLayer();
 
     return true;
@@ -337,7 +328,6 @@ void ButtonsOverlayDisconnectLayer() {
     }
     layerSetVisible = NULL;
     layerSetPressedButtons = NULL;
-    layerSetSpeed = NULL;
     layerSetPosition = NULL;
     layerSetHighlighted = NULL;
     layerGetPanelRect = NULL;
@@ -354,13 +344,6 @@ void SetButtonsOverlayPressedButtons(uint64_t buttons) {
     pressedButtons = buttons;
     if (layerSetPressedButtons != NULL) {
         layerSetPressedButtons(buttons);
-    }
-}
-
-void SetButtonsOverlaySpeed(float speed) {
-    spectatedPlayerSpeed = speed;
-    if (layerSetSpeed != NULL) {
-        layerSetSpeed(speed);
     }
 }
 

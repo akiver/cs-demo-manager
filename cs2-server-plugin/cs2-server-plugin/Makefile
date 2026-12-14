@@ -50,6 +50,7 @@ SRC_FILES = main.cpp \
 			overlay_linux.cpp \
 			buttons_overlay.cpp \
 			buttons_overlay_target.cpp \
+			speed_overlay.cpp \
 			playback_overlay.cpp \
 			playback_overlay_linux.cpp \
 			playback_seek.cpp \
@@ -58,6 +59,7 @@ SRC_FILES = main.cpp \
 			playback_timeline_file.cpp \
 			playback_cameras.cpp \
 			convars.cpp \
+			player_speed.cpp \
 			player_voices.cpp \
 			player_names.cpp \
 			voice_activity.cpp \
@@ -103,6 +105,9 @@ SRC_FILES = main.cpp \
 			./commands/csdm_cameras.cpp \
 			./cvars/csdm_buttons_overlay.cpp \
 			./cvars/csdm_buttons_overlay_pos.cpp \
+			./cvars/csdm_speed_overlay.cpp \
+			./cvars/csdm_speed_overlay_graph.cpp \
+			./cvars/csdm_speed_overlay_pos.cpp \
 			./cvars/csdm_playback_overlay_pos.cpp \
 			./cvars/csdm_voice_indicator.cpp \
 			./cvars/csdm_voice_indicator_pos.cpp \
@@ -144,6 +149,7 @@ VULKAN_LAYER_SRC_FILES = ./vulkan-layer/vulkan_layer.cpp \
 						 ./vulkan-layer/log.cpp \
 						 ./ui/overlay_font.cpp \
 						 ./ui/buttons_panel.cpp \
+						 ./ui/speed_panel.cpp \
 						 ./ui/playback_panel.cpp \
 						 ./ui/playback_widgets.cpp \
 						 ./ui/playback_state.cpp \

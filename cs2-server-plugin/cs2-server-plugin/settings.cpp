@@ -10,25 +10,24 @@
 #include "overlay.h"
 #include "playback_overlay.h"
 #include "plugin.h"
+#include "speed_overlay.h"
 #include "voice_indicator.h"
 
 using nlohmann::json;
 using std::string;
 
 // The keys are the names of the convars and commands that change the settings.
-static const char* const booleanConvarNames[] = {"csdm_buttons_overlay",
-                                                 "csdm_voice_indicator",
-                                                 "csdm_match_timeline",
-                                                 "csdm_round_timeline",
-                                                 "csdm_round_timeline_spectated_only",
-                                                 "csdm_follow_killer",
-                                                 "csdm_overlay_tooltips"};
+static const char* const booleanConvarNames[] = {
+    "csdm_buttons_overlay", "csdm_speed_overlay",  "csdm_speed_overlay_graph",           "csdm_voice_indicator",
+    "csdm_match_timeline",  "csdm_round_timeline", "csdm_round_timeline_spectated_only", "csdm_follow_killer",
+    "csdm_overlay_tooltips"};
 static const char* const floatConvarNames[] = {"csdm_overlay_background_opacity", "csdm_overlay_scale",
                                                "csdm_playback_overlay_auto_hide_delay"};
 static const char* const intConvarNames[] = {"csdm_playback_skip_seconds"};
 // The panel positions, stored as [x, y] arrays.
 constexpr const char* buttonsOverlayPositionKey = "csdm_buttons_overlay_pos";
 constexpr const char* playbackPanelPositionKey = "csdm_playback_overlay_pos";
+constexpr const char* speedOverlayPositionKey = "csdm_speed_overlay_pos";
 constexpr const char* voiceIndicatorPositionKey = "csdm_voice_indicator_pos";
 
 // Dragging a panel moves it every frame, checking every so often writes the file a few times per drag at most.
@@ -41,6 +40,8 @@ static string GetSettingsFilePath() { return gameDirectory + "/csgo/cfg/csdm_set
 static json GetSettings() {
     json settings;
     settings["csdm_buttons_overlay"] = IsButtonsOverlayVisible();
+    settings["csdm_speed_overlay"] = IsSpeedOverlayVisible();
+    settings["csdm_speed_overlay_graph"] = IsSpeedOverlayGraphVisible();
     settings["csdm_voice_indicator"] = IsVoiceIndicatorVisible();
     settings["csdm_match_timeline"] = IsPlaybackMatchTimelineVisible();
     settings["csdm_round_timeline"] = IsPlaybackRoundTimelineVisible();
@@ -59,6 +60,8 @@ static json GetSettings() {
     settings[buttonsOverlayPositionKey] = {x, y};
     GetPlaybackPanelPosition(&x, &y);
     settings[playbackPanelPositionKey] = {x, y};
+    GetSpeedOverlayPosition(&x, &y);
+    settings[speedOverlayPositionKey] = {x, y};
     GetVoiceIndicatorPosition(&x, &y);
     settings[voiceIndicatorPositionKey] = {x, y};
 
@@ -107,7 +110,8 @@ static void ApplySettings(const json& settings) {
         WriteConVarInt(convar, it->get<int32_t>());
     }
 
-    for (const char* key : {buttonsOverlayPositionKey, playbackPanelPositionKey, voiceIndicatorPositionKey}) {
+    for (const char* key :
+         {buttonsOverlayPositionKey, playbackPanelPositionKey, speedOverlayPositionKey, voiceIndicatorPositionKey}) {
         float x = 0.f;
         float y = 0.f;
         if (!ReadPosition(settings, key, &x, &y)) {

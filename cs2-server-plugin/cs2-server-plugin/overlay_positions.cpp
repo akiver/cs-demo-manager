@@ -5,6 +5,7 @@
 #include "buttons_overlay.h"
 #include "convars.h"
 #include "playback_overlay.h"
+#include "speed_overlay.h"
 #include "voice_indicator.h"
 
 // Under a tenth of a pixel on a 1000 pixels wide display. A panel kept on screen by the drawing code ends up a rounding
@@ -13,6 +14,7 @@ constexpr float positionTolerance = 0.0001f;
 
 static CachedConVar buttonsOverlayPositionConVar = {"csdm_buttons_overlay_pos"};
 static CachedConVar playbackPanelPositionConVar = {"csdm_playback_overlay_pos"};
+static CachedConVar speedOverlayPositionConVar = {"csdm_speed_overlay_pos"};
 static CachedConVar voiceIndicatorPositionConVar = {"csdm_voice_indicator_pos"};
 static bool isMirroring = false;
 
@@ -38,6 +40,8 @@ void UpdateOverlayPositionConVars() {
     MirrorPosition(buttonsOverlayPositionConVar, x, y);
     GetPlaybackPanelPosition(&x, &y);
     MirrorPosition(playbackPanelPositionConVar, x, y);
+    GetSpeedOverlayPosition(&x, &y);
+    MirrorPosition(speedOverlayPositionConVar, x, y);
     GetVoiceIndicatorPosition(&x, &y);
     MirrorPosition(voiceIndicatorPositionConVar, x, y);
 }

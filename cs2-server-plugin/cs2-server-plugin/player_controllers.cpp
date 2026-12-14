@@ -1,5 +1,6 @@
 #include "player_controllers.h"
 
+#include <cmath>
 #include <cstring>
 
 #include "entity2/entityidentity.h"
@@ -9,6 +10,14 @@
 #include "schema.h"
 
 #define PLAYER_CONTROLLER_DESIGNER_NAME "cs_player_controller"
+#define WEAPON_DESIGNER_NAME_PREFIX "weapon_"
+
+// A weapon has two firing modes, each with its own values. The second one is its scope or its silencer.
+constexpr int WEAPON_MODE_COUNT = 2;
+// Moving only makes a weapon less accurate above this share of its max speed.
+constexpr float ACCURATE_SPEED_RATIO = 0.34f;
+// No weapon lets a player run this fast, so a larger value means what was read isn't a weapon's max speed.
+constexpr float MAX_WEAPON_SPEED = 300.f;
 
 // Resolving the spectated player walks the controllers with a syscall per step, too costly for every frame. It runs
 // every few frames and the overlays read the cached result, so they keep showing the previous player for up to this
@@ -268,15 +277,112 @@ static CEntityIdentity* FindPawnOfController(uint8_t* entitySystem, const CEntit
     return NULL;
 }
 
-bool GetPlayerPawnPosition(int controllerEntityIndex, uint64_t steamId, PawnPosition* position) {
+static CEntityIdentity* FindActiveWeapon(uint8_t* entitySystem, const CEntityIdentity* pawn) {
+    int weaponServicesOffset = GetSchemaOffset(FIELD_PAWN_WEAPON_SERVICES);
+    int activeWeaponOffset = GetSchemaOffset(FIELD_ACTIVE_WEAPON);
+    if (weaponServicesOffset == -1 || activeWeaponOffset == -1) {
+        return NULL;
+    }
+
+    uint8_t** member = (uint8_t**)((uint8_t*)pawn->m_pInstance + weaponServicesOffset);
+    if (!IsReadableMemory(member, sizeof(void*))) {
+        return NULL;
+    }
+
+    const uint8_t* weaponServices = *member;
+    if (!IsPlausiblePointer(weaponServices) ||
+        !IsReadableMemory(weaponServices + activeWeaponOffset, sizeof(CEntityHandle))) {
+        return NULL;
+    }
+
+    CEntityHandle weaponHandle = *(const CEntityHandle*)(weaponServices + activeWeaponOffset);
+    if (!weaponHandle.IsValid()) {
+        return NULL;
+    }
+
+    CEntityIdentity* weapon = GetEntityIdentity(entitySystem, weaponHandle.GetEntryIndex());
+    if (weapon == NULL) {
+        return NULL;
+    }
+
+    // The fields read from the entity are those of a weapon, so an entity of another class is left alone.
+    const char* designerName = weapon->GetClassname();
+    size_t prefixLength = strlen(WEAPON_DESIGNER_NAME_PREFIX);
+    if (!IsReadableMemory(designerName, prefixLength) ||
+        strncmp(designerName, WEAPON_DESIGNER_NAME_PREFIX, prefixLength) != 0) {
+        return NULL;
+    }
+
+    return weapon;
+}
+
+// The values every weapon of a kind shares, which the game calls its VData. The schema has no field for the pointer,
+// which an entity keeps right after its subclass id, the hash of the name of those values.
+static const uint8_t* GetWeaponData(const CEntityIdentity* weapon) {
+    int subclassIdOffset = GetSchemaOffset(FIELD_ENTITY_SUBCLASS_ID);
+    if (subclassIdOffset == -1) {
+        return NULL;
+    }
+
+    // The id is 4 bytes long and the pointer is aligned.
+    int weaponDataOffset = (subclassIdOffset + (int)sizeof(uint32_t) + 7) & ~7;
+    const uint8_t* const* member = (const uint8_t* const*)((const uint8_t*)weapon->m_pInstance + weaponDataOffset);
+    if (!IsReadableMemory(member, sizeof(void*))) {
+        return NULL;
+    }
+
+    return IsPlausiblePointer(*member) ? *member : NULL;
+}
+
+static float ReadAccurateSpeed(uint8_t* entitySystem, const CEntityIdentity* pawn) {
+    int weaponModeOffset = GetSchemaOffset(FIELD_WEAPON_MODE);
+    int maxSpeedOffset = GetSchemaOffset(FIELD_WEAPON_MAX_SPEED);
+    int inaccuracyMoveOffset = GetSchemaOffset(FIELD_WEAPON_INACCURACY_MOVE);
+    if (weaponModeOffset == -1 || maxSpeedOffset == -1 || inaccuracyMoveOffset == -1) {
+        return 0.f;
+    }
+
+    CEntityIdentity* weapon = FindActiveWeapon(entitySystem, pawn);
+    if (weapon == NULL) {
+        return 0.f;
+    }
+
+    const int32_t* weaponMode = (const int32_t*)((const uint8_t*)weapon->m_pInstance + weaponModeOffset);
+    if (!IsReadableMemory(weaponMode, sizeof(int32_t)) || *weaponMode < 0 || *weaponMode >= WEAPON_MODE_COUNT) {
+        return 0.f;
+    }
+
+    const uint8_t* weaponData = GetWeaponData(weapon);
+    if (weaponData == NULL) {
+        return 0.f;
+    }
+
+    const float* maxSpeeds = (const float*)(weaponData + maxSpeedOffset);
+    const float* moveInaccuracies = (const float*)(weaponData + inaccuracyMoveOffset);
+    if (!IsReadableMemory(maxSpeeds, sizeof(float) * WEAPON_MODE_COUNT) ||
+        !IsReadableMemory(moveInaccuracies, sizeof(float) * WEAPON_MODE_COUNT)) {
+        return 0.f;
+    }
+
+    // The checks are negated so that a NaN fails them. Moving doesn't make a knife or a grenade less accurate, so they
+    // have no such speed.
+    float maxSpeed = maxSpeeds[*weaponMode];
+    if (!(moveInaccuracies[*weaponMode] > 0.f) || !(maxSpeed > 0.f) || !(maxSpeed <= MAX_WEAPON_SPEED)) {
+        return 0.f;
+    }
+
+    return maxSpeed * ACCURATE_SPEED_RATIO;
+}
+
+bool GetPlayerPawnMovement(int controllerEntityIndex, uint64_t steamId, bool readAccurateSpeed,
+                           PawnMovement* movement) {
     uint8_t* entitySystem = GetEntitySystem();
     if (entitySystem == NULL || !ResolveSchemaFields()) {
         return false;
     }
 
-    int sceneNodeOffset = GetSchemaOffset(FIELD_GAME_SCENE_NODE);
-    int originOffset = GetSchemaOffset(FIELD_SCENE_NODE_ABS_ORIGIN);
-    if (sceneNodeOffset == -1 || originOffset == -1) {
+    int velocityOffset = GetSchemaOffset(FIELD_ENTITY_ABS_VELOCITY);
+    if (velocityOffset == -1) {
         return false;
     }
 
@@ -285,29 +391,32 @@ bool GetPlayerPawnPosition(int controllerEntityIndex, uint64_t steamId, PawnPosi
         return false;
     }
 
+    movement->speed = 0.f;
+    movement->accurateSpeed = 0.f;
+    // A dead player doesn't move, whatever velocity their pawn was left with.
+    if (!ReadIsAlive(controller)) {
+        return true;
+    }
+
     CEntityIdentity* pawn = FindPawnOfController(entitySystem, controller);
     if (pawn == NULL) {
         return false;
     }
 
-    uint8_t** member = (uint8_t**)((uint8_t*)pawn->m_pInstance + sceneNodeOffset);
-    if (!IsReadableMemory(member, sizeof(void*))) {
+    const float* velocity = (const float*)((const uint8_t*)pawn->m_pInstance + velocityOffset);
+    if (!IsReadableMemory(velocity, sizeof(float) * 2)) {
         return false;
     }
 
-    const uint8_t* sceneNode = *member;
-    if (!IsPlausiblePointer(sceneNode)) {
+    float speed = sqrtf(velocity[0] * velocity[0] + velocity[1] * velocity[1]);
+    if (!std::isfinite(speed)) {
         return false;
     }
 
-    const float* origin = (const float*)(sceneNode + originOffset);
-    if (!IsReadableMemory(origin, sizeof(float) * 3)) {
-        return false;
+    movement->speed = speed;
+    if (readAccurateSpeed) {
+        movement->accurateSpeed = ReadAccurateSpeed(entitySystem, pawn);
     }
-
-    position->x = origin[0];
-    position->y = origin[1];
-    position->z = origin[2];
 
     return true;
 }

@@ -15,6 +15,7 @@
 #include "../ui/overlay_font.h"
 #include "../ui/overlay_toasts.h"
 #include "../ui/playback_panel.h"
+#include "../ui/speed_panel.h"
 #include "../ui/voice_indicator_panel.h"
 #include "imgui.h"
 #include "imgui_impl_vulkan.h"
@@ -26,7 +27,6 @@ static std::atomic<bool> hasGameDirectory{false};
 // State pushed by the plugin, read by the render thread at every frame.
 static std::atomic<bool> isOverlayVisible{false};
 static std::atomic<uint64_t> pressedButtons{0};
-static std::atomic<float> spectatedPlayerSpeed{0.f};
 // The buttons panel's right middle point as fractions of the display size.
 static std::atomic<float> panelFractionX{buttonsOverlayDefaultFractionX};
 static std::atomic<float> panelFractionY{buttonsOverlayDefaultFractionY};
@@ -56,6 +56,8 @@ static std::atomic<bool> isPlaybackInProgress{false};
 static std::atomic<float> playbackSpeed{1.f};
 static std::atomic<bool> isPlaybackXrayEnabled{true};
 static std::atomic<bool> playbackButtonsOverlayVisible{false};
+static std::atomic<bool> playbackSpeedOverlayVisible{false};
+static std::atomic<bool> playbackSpeedGraphVisible{false};
 static std::atomic<bool> playbackVoiceIndicatorVisible{false};
 static std::atomic<bool> playbackMatchTimelineVisible{true};
 static std::atomic<bool> playbackRoundTimelineVisible{true};
@@ -73,6 +75,11 @@ static std::atomic<int> playbackSequenceStartTick{-1};
 static std::atomic<bool> playbackAppConnected{false};
 static std::atomic<int> playbackRoundDurationSeconds{0};
 static std::atomic<int> playbackBombTimerSeconds{0};
+// Speed panel state.
+static std::atomic<bool> isSpeedPanelVisible{false};
+static std::atomic<bool> isSpeedGraphVisible{false};
+static std::atomic<float> spectatedPlayerSpeed{0.f};
+static std::atomic<float> spectatedPlayerAccurateSpeed{0.f};
 // Voice indicator state. The player list doesn't fit in an atomic, so a mutex guards it.
 static std::atomic<bool> isVoiceIndicatorVisible{false};
 static std::mutex voiceIndicatorMutex;
@@ -259,7 +266,8 @@ static std::chrono::steady_clock::time_point previousFrameTime;
 static bool hasPreviousFrameTime = false;
 
 bool IsOverlayVisible() {
-    return (isOverlayVisible && isPlaybackInProgress) || isPlaybackPanelVisible || isVoiceIndicatorVisible;
+    return ((isOverlayVisible || isSpeedPanelVisible) && isPlaybackInProgress) || isPlaybackPanelVisible ||
+           isVoiceIndicatorVisible;
 }
 
 // ImGui resolves its Vulkan functions through this, from the chain below the layer, so its own calls don't come back
@@ -630,7 +638,6 @@ static void BuildFrame(const SwapchainInfo& info) {
     if (isOverlayVisible && isPlaybackInProgress) {
         ButtonsPanelState state = {};
         state.buttons = pressedButtons;
-        state.speed = spectatedPlayerSpeed;
         state.fractionX = panelFractionX;
         state.fractionY = panelFractionY;
         state.isHighlighted = isPanelHighlighted;
@@ -650,6 +657,14 @@ static void BuildFrame(const SwapchainInfo& info) {
         panelRectWidth = 0.f;
     }
 
+    if (isSpeedPanelVisible && isPlaybackInProgress) {
+        SpeedPanelState state = {};
+        state.speed = spectatedPlayerSpeed;
+        state.isGraphVisible = isSpeedGraphVisible;
+        state.accurateSpeed = spectatedPlayerAccurateSpeed;
+        DrawSpeedPanel(state, backgroundOpacity, overlayScale);
+    }
+
     if (isPlaybackPanelVisible) {
         PlaybackPanelState state = {};
         state.isPlaying = isPlaybackInProgress;
@@ -659,6 +674,8 @@ static void BuildFrame(const SwapchainInfo& info) {
         state.speed = playbackSpeed;
         state.isXrayEnabled = isPlaybackXrayEnabled;
         state.isButtonsOverlayVisible = playbackButtonsOverlayVisible;
+        state.isSpeedOverlayVisible = playbackSpeedOverlayVisible;
+        state.isSpeedGraphVisible = playbackSpeedGraphVisible;
         state.isVoiceIndicatorVisible = playbackVoiceIndicatorVisible;
         state.isMatchTimelineVisible = playbackMatchTimelineVisible;
         state.isRoundTimelineVisible = playbackRoundTimelineVisible;
@@ -1257,8 +1274,6 @@ CSDM_LAYER_EXPORT void CsdmOverlaySetDrawnInCaptures(int isDrawn) { arePanelsDra
 
 CSDM_LAYER_EXPORT void CsdmOverlaySetPressedButtons(uint64_t buttons) { pressedButtons = buttons; }
 
-CSDM_LAYER_EXPORT void CsdmOverlaySetSpeed(float speed) { spectatedPlayerSpeed = speed; }
-
 CSDM_LAYER_EXPORT void CsdmOverlaySetPosition(float fractionX, float fractionY) {
     panelFractionX = fractionX;
     panelFractionY = fractionY;
@@ -1302,6 +1317,35 @@ CSDM_LAYER_EXPORT int CsdmOverlayGetPlaybackPosition(float* fractionX, float* fr
     return 1;
 }
 
+CSDM_LAYER_EXPORT void CsdmOverlaySetSpeedPanel(int isVisible, int isGraphVisible, float speed, float accurateSpeed) {
+    isSpeedPanelVisible = isVisible != 0;
+    isSpeedGraphVisible = isGraphVisible != 0;
+    spectatedPlayerSpeed = speed;
+    spectatedPlayerAccurateSpeed = accurateSpeed;
+}
+
+CSDM_LAYER_EXPORT void CsdmOverlayAddSpeedSamples(float speed, int count) { AddSpeedPanelSamples(speed, count); }
+
+CSDM_LAYER_EXPORT void CsdmOverlayMarkSpeedSampleKill(int ticksAgo) { MarkSpeedPanelSampleKill(ticksAgo); }
+
+CSDM_LAYER_EXPORT void CsdmOverlayClearSpeedSamples() { ClearSpeedPanelSamples(); }
+
+// ImGui owns the speed panel position since the user drags it with ImGui, so these two go to the panel directly.
+CSDM_LAYER_EXPORT void CsdmOverlaySetSpeedPanelPosition(float fractionX, float fractionY) {
+    MoveSpeedPanelTo(fractionX, fractionY);
+}
+
+// Gives the plugin the panel's bottom center as a fraction of the display size.
+CSDM_LAYER_EXPORT int CsdmOverlayGetSpeedPanelPosition(float* fractionX, float* fractionY) {
+    if (fractionX == NULL || fractionY == NULL) {
+        return 0;
+    }
+
+    GetSpeedPanelPlacement(fractionX, fractionY);
+
+    return 1;
+}
+
 CSDM_LAYER_EXPORT void CsdmOverlaySetVoiceIndicatorPosition(float fractionX, float fractionY) {
     MoveVoiceIndicatorPanelTo(fractionX, fractionY);
 }
@@ -1328,6 +1372,8 @@ CSDM_LAYER_EXPORT void CsdmOverlaySetPlaybackState(const OverlayPlaybackState* s
     playbackSpeed = state->speed;
     isPlaybackXrayEnabled = state->isXrayEnabled;
     playbackButtonsOverlayVisible = state->isButtonsOverlayVisible;
+    playbackSpeedOverlayVisible = state->isSpeedOverlayVisible;
+    playbackSpeedGraphVisible = state->isSpeedGraphVisible;
     playbackVoiceIndicatorVisible = state->isVoiceIndicatorVisible;
     playbackMatchTimelineVisible = state->isMatchTimelineVisible;
     playbackRoundTimelineVisible = state->isRoundTimelineVisible;

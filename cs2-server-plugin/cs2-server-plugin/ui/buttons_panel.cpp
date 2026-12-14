@@ -1,7 +1,5 @@
 #include "buttons_panel.h"
 
-#include <cstdio>
-
 #include "maths.h"
 #include "overlay_palette.h"
 
@@ -63,24 +61,6 @@ static void DrawMouse(ImDrawList* drawList, ImVec2 position, ImVec2 size, bool i
                       rounding, ImDrawFlags_RoundCornersTop, 2.f * scale);
 }
 
-static void DrawSpeed(ImDrawList* drawList, ImVec2 position, ImVec2 size, float speed, float scale) {
-    char value[16];
-    snprintf(value, sizeof(value), "%d", (int)(speed + 0.5f));
-    const char* unit = " u/s";
-
-    ImFont* font = ImGui::GetFont();
-    float valueFontSize = ImGui::GetFontSize() * scale * 1.4f;
-    float unitFontSize = ImGui::GetFontSize() * scale;
-    ImVec2 valueSize = font->CalcTextSizeA(valueFontSize, FLT_MAX, 0.f, value);
-    ImVec2 unitSize = font->CalcTextSizeA(unitFontSize, FLT_MAX, 0.f, unit);
-
-    float valueLeft = position.x + (size.x - valueSize.x - unitSize.x) * 0.5f;
-    float valueTop = position.y + (size.y - valueSize.y) * 0.5f;
-    drawList->AddText(font, valueFontSize, ImVec2(valueLeft, valueTop), textColor, value);
-    drawList->AddText(font, unitFontSize, ImVec2(valueLeft + valueSize.x, valueTop + valueSize.y - unitSize.y),
-                      overlayMutedTextColor.ToU32(), unit);
-}
-
 ButtonsPanelLayout DrawButtonsPanel(const ButtonsPanelState& state, ImVec2 displaySize) {
     ButtonsPanelLayout layout = {};
     if (displaySize.x <= 0.f || displaySize.y <= 0.f) {
@@ -99,8 +79,7 @@ ButtonsPanelLayout DrawButtonsPanel(const ButtonsPanelState& state, ImVec2 displ
     float keyboardWidth = wideKeyWidth + spacing + keySize * 3 + spacing * 2;
     float mouseWidth = keySize * 1.7f;
     float contentWidth = keyboardWidth + spacing * 3 + mouseWidth;
-    float speedHeight = keySize * 0.7f;
-    float contentHeight = keySize * 3 + spacing * 3 + speedHeight;
+    float contentHeight = keySize * 3 + spacing * 2;
     ImVec2 panelSize = ImVec2(contentWidth + padding * 2, contentHeight + padding * 2);
 
     ImVec2 panelPosition =
@@ -153,9 +132,6 @@ ButtonsPanelLayout DrawButtonsPanel(const ButtonsPanelState& state, ImVec2 displ
               (state.buttons & BUTTON_ATTACK) != 0, (state.buttons & BUTTON_ATTACK2) != 0, scale);
     DrawKey(drawList, ImVec2(mouseLeft, bottomTop), ImVec2(mouseWidth, keySize), "JUMP",
             (state.buttons & BUTTON_JUMP) != 0, scale);
-
-    DrawSpeed(drawList, ImVec2(left, bottomTop + keySize + spacing), ImVec2(contentWidth, speedHeight), state.speed,
-              scale);
 
     layout.position = panelPosition;
     layout.size = panelSize;
