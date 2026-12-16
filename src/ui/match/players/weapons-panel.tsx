@@ -1,11 +1,11 @@
 import React, { type ReactNode } from 'react';
 import { Trans } from '@lingui/react/macro';
-import type { WeaponName } from 'csdm/common/types/counter-strike';
+import { GrenadeName, WeaponName } from 'csdm/common/types/counter-strike';
 import { Panel, PanelTitle } from 'csdm/ui/components/panel';
 import type { Match } from 'csdm/common/types/match';
 import type { MatchPlayer } from 'csdm/common/types/match-player';
 import type { Kill } from 'csdm/common/types/kill';
-import { roundNumber } from 'csdm/common/math/round-number';
+import { roundNumberPercentage } from 'csdm/common/math/round-number-percentage';
 
 function Value({ children }: { children: ReactNode }) {
   return <span className="selectable text-right">{children}</span>;
@@ -14,51 +14,70 @@ function Value({ children }: { children: ReactNode }) {
 type WeaponStats = {
   weaponName: WeaponName;
   shotCount: number;
-  hitCount: number;
-  accuracy: number;
+  // Null for weapons that don't fire bullets.
+  hitCount: number | null;
+  accuracy: number | null;
   killCount: number;
   damageCount: number;
   headshotPercentage: number;
 };
 
+function isGrenade(weaponName: WeaponName) {
+  const grenadeNames: string[] = Object.values(GrenadeName);
+
+  return grenadeNames.includes(weaponName);
+}
+
+function firesBullets(weaponName: WeaponName) {
+  return !isGrenade(weaponName) && weaponName !== WeaponName.Bomb && weaponName !== WeaponName.World;
+}
+
 function buildWeaponsStats(match: Match, player: MatchPlayer, kills: Kill[]): WeaponStats[] {
-  const stats: WeaponStats[] = [];
+  const shots = match.shots.filter((shot) => shot.playerSteamId === player.steamId);
+  const damages = match.damages.filter((damage) => {
+    return damage.attackerSteamId === player.steamId && damage.victimSteamId !== player.steamId;
+  });
 
-  for (const kill of kills) {
-    const weaponName = kill.weaponName;
-    const hasStats = stats.some((weaponStats) => weaponStats.weaponName === weaponName);
-    if (!hasStats) {
-      const shotCount = match.shots.filter((shot) => {
-        return shot.weaponName === weaponName && shot.playerSteamId === player.steamId;
-      }).length;
-      const damages = match.damages.filter((damage) => {
-        return damage.weaponName === weaponName && damage.attackerSteamId === player.steamId;
-      });
-      const hitCount = damages.length;
-      const damageCount = damages.reduce((total, damage) => total + damage.healthDamage, 0);
-      const weaponKills = kills.filter((kill) => {
-        return kill.weaponName === weaponName;
-      });
-      const headshotKillCount = weaponKills.filter((kill) => {
-        return kill.isHeadshot;
-      }).length;
-      const killCount = weaponKills.length;
-      const accuracy = shotCount === 0 ? 0 : roundNumber((hitCount / shotCount) * 100);
-      const headshotPercentage = killCount === 0 ? 0 : roundNumber((headshotKillCount / killCount) * 100);
-
-      stats.push({
-        weaponName,
-        shotCount,
-        hitCount,
-        killCount,
-        damageCount,
-        accuracy,
-        headshotPercentage,
-      });
+  const weaponNames = new Set<WeaponName>();
+  for (const event of [...kills, ...damages]) {
+    weaponNames.add(event.weaponName);
+  }
+  for (const shot of shots) {
+    if (!isGrenade(shot.weaponName)) {
+      weaponNames.add(shot.weaponName);
     }
   }
 
-  return stats.sort((dataA, dataB) => dataB.killCount - dataA.killCount);
+  const stats: WeaponStats[] = [];
+  for (const weaponName of weaponNames) {
+    const shotCount = shots.filter((shot) => shot.weaponName === weaponName).length;
+    const weaponDamages = damages.filter((damage) => damage.weaponName === weaponName);
+    const damageCount = weaponDamages.reduce((total, damage) => total + damage.healthDamage, 0);
+    const weaponKills = kills.filter((kill) => kill.weaponName === weaponName);
+    const headshotKillCount = weaponKills.filter((kill) => kill.isHeadshot).length;
+    const killCount = weaponKills.length;
+    const headshotPercentage = roundNumberPercentage(headshotKillCount / killCount);
+    let hitCount: number | null = null;
+    let accuracy: number | null = null;
+    if (firesBullets(weaponName)) {
+      hitCount = weaponDamages.length;
+      accuracy = shotCount === 0 ? 0 : roundNumberPercentage(hitCount / shotCount);
+    }
+
+    stats.push({
+      weaponName,
+      shotCount,
+      hitCount,
+      killCount,
+      damageCount,
+      accuracy,
+      headshotPercentage,
+    });
+  }
+
+  return stats.sort((dataA, dataB) => {
+    return dataB.killCount - dataA.killCount || dataB.damageCount - dataA.damageCount;
+  });
 }
 
 type Props = {
@@ -110,8 +129,8 @@ export function WeaponsPanel({ match, player, kills }: Props) {
             <Value>{stat.headshotPercentage}</Value>
             <Value>{stat.damageCount}</Value>
             <Value>{stat.shotCount}</Value>
-            <Value>{stat.hitCount}</Value>
-            <Value>{`${stat.accuracy}%`}</Value>
+            <Value>{stat.hitCount ?? '-'}</Value>
+            <Value>{stat.accuracy === null ? '-' : `${stat.accuracy}%`}</Value>
           </div>
         );
       })}
