@@ -1,3 +1,8 @@
 {
-  "recommendations": ["bradlc.vscode-tailwindcss", "VoidZero.vite-plus-extension-pack", "ms-vscode.cpptools"]
+  "recommendations": [
+    "bradlc.vscode-tailwindcss",
+    "VoidZero.vite-plus-extension-pack",
+    "ms-vscode.cpptools",
+    "dnut.rewrap-revived"
+  ]
 }
