@@ -126,7 +126,7 @@ export function WeaponsPanel({ match, player, kills }: Props) {
           <div className="grid grid-cols-7 gap-8" key={stat.weaponName}>
             <span className="selectable">{stat.weaponName}</span>
             <Value>{stat.killCount}</Value>
-            <Value>{stat.headshotPercentage}</Value>
+            <Value>{`${stat.headshotPercentage}%`}</Value>
             <Value>{stat.damageCount}</Value>
             <Value>{stat.shotCount}</Value>
             <Value>{stat.hitCount ?? '-'}</Value>
