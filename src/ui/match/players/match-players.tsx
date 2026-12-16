@@ -19,6 +19,7 @@ import { ObjectivesPanel } from 'csdm/ui/components/panels/objectives-panel';
 import { WeaponsPanel } from './weapons-panel';
 import { UtilitiesPanel } from './utilities-panel';
 import { ClutchesPanel } from './clutches-panel';
+import { SpraysSection } from './sprays-section';
 import { PlayerActionBar } from './player-action-bar';
 import { HltvRating2Panel } from 'csdm/ui/components/panels/hltv-rating-2-panel';
 import { AverageKillsPerRoundPanel } from 'csdm/ui/components/panels/average-kills-per-round-panel';
@@ -127,6 +128,7 @@ export function MatchPlayers() {
               />
             </div>
           </div>
+          <SpraysSection match={match} player={player} />
         </div>
       </Content>
     </>

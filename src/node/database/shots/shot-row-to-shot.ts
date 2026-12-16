@@ -22,6 +22,8 @@ export function shotRowToShot(row: ShotRow): Shot {
     playerVelocityX: row.player_velocity_x,
     playerYaw: row.player_yaw,
     playerPitch: row.player_pitch,
+    recoilIndex: row.recoil_index,
+    fireMode: row.fire_mode,
     matchChecksum: row.match_checksum,
   };
 }

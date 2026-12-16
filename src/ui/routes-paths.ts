@@ -21,6 +21,7 @@ export const RoutePath = {
   PlayerMatches: 'matches',
   PlayerMaps: 'maps',
   PlayerHeatmap: 'heatmap',
+  PlayerAim: 'aim',
   PinnerPlayer: '/pinned-player',
   Search: '/search',
   Downloads: '/downloads',

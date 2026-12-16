@@ -19,6 +19,9 @@ export function PlayerTabs() {
       <TabLink url={RoutePath.PlayerHeatmap}>
         <Trans context="Tab link">Heatmap</Trans>
       </TabLink>
+      <TabLink url={RoutePath.PlayerAim}>
+        <Trans context="Tab link">Aim</Trans>
+      </TabLink>
       <TabLink url={RoutePath.PlayerRank}>
         <Trans context="Tab link">Rank</Trans>
       </TabLink>

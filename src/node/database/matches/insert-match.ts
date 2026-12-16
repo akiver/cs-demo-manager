@@ -68,6 +68,7 @@ async function insertShots({ outputFolderPath, demoName }: InsertOptions) {
       'player_velocity_y',
       'player_velocity_z',
       'recoil_index',
+      'fire_mode',
       'aim_punch_angle_x',
       'aim_punch_angle_y',
       'view_punch_angle_x',

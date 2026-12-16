@@ -31,6 +31,7 @@ export const RendererClientMessageName = {
   FetchTeam: 'fetch-team',
   FetchTeamHeatmapPoints: 'fetch-team-heatmap-points',
   FetchPlayerHeatmapPoints: 'fetch-player-heatmap-points',
+  FetchPlayerSprays: 'fetch-player-sprays',
   AddDemosToAnalyses: 'add-demos-to-analyses',
   RemoveDemosFromAnalyses: 'remove-demos-from-analyses',
   GenerateMatchPositions: 'generate-match-positions',

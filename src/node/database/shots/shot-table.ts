@@ -23,6 +23,9 @@ export type ShotTable = {
   player_yaw: number;
   player_pitch: number;
   recoil_index: number;
+  // 1 when the silencer is on, the weapon fires in bursts or the player is scoped, 0 otherwise.
+  // -1 for shots from demos analyzed before this column existed.
+  fire_mode: number;
   aim_punch_angle_x: number;
   aim_punch_angle_y: number;
   view_punch_angle_x: number;

@@ -2,6 +2,7 @@ import type { PlayerMovement } from 'csdm/common/types/player-movement';
 import type { PlayerPosition } from 'csdm/common/types/player-position';
 import type { PlayerTimeline } from 'csdm/common/types/player-timeline';
 import { findLastIndexAtOrBeforeTick } from 'csdm/common/array/find-last-index-at-or-before-tick';
+import { getAngleDelta } from 'csdm/common/math/get-angle-delta';
 
 export function findLastPositionAtOrBeforeTick(positions: PlayerPosition[], tick: number): PlayerPosition | undefined {
   return positions[findLastIndexAtOrBeforeTick(positions, tick)];
@@ -12,9 +13,7 @@ function interpolate(from: number, to: number, ratio: number) {
 }
 
 function interpolateAngle(from: number, to: number, ratio: number) {
-  const delta = ((((to - from) % 360) + 540) % 360) - 180;
-
-  return from + delta * ratio;
+  return from + getAngleDelta(from, to) * ratio;
 }
 
 // Movements are sampled server-side, they are interpolated between samples.

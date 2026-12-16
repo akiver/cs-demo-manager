@@ -245,6 +245,7 @@ msgstr "Loading ban stats…"
 #: src/ui/match/overview/scoreboard/context-menu/copy-crosshair-config-item.tsx
 #: src/ui/match/rounds/round/use-update-round-comment.tsx
 #: src/ui/match/video/video-actions-menu.tsx
+#: src/ui/player/aim/player-aim.tsx
 #: src/ui/player/heatmap/player-heatmap.tsx
 #: src/ui/player/use-update-player-comment.tsx
 #: src/ui/players/players-tags-dialogs.tsx
@@ -5024,6 +5025,11 @@ msgctxt "Button"
 msgid "See global stats"
 msgstr "See global stats"
 
+#: src/ui/match/players/sprays-section.tsx
+#: src/ui/player/aim/weapon-spray-card.tsx
+msgid "Sprays"
+msgstr "Sprays"
+
 #: src/ui/match/players/weapons-panel.tsx
 msgctxt "Panel title"
 msgid "Weapons"
@@ -6669,6 +6675,55 @@ msgstr "No match found yet, you have to analyze demos to generate matches."
 msgid "{0, plural, one {# match selected} other {# matches selected}}"
 msgstr "{0, plural, one {# match selected} other {# matches selected}}"
 
+#: src/ui/player/aim/player-aim.tsx
+msgid "Loading sprays…"
+msgstr "Loading sprays…"
+
+#: src/ui/player/aim/player-aim.tsx
+msgid "No sprays found. Demos analyzed with a previous version must be analyzed again."
+msgstr "No sprays found. Demos analyzed with a previous version must be analyzed again."
+
+#: src/ui/player/aim/weapon-spray-card.tsx
+msgctxt "Spray chart legend"
+msgid "Player"
+msgstr "Player"
+
+#: src/ui/player/aim/weapon-spray-card.tsx
+msgid "The player's line is the median mouse movement of their sprays, the weapon's line is the movement that cancels its recoil."
+msgstr "The player's line is the median mouse movement of their sprays, the weapon's line is the movement that cancels its recoil."
+
+#: src/ui/player/aim/weapon-spray-card.tsx
+msgid "A spray is 3 or more bullets fired without releasing the trigger."
+msgstr "A spray is 3 or more bullets fired without releasing the trigger."
+
+#: src/ui/player/aim/weapon-spray-card.tsx
+msgid "Each grid square is 1 degree."
+msgstr "Each grid square is 1 degree."
+
+#: src/ui/player/aim/weapon-spray-card.tsx
+msgid "Pull down"
+msgstr "Pull down"
+
+#: src/ui/player/aim/weapon-spray-card.tsx
+msgid "How much the player pulled the mouse down compared with what the weapon needs."
+msgstr "How much the player pulled the mouse down compared with what the weapon needs."
+
+#: src/ui/player/aim/weapon-spray-card.tsx
+msgid "100% is the exact amount, below is not enough and above is too much."
+msgstr "100% is the exact amount, below is not enough and above is too much."
+
+#: src/ui/player/aim/weapon-spray-card.tsx
+msgid "Recoil controlled"
+msgstr "Recoil controlled"
+
+#: src/ui/player/aim/weapon-spray-card.tsx
+msgid "How close the bullets stayed to the height of the first one."
+msgstr "How close the bullets stayed to the height of the first one."
+
+#: src/ui/player/aim/weapon-spray-card.tsx
+msgid "100% means all bullets hit at the same height, 0% means the recoil was not controlled."
+msgstr "100% means all bullets hit at the same height, 0% means the recoil was not controlled."
+
 #: src/ui/player/charts/average-damage-per-round-chart.tsx
 msgctxt "Chart title"
 msgid "Damage Per Round over time"
@@ -6908,6 +6963,11 @@ msgstr "Graphs"
 msgctxt "Tab link"
 msgid "Maps"
 msgstr "Maps"
+
+#: src/ui/player/player-tabs.tsx
+msgctxt "Tab link"
+msgid "Aim"
+msgstr "Aim"
 
 #: src/ui/player/player-tabs.tsx
 msgctxt "Tab link"

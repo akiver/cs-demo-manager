@@ -200,8 +200,11 @@ importers:
         specifier: 1.7.0
         version: 1.7.0
       '@akiver/cs-demo-analyzer':
-        specifier: 1.16.0
-        version: 1.16.0
+        specifier: 1.16.1
+        version: 1.16.1
+      '@akiver/cs-spray-patterns':
+        specifier: 1.0.1
+        version: 1.0.1
       '@akiver/csgo-voice-extractor':
         specifier: 3.1.7
         version: 3.1.7
@@ -492,11 +495,14 @@ packages:
     cpu: [x64, arm64]
     os: [darwin, linux, win32]
 
-  '@akiver/cs-demo-analyzer@1.16.0':
-    resolution: {integrity: sha512-HrIHc+UoLreCiHCSt4DWlKYfZ0wFUQIYF3Sup24hSY3xQNDOtHQ5TsZnLc+NdQpm7eXKn39aSkvYx1pmN5fYUQ==}
+  '@akiver/cs-demo-analyzer@1.16.1':
+    resolution: {integrity: sha512-LF3XzzM14cJivld204gWCdyuAHOOOWBkKtzzERAQv+9Wnf4Kc3qm6Jg9U9Sz8k6Zql7KAB1EVwgiB3R+nCPLiQ==}
     cpu: [x64, arm64]
     os: [darwin, linux, win32]
     hasBin: true
+
+  '@akiver/cs-spray-patterns@1.0.1':
+    resolution: {integrity: sha512-APAYI3O5RnF7p6jbt1S9mIlM/T7ZXL7R09fAt/lUaRZ4cpxmB6pU6fFcWXVYIZpCmR2zltfANfYPx3XVjdbBJw==}
 
   '@akiver/csgo-voice-extractor@3.1.7':
     resolution: {integrity: sha512-5AnMeQSiQI2utJ1/g3RjSdznw1R+/flFytRu9+tKOy998zRIjWQMnbjZRNj+4RYB5VVl15gl9JWj8drWkZWOJg==}
@@ -6027,10 +6033,12 @@ packages:
   yuku-core@0.19.0:
     resolution: {integrity: sha512-kYK9e1XdfirNhkipzW0wmMcSWcVF/CWnuugodfVYRCUwvoBefweL9HzB96OiKEhsx78V5WbUxbJqlizMX869Qg==}
     engines: {node: '>=14.18.0'}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   yuku-parser@0.19.0:
     resolution: {integrity: sha512-XrBh9ZiQK5mJVRxZBAvD6LwRyAYrK3MFtH3+onyuxFL5hFD44EC3QOmIC1FjTj6H2MMwq46/NAI+NZxLZPZgxg==}
     engines: {node: '>=14.18.0'}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   zip-stream@7.0.5:
     resolution: {integrity: sha512-dSvYKdvLsAHCDqPOhIwk/q5CvuWtTB3Dgpoe0uVEFjTzIOAmsQpprX25InCvrvJsirEbu1OHyy67n/kAj1Sw/w==}
@@ -6049,7 +6057,9 @@ snapshots:
 
   '@akiver/boiler-writter@1.7.0': {}
 
-  '@akiver/cs-demo-analyzer@1.16.0': {}
+  '@akiver/cs-demo-analyzer@1.16.1': {}
+
+  '@akiver/cs-spray-patterns@1.0.1': {}
 
   '@akiver/csgo-voice-extractor@3.1.7': {}
 

@@ -229,6 +229,8 @@ import { deleteCameraHandler } from './renderer-process/cameras/delete-camera-ha
 import { capturePlayerViewHandler } from './renderer-process/counter-strike/capture-player-view-handler';
 import type { CapturePlayerViewPayload } from 'csdm/node/counter-strike/launcher/capture-player-view';
 import { fetchPlayerHeatmapPointsHandler } from './renderer-process/player/fetch-player-heatmap-points-handler';
+import { fetchPlayerSpraysHandler } from './renderer-process/player/fetch-player-sprays-handler';
+import type { WeaponAverageSpray } from 'csdm/common/spray-control/average-sprays';
 import type { RenownAccount } from 'csdm/common/types/renown-account';
 import { addRenownAccountHandler } from './renderer-process/renown/add-renown-account-handler';
 import { deleteRenownAccountHandler } from './renderer-process/renown/delete-renown-account-handler';
@@ -249,6 +251,7 @@ export interface RendererMessageHandlers {
   [RendererClientMessageName.FetchMatchHeatmapPoints]: Handler<MatchHeatmapFilter, Point[]>;
   [RendererClientMessageName.FetchTeamHeatmapPoints]: Handler<TeamHeatmapFilter, Point[]>;
   [RendererClientMessageName.FetchPlayerHeatmapPoints]: Handler<PlayerHeatmapFilter, Point[]>;
+  [RendererClientMessageName.FetchPlayerSprays]: Handler<FetchPlayerPayload, WeaponAverageSpray[]>;
   [RendererClientMessageName.Fetch2DViewerData]: Handler<Fetch2dViewerDataPayload, Fetch2dViewerDataSuccessPayload>;
   [RendererClientMessageName.FetchMapBombDamage]: Handler<FetchMapBombDamagePayload, MapBombDamage | null>;
   [RendererClientMessageName.UpdateComment]: Handler<UpdateCommentPayload>;
@@ -380,6 +383,7 @@ export const rendererHandlers: RendererMessageHandlers = {
   [RendererClientMessageName.FetchMatchHeatmapPoints]: fetchMatchHeatmapPointsHandler,
   [RendererClientMessageName.FetchTeamHeatmapPoints]: fetchTeamHeatmapPointsHandler,
   [RendererClientMessageName.FetchPlayerHeatmapPoints]: fetchPlayerHeatmapPointsHandler,
+  [RendererClientMessageName.FetchPlayerSprays]: fetchPlayerSpraysHandler,
   [RendererClientMessageName.Fetch2DViewerData]: fetch2DViewerDataHandler,
   [RendererClientMessageName.FetchMapBombDamage]: fetchMapBombDamageHandler,
   [RendererClientMessageName.UpdateComment]: updateCommentHandler,

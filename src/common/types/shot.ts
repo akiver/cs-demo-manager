@@ -18,4 +18,6 @@ export type Shot = BaseEvent & {
   playerVelocityZ: number;
   playerYaw: number;
   playerPitch: number;
+  recoilIndex: number;
+  fireMode: number; // -1 when the demo was analyzed before the analyzer recorded it
 };

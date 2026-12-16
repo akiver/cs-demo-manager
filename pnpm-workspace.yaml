@@ -32,6 +32,7 @@ peerDependencyRules:
 
 minimumReleaseAgeExclude:
   - '@akiver/cs-demo-analyzer'
+  - '@akiver/cs-spray-patterns'
   - 'csgo-protobuf'
   - csgo-sharecode
   - '@akiver/csgo-voice-extractor'
