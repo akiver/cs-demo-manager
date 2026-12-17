@@ -5016,23 +5016,12 @@ msgid "Player not found."
 msgstr "Player not found."
 
 #: src/ui/match/players/match-players.tsx
-#: src/ui/match/rounds/round/players-information.tsx
-#: src/ui/match/weapons/weapons-accuracy.tsx
-msgid "Kills"
-msgstr "Kills"
+msgid "Kills and deaths"
+msgstr "Kills and deaths"
 
 #: src/ui/match/players/match-players.tsx
-msgid "No kills"
-msgstr "No kills"
-
-#: src/ui/match/players/match-players.tsx
-#: src/ui/match/rounds/round/players-information.tsx
-msgid "Deaths"
-msgstr "Deaths"
-
-#: src/ui/match/players/match-players.tsx
-msgid "No deaths"
-msgstr "No deaths"
+msgid "No kills or deaths"
+msgstr "No kills or deaths"
 
 #: src/ui/match/players/player-action-bar.tsx
 msgctxt "Tooltip"
@@ -5330,6 +5319,11 @@ msgid "Time alive"
 msgstr "Time alive"
 
 #: src/ui/match/rounds/round/players-information.tsx
+#: src/ui/match/weapons/weapons-accuracy.tsx
+msgid "Kills"
+msgstr "Kills"
+
+#: src/ui/match/rounds/round/players-information.tsx
 msgid "Headshot kills"
 msgstr "Headshot kills"
 
@@ -5348,6 +5342,10 @@ msgstr "Blinded kills"
 #: src/ui/match/rounds/round/players-information.tsx
 msgid "Chicken kills"
 msgstr "Chicken kills"
+
+#: src/ui/match/rounds/round/players-information.tsx
+msgid "Deaths"
+msgstr "Deaths"
 
 #: src/ui/match/rounds/round/players-information.tsx
 msgid "Trade deaths"

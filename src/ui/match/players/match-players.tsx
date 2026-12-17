@@ -34,8 +34,9 @@ export function MatchPlayers() {
     return selectedRoundNumber === undefined || roundNumber === selectedRoundNumber;
   };
   const allKills = match.kills.filter((kill) => kill.killerSteamId === steamId);
-  const kills = allKills.filter(isInSelectedRound);
-  const deaths = match.kills.filter((kill) => kill.victimSteamId === steamId && isInSelectedRound(kill));
+  const killsAndDeaths = match.kills.filter((kill) => {
+    return (kill.killerSteamId === steamId || kill.victimSteamId === steamId) && isInSelectedRound(kill);
+  });
 
   return (
     <>
@@ -63,17 +64,9 @@ export function MatchPlayers() {
           />
           <div className="flex flex-wrap gap-8">
             <KillsPanel
-              header={t`Kills`}
-              kills={kills}
-              emptyMessage={<Trans>No kills</Trans>}
-              demoPath={match.demoFilePath}
-              tickrate={match.tickrate}
-              rounds={match.rounds}
-            />
-            <KillsPanel
-              header={t`Deaths`}
-              kills={deaths}
-              emptyMessage={<Trans>No deaths</Trans>}
+              header={t`Kills and deaths`}
+              kills={killsAndDeaths}
+              emptyMessage={<Trans>No kills or deaths</Trans>}
               demoPath={match.demoFilePath}
               tickrate={match.tickrate}
               rounds={match.rounds}
