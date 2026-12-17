@@ -2418,11 +2418,13 @@ msgid "Kills"
 msgstr "Kills"
 
 #: src/ui/components/panels/kills-panel.tsx
+#: src/ui/match/players/player-stats-panels.tsx
 msgctxt "Panel label"
 msgid "Wallbang kills"
 msgstr "Wallbang kills"
 
 #: src/ui/components/panels/kills-panel.tsx
+#: src/ui/match/players/player-stats-panels.tsx
 msgctxt "Panel label"
 msgid "Collateral kills"
 msgstr "Collateral kills"
@@ -2478,6 +2480,7 @@ msgid "Hostage rescued"
 msgstr "Hostage rescued"
 
 #: src/ui/components/panels/rounds-panel.tsx
+#: src/ui/match/players/player-stats-panels.tsx
 msgctxt "Panel label"
 msgid "Total"
 msgstr "Total"
@@ -5028,8 +5031,105 @@ msgstr "Banned player"
 
 #: src/ui/match/players/player-action-bar.tsx
 msgctxt "Button"
+msgid "Copy crosshair code"
+msgstr "Copy crosshair code"
+
+#: src/ui/match/players/player-action-bar.tsx
+msgctxt "Button"
 msgid "See global stats"
 msgstr "See global stats"
+
+#: src/ui/match/players/player-stats-panels.tsx
+#: src/ui/player/overview/player-opening-duels-panel.tsx
+msgctxt "Panel title"
+msgid "Opening duels"
+msgstr "Opening duels"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgctxt "Panel label"
+msgid "First kills"
+msgstr "First kills"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgctxt "Panel label"
+msgid "First deaths"
+msgstr "First deaths"
+
+#: src/ui/match/players/player-stats-panels.tsx
+#: src/ui/player/overview/player-opening-duels-panel.tsx
+msgctxt "Panel label"
+msgid "Success"
+msgstr "Success"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgctxt "Panel label"
+msgid "First trade kills"
+msgstr "First trade kills"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgid "Opening kills that revenged a teammate who died within the last 5 seconds"
+msgstr "Opening kills that revenged a teammate who died within the last 5 seconds"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgctxt "Panel label"
+msgid "First trade deaths"
+msgstr "First trade deaths"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgid "Opening deaths revenged by a teammate within 5 seconds"
+msgstr "Opening deaths revenged by a teammate within 5 seconds"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgctxt "Panel title"
+msgid "Trades"
+msgstr "Trades"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgctxt "Panel label"
+msgid "Trade kills"
+msgstr "Trade kills"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgid "Kills that revenged a teammate who died within the last 5 seconds"
+msgstr "Kills that revenged a teammate who died within the last 5 seconds"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgctxt "Panel label"
+msgid "Trade deaths"
+msgstr "Trade deaths"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgid "Deaths revenged by a teammate within 5 seconds"
+msgstr "Deaths revenged by a teammate within 5 seconds"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgid "Clutches won out of the clutches played"
+msgstr "Clutches won out of the clutches played"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgctxt "Panel title"
+msgid "Clutches won"
+msgstr "Clutches won"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgctxt "Panel title"
+msgid "Utility damage"
+msgstr "Utility damage"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgctxt "Panel label"
+msgid "Per round"
+msgstr "Per round"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgctxt "Panel title"
+msgid "Special kills"
+msgstr "Special kills"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgctxt "Panel label"
+msgid "No-scope kills"
+msgstr "No-scope kills"
 
 #: src/ui/match/players/player-stats.tsx
 msgctxt "Stats group"
@@ -6872,16 +6972,6 @@ msgstr "Premier rank"
 msgctxt "Panel label"
 msgid "Competitive rank"
 msgstr "Competitive rank"
-
-#: src/ui/player/overview/player-opening-duels-panel.tsx
-msgctxt "Panel title"
-msgid "Opening duels"
-msgstr "Opening duels"
-
-#: src/ui/player/overview/player-opening-duels-panel.tsx
-msgctxt "Panel label"
-msgid "Success"
-msgstr "Success"
 
 #: src/ui/player/overview/player-opening-duels-panel.tsx
 msgctxt "Panel label"

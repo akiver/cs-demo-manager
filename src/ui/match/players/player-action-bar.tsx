@@ -10,6 +10,7 @@ import { Button } from 'csdm/ui/components/buttons/button';
 import { Tooltip } from 'csdm/ui/components/tooltip';
 import { buildPlayerSteamProfileUrl } from 'csdm/ui/shared/build-player-steam-profile-url';
 import { CopySteamIdButton } from 'csdm/ui/components/buttons/copy-steamid-button';
+import { CopyButton } from 'csdm/ui/components/buttons/copy-button';
 import { CompetitiveRank } from 'csdm/common/types/counter-strike';
 import { PremierRank } from 'csdm/ui/components/premier-rank';
 import { useDialog } from 'csdm/ui/components/dialogs/use-dialog';
@@ -59,6 +60,11 @@ export function PlayerActionBar({ player }: Props) {
       }
       right={
         <>
+          {player.crosshairShareCode !== null && (
+            <CopyButton data={player.crosshairShareCode}>
+              <Trans context="Button">Copy crosshair code</Trans>
+            </CopyButton>
+          )}
           <CopySteamIdButton steamId={player.steamId} />
           <Button
             onClick={async () => {

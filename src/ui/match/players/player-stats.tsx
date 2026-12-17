@@ -14,6 +14,13 @@ import { AverageDeathsPerRoundPanel } from 'csdm/ui/components/panels/average-de
 import { WeaponInspectionsPanel } from 'csdm/ui/components/panels/weapon-inspections-panel';
 import { UtilitiesPanel } from './utilities-panel';
 import { RatingPanel } from './rating-panel';
+import {
+  ClutchesWonPanel,
+  OpeningDuelsPanel,
+  SpecialKillsPanel,
+  TradesPanel,
+  UtilityDamagePanel,
+} from './player-stats-panels';
 
 type GroupProps = {
   title: ReactNode;
@@ -71,11 +78,15 @@ export function PlayerStats({ match, player }: Props) {
             fourKillCount={player.fourKillCount}
             fiveKillCount={player.fiveKillCount}
           />
+          <OpeningDuelsPanel player={player} />
+          <TradesPanel player={player} />
+          <ClutchesWonPanel player={player} />
         </div>
       </Group>
       <Group title={<Trans context="Stats group">Utility & objectives</Trans>}>
         <div className="flex grow gap-8">
           <UtilitiesPanel shots={match.shots} steamId={player.steamId} />
+          <UtilityDamagePanel player={player} />
           <ObjectivesPanel
             bombDefusedCount={player.bombDefusedCount}
             bombPlantedCount={player.bombPlantedCount}
@@ -85,6 +96,7 @@ export function PlayerStats({ match, player }: Props) {
       </Group>
       <Group title={<Trans context="Stats group">Other</Trans>}>
         <div className="flex grow gap-8">
+          <SpecialKillsPanel player={player} />
           <WeaponInspectionsPanel
             inspectionCount={player.inspectWeaponCount}
             deathWhileInspectingCount={player.deathWhileInspectingWeaponCount}
