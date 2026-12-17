@@ -43,7 +43,8 @@
     pointer-events: none;
     margin-top: -5px;
     border-color: transparent var(--gray-400) transparent transparent;
-    top: 50%;
+    /* Kept away from the rounded corners. */
+    top: clamp(10px, calc(50% + var(--tooltip-arrow-offset, 0px)), calc(100% - 10px));
     right: 100%;
   }
 }
@@ -57,7 +58,8 @@
     pointer-events: none;
     margin-top: -5px;
     border-color: transparent transparent transparent var(--gray-400);
-    top: 50%;
+    /* Kept away from the rounded corners. */
+    top: clamp(10px, calc(50% + var(--tooltip-arrow-offset, 0px)), calc(100% - 10px));
     left: 100%;
   }
 }
@@ -72,7 +74,8 @@
     margin-left: -5px;
     border-color: var(--gray-400) transparent transparent transparent;
     top: 100%;
-    left: 50%;
+    /* Kept away from the rounded corners. */
+    left: clamp(10px, calc(50% + var(--tooltip-arrow-offset, 0px)), calc(100% - 10px));
   }
 }
 
@@ -86,6 +89,7 @@
     margin-left: -5px;
     border-color: transparent transparent var(--gray-400) transparent;
     bottom: 100%;
-    left: 50%;
+    /* Kept away from the rounded corners. */
+    left: clamp(10px, calc(50% + var(--tooltip-arrow-offset, 0px)), calc(100% - 10px));
   }
 }

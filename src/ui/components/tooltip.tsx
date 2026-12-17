@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import ReactDOM from 'react-dom';
 import React, { cloneElement, useState } from 'react';
-import type { Middleware, Strategy } from '@floating-ui/react';
+import type { Middleware, MiddlewareData, Strategy } from '@floating-ui/react';
 import clsx from 'clsx';
 import {
   offset,
@@ -20,17 +20,29 @@ import {
 
 type Placement = 'top' | 'right' | 'bottom' | 'left';
 
+// The shift middleware moves the tooltip to keep it inside the window, the arrow is moved back by the same amount to keep
+// pointing at the reference element.
+function getArrowOffset(placement: string, middlewareData: MiddlewareData) {
+  const shift = middlewareData.shift;
+  if (shift === undefined) {
+    return 0;
+  }
+
+  return placement === 'top' || placement === 'bottom' ? -shift.x : -shift.y;
+}
+
 type WrapperProps = {
   placement: Placement;
   x: number;
   y: number;
   strategy: Strategy;
+  arrowOffset: number;
   children: ReactNode;
   refs: ReturnType<typeof useFloating>['refs'];
   getFloatingProps: ReturnType<typeof useInteractions>['getFloatingProps'];
 };
 
-function Wrapper({ x, y, refs, children, strategy, placement, getFloatingProps }: WrapperProps) {
+function Wrapper({ x, y, refs, children, strategy, placement, arrowOffset, getFloatingProps }: WrapperProps) {
   const arrowClasses: Record<Placement, string> = {
     right: 'tooltip-right',
     left: 'tooltip-left',
@@ -49,11 +61,14 @@ function Wrapper({ x, y, refs, children, strategy, placement, getFloatingProps }
         'z-10 rounded-4 border border-gray-400 bg-gray-75 p-8 transition-opacity duration-300 select-none',
         arrowClassName,
       )}
-      style={{
-        position: strategy,
-        top: y,
-        left: x,
-      }}
+      style={
+        {
+          position: strategy,
+          top: y,
+          left: x,
+          '--tooltip-arrow-offset': `${arrowOffset}px`,
+        } as React.CSSProperties
+      }
       {...getFloatingProps()}
     >
       {children}
@@ -98,6 +113,7 @@ export function Tooltip({
     strategy,
     context,
     refs,
+    middlewareData,
     placement: finalPlacement,
   } = useFloating({
     placement,
@@ -133,6 +149,7 @@ export function Tooltip({
       x={x}
       y={y}
       placement={finalPlacement as Placement}
+      arrowOffset={getArrowOffset(finalPlacement, middlewareData)}
       getFloatingProps={getFloatingProps}
     >
       {content}
@@ -154,7 +171,7 @@ type Options = {
 };
 
 export function useTooltip({ children, placement = 'top', isVisible }: Options) {
-  const { x, y, strategy, context, refs } = useFloating({
+  const { x, y, strategy, context, refs, middlewareData } = useFloating({
     placement,
     open: isVisible,
     middleware: [offset(16), shift()],
@@ -164,7 +181,15 @@ export function useTooltip({ children, placement = 'top', isVisible }: Options) 
   const { getReferenceProps, getFloatingProps } = useInteractions([useClientPoint(context)]);
 
   const node = (
-    <Wrapper refs={refs} strategy={strategy} x={x} y={y} placement={placement} getFloatingProps={getFloatingProps}>
+    <Wrapper
+      refs={refs}
+      strategy={strategy}
+      x={x}
+      y={y}
+      placement={placement}
+      arrowOffset={getArrowOffset(placement, middlewareData)}
+      getFloatingProps={getFloatingProps}
+    >
       {children}
     </Wrapper>
   );
