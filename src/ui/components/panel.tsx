@@ -67,7 +67,7 @@ export function Panel({ header, children, fitHeight, minWidth, overflowX = true 
       }}
     >
       {typeof header === 'string' ? <PanelTitle>{header}</PanelTitle> : header}
-      {children && <div className="mt-12 flex h-full flex-col justify-end">{children}</div>}
+      {children && <div className="mt-12 flex h-full flex-col">{children}</div>}
     </div>
   );
 }
