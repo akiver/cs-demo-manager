@@ -4963,8 +4963,8 @@ msgstr "Round"
 
 #: src/ui/match/players/clutches-panel.tsx
 msgctxt "Panel label"
-msgid "Opponents"
-msgstr "Opponents"
+msgid "Situation"
+msgstr "Situation"
 
 #: src/ui/match/players/clutches-panel.tsx
 msgctxt "Panel label"
@@ -4975,6 +4975,11 @@ msgstr "Won"
 msgctxt "Panel label"
 msgid "Survived"
 msgstr "Survived"
+
+#: src/ui/match/players/clutches-panel.tsx
+msgctxt "Clutch situation"
+msgid "1v{opponentCount}"
+msgstr "1v{opponentCount}"
 
 #: src/ui/match/players/clutches-panel.tsx
 msgctxt "Tooltip"

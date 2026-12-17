@@ -24,6 +24,10 @@ export function ClutchesPanel({ clutches, playerSteamId, demoPath, game, tickrat
   });
   const booleanToHuman = useBooleanHuman();
 
+  if (playerClutches.length === 0) {
+    return null;
+  }
+
   return (
     <Panel
       header={
@@ -38,7 +42,7 @@ export function ClutchesPanel({ clutches, playerSteamId, demoPath, game, tickrat
           <Trans context="Panel label">Round</Trans>
         </p>
         <p className="text-right">
-          <Trans context="Panel label">Opponents</Trans>
+          <Trans context="Panel label">Situation</Trans>
         </p>
         <p className="text-right">
           <Trans context="Panel label">Won</Trans>
@@ -53,10 +57,14 @@ export function ClutchesPanel({ clutches, playerSteamId, demoPath, game, tickrat
 
       <div className="flex flex-col">
         {playerClutches.map((clutch) => {
+          const { opponentCount } = clutch;
+
           return (
             <div className="grid grid-cols-6 gap-8" key={clutch.id}>
               <span className="selectable">{clutch.roundNumber}</span>
-              <Value>{clutch.opponentCount}</Value>
+              <Value>
+                <Trans context="Clutch situation">1v{opponentCount}</Trans>
+              </Value>
               <Value>{booleanToHuman(clutch.won)}</Value>
               <Value>{booleanToHuman(clutch.hasClutcherSurvived)}</Value>
               <Value>{clutch.clutcherKillCount}</Value>
