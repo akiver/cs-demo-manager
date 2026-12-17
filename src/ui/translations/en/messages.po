@@ -2391,6 +2391,7 @@ msgid "Headshots"
 msgstr "Headshots"
 
 #: src/ui/components/panels/hltv-rating-2-panel.tsx
+#: src/ui/match/players/rating-panel.tsx
 msgctxt "Panel title"
 msgid "HLTV 2.0"
 msgstr "HLTV 2.0"
@@ -5029,6 +5030,36 @@ msgstr "Banned player"
 msgctxt "Button"
 msgid "See global stats"
 msgstr "See global stats"
+
+#: src/ui/match/players/player-stats.tsx
+msgctxt "Stats group"
+msgid "Performance"
+msgstr "Performance"
+
+#: src/ui/match/players/player-stats.tsx
+msgctxt "Stats group"
+msgid "Aim"
+msgstr "Aim"
+
+#: src/ui/match/players/player-stats.tsx
+msgctxt "Stats group"
+msgid "Impact"
+msgstr "Impact"
+
+#: src/ui/match/players/player-stats.tsx
+msgctxt "Stats group"
+msgid "Utility & objectives"
+msgstr "Utility & objectives"
+
+#: src/ui/match/players/player-stats.tsx
+msgctxt "Stats group"
+msgid "Other"
+msgstr "Other"
+
+#: src/ui/match/players/rating-panel.tsx
+msgctxt "Panel label"
+msgid "HLTV 1.0: {rating}"
+msgstr "HLTV 1.0: {rating}"
 
 #: src/ui/match/players/sprays-section.tsx
 #: src/ui/player/aim/weapon-spray-card.tsx
