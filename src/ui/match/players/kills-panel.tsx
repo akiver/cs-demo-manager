@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { type ReactNode } from 'react';
 import { Trans } from '@lingui/react/macro';
 import { KillFeedEntry } from 'csdm/ui/components/kill-feed-entry';
 import type { Kill } from 'csdm/common/types/kill';
@@ -13,15 +13,17 @@ type Props = {
   rounds: Round[];
   demoPath: string;
   tickrate: number;
+  emptyMessage: ReactNode;
 };
 
-export function KillsPanel({ header, kills, demoPath, tickrate, rounds }: Props) {
+export function KillsPanel({ header, kills, demoPath, tickrate, rounds, emptyMessage }: Props) {
   const match = useCurrentMatch();
   const sortedKills = kills.toSorted((killA, killB) => killA.tick - killB.tick);
 
   return (
     <Panel header={header} fitHeight={true}>
       <div className="flex flex-col gap-y-4">
+        {sortedKills.length === 0 && <p className="text-gray-700">{emptyMessage}</p>}
         {sortedKills.map((kill, index) => {
           const { tick, victimName, killerSteamId, roundNumber } = kill;
           const round = rounds.find((round) => round.number === roundNumber);

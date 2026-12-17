@@ -1717,6 +1717,7 @@ msgstr "Win"
 
 #: src/ui/components/maps-stats.tsx
 #: src/ui/components/panels/clutches.tsx
+#: src/ui/match/players/player-rounds.tsx
 #: src/ui/team/economy/teams-round-outcomes-by-economy-type-chart.tsx
 msgid "Lost"
 msgstr "Lost"
@@ -2323,6 +2324,7 @@ msgid "Average kills/round"
 msgstr "Average kills/round"
 
 #: src/ui/components/panels/clutches.tsx
+#: src/ui/match/players/player-rounds.tsx
 #: src/ui/team/economy/teams-round-outcomes-by-economy-type-chart.tsx
 msgid "Won"
 msgstr "Won"
@@ -5020,9 +5022,17 @@ msgid "Kills"
 msgstr "Kills"
 
 #: src/ui/match/players/match-players.tsx
+msgid "No kills"
+msgstr "No kills"
+
+#: src/ui/match/players/match-players.tsx
 #: src/ui/match/rounds/round/players-information.tsx
 msgid "Deaths"
 msgstr "Deaths"
+
+#: src/ui/match/players/match-players.tsx
+msgid "No deaths"
+msgstr "No deaths"
 
 #: src/ui/match/players/player-action-bar.tsx
 msgctxt "Tooltip"
@@ -5038,6 +5048,56 @@ msgstr "Copy crosshair code"
 msgctxt "Button"
 msgid "See global stats"
 msgstr "See global stats"
+
+#: src/ui/match/players/player-rounds.tsx
+msgid "Round {number}"
+msgstr "Round {number}"
+
+#: src/ui/match/players/player-rounds.tsx
+msgid "Ace"
+msgstr "Ace"
+
+#: src/ui/match/players/player-rounds.tsx
+msgid "{killCount}K"
+msgstr "{killCount}K"
+
+#: src/ui/match/players/player-rounds.tsx
+msgid "{damage} damage"
+msgstr "{damage} damage"
+
+#: src/ui/match/players/player-rounds.tsx
+msgid "Opening kill"
+msgstr "Opening kill"
+
+#: src/ui/match/players/player-rounds.tsx
+msgid "Opening death"
+msgstr "Opening death"
+
+#: src/ui/match/players/player-rounds.tsx
+msgid "1v{opponentCount} won"
+msgstr "1v{opponentCount} won"
+
+#: src/ui/match/players/player-rounds.tsx
+msgid "1v{opponentCount} lost"
+msgstr "1v{opponentCount} lost"
+
+#: src/ui/match/players/player-rounds.tsx
+msgid "Bomb planted"
+msgstr "Bomb planted"
+
+#: src/ui/match/players/player-rounds.tsx
+msgid "Bomb defused"
+msgstr "Bomb defused"
+
+#: src/ui/match/players/player-rounds.tsx
+msgctxt "Stats group"
+msgid "Rounds"
+msgstr "Rounds"
+
+#: src/ui/match/players/player-rounds.tsx
+msgctxt "Button"
+msgid "Show all rounds"
+msgstr "Show all rounds"
 
 #: src/ui/match/players/player-stats-panels.tsx
 #: src/ui/player/overview/player-opening-duels-panel.tsx
