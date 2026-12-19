@@ -18,7 +18,7 @@ type WeaponStats = {
   accuracy: number | null;
   killCount: number;
   damageCount: number;
-  headshotPercentage: number;
+  headshotPercentage: number | null; // Null when the weapon has no kills.
 };
 
 function isGrenade(weaponName: WeaponName) {
@@ -57,7 +57,7 @@ function buildWeaponsStats(match: Match, player: MatchPlayer, kills: Kill[]): We
     const weaponKills = kills.filter((kill) => kill.weaponName === weaponName);
     const headshotKillCount = weaponKills.filter((kill) => kill.isHeadshot).length;
     const killCount = weaponKills.length;
-    const headshotPercentage = roundNumberPercentage(headshotKillCount / killCount);
+    const headshotPercentage = killCount === 0 ? null : roundNumberPercentage(headshotKillCount / killCount);
     let hitCount: number | null = null;
     let accuracy: number | null = null;
     if (shotCount !== null && firesBullets(weaponName)) {
@@ -129,7 +129,7 @@ export function WeaponsPanel({ match, player, kills }: Props) {
           <div className="grid grid-cols-7 gap-8" key={stat.weaponName}>
             <span className="selectable">{stat.weaponName}</span>
             <Value>{stat.killCount}</Value>
-            <Value>{`${stat.headshotPercentage}%`}</Value>
+            <Value>{stat.headshotPercentage === null ? '-' : `${stat.headshotPercentage}%`}</Value>
             <Value>{stat.damageCount}</Value>
             <Value>{stat.shotCount ?? '-'}</Value>
             <Value>{stat.hitCount ?? '-'}</Value>
