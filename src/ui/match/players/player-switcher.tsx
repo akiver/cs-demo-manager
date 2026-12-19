@@ -134,7 +134,9 @@ export function PlayerSwitcher({ match, player }: Props) {
                     className={({ isActive }) => {
                       return clsx(
                         'flex rounded-4 p-4',
-                        isActive ? 'outline-2 outline-gray-900' : 'opacity-60 hover:bg-gray-200 hover:opacity-100',
+                        isActive
+                          ? 'bg-gray-200 outline-2 outline-gray-900'
+                          : 'opacity-60 hover:bg-gray-200 hover:opacity-100',
                       );
                     }}
                   >
