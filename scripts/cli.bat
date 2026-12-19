@@ -10,4 +10,4 @@ set ELECTRON_RUN_AS_NODE=1
 
 %ELECTRON% out\cli.js %*
 
-endlocal
+exit /b %ERRORLEVEL%
