@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import React, { createContext, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import type { BombDefused } from 'csdm/common/types/bomb-defused';
 import type { BombPlanted } from 'csdm/common/types/bomb-planted';
 import type { BombExploded } from 'csdm/common/types/bomb-exploded';
@@ -208,6 +208,7 @@ export function ViewerProvider({
     [shouldDrawBombs, playerTimelines],
   );
   const navigate = useNavigate();
+  const { state: locationState } = useLocation();
   const { audioOffsetSeconds, volume } = viewerState;
 
   const clampAudioTime = (seconds: number): number => {
@@ -340,7 +341,7 @@ export function ViewerProvider({
         setDrawingSize,
         changeRound: async (roundNumber: number) => {
           audio?.pause();
-          await navigate(buildMatch2dViewerRoundPath(match.checksum, roundNumber));
+          await navigate(buildMatch2dViewerRoundPath(match.checksum, roundNumber), { state: locationState });
         },
         speed: viewerState.speed,
         setSpeed: (speed: number) => {

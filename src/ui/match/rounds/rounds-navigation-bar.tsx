@@ -1,5 +1,5 @@
 import React from 'react';
-import { useParams, NavLink } from 'react-router';
+import { useParams, NavLink, useLocation } from 'react-router';
 import { Trans } from '@lingui/react/macro';
 import { useCurrentMatch } from '../use-current-match';
 import { buildMatchRoundPath, buildMatchRoundsPath } from 'csdm/ui/routes-paths';
@@ -11,6 +11,8 @@ type LinkProps = {
 };
 
 function Link({ children, to, end }: LinkProps) {
+  const { state } = useLocation();
+
   return (
     <NavLink
       className={({ isActive }) => {
@@ -20,6 +22,7 @@ function Link({ children, to, end }: LinkProps) {
       }}
       to={to}
       end={end}
+      state={state}
     >
       <div className="flex min-w-40 items-center justify-center px-8">{children}</div>
     </NavLink>

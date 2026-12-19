@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { useLocation, useNavigate, useParams } from 'react-router';
 import { buildMatchRoundPath, buildMatchRoundsPath } from 'csdm/ui/routes-paths';
 import { useCurrentMatch } from 'csdm/ui/match/use-current-match';
 import { RoundTopBar } from './round-top-bar';
@@ -14,6 +14,7 @@ import { RoundTags } from './round-tags';
 import { Message } from 'csdm/ui/components/message';
 import { Trans } from '@lingui/react/macro';
 import { RoundCommentInput } from './round-comment-input';
+import { hasModifierKey, isEditableTarget } from 'csdm/ui/keyboard/keyboard';
 
 export function Round() {
   const match = useCurrentMatch();
@@ -21,16 +22,21 @@ export function Round() {
   const matchChecksum = params.checksum as string;
   const roundNumber = Number.parseInt(params.number as string);
   const navigate = useNavigate();
+  const { state } = useLocation();
 
   useEffect(() => {
     const onKeyDown = async (event: KeyboardEvent) => {
+      if (hasModifierKey(event) || isEditableTarget(event.target)) {
+        return;
+      }
+
       if (event.key === 'ArrowRight' && match.rounds.length > roundNumber) {
-        await navigate(buildMatchRoundPath(matchChecksum, roundNumber + 1));
+        await navigate(buildMatchRoundPath(matchChecksum, roundNumber + 1), { state });
       } else if (event.key === 'ArrowLeft') {
         if (roundNumber > 1) {
-          await navigate(buildMatchRoundPath(matchChecksum, roundNumber - 1));
+          await navigate(buildMatchRoundPath(matchChecksum, roundNumber - 1), { state });
         } else {
-          await navigate(buildMatchRoundsPath(matchChecksum));
+          await navigate(buildMatchRoundsPath(matchChecksum), { state });
         }
       }
     };
