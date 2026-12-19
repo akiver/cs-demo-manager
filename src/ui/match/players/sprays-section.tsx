@@ -33,8 +33,8 @@ export function SpraysSection({ match, player }: Props) {
   }
 
   return (
-    <div className="flex flex-col gap-y-8">
-      <h2 className="text-subtitle">
+    <section className="flex flex-col gap-y-8">
+      <h2 className="text-body-strong">
         <Trans>Sprays</Trans>
       </h2>
       <div className="flex flex-wrap gap-12">
@@ -42,6 +42,6 @@ export function SpraysSection({ match, player }: Props) {
           <WeaponSprayCard key={average.weaponName} average={average} />
         ))}
       </div>
-    </div>
+    </section>
   );
 }

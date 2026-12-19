@@ -40,6 +40,7 @@ export function MatchPlayers() {
       <Content>
         <div className="flex flex-col gap-y-12">
           <PlayerStats match={match} player={player} />
+          <SpraysSection match={match} player={player} />
           <PlayerRounds
             match={match}
             player={player}
@@ -66,7 +67,6 @@ export function MatchPlayers() {
               />
             </div>
           </div>
-          <SpraysSection match={match} player={player} />
         </div>
       </Content>
     </>
