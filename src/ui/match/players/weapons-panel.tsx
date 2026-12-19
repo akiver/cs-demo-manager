@@ -61,7 +61,9 @@ function buildWeaponsStats(match: Match, player: MatchPlayer, kills: Kill[]): We
     let hitCount: number | null = null;
     let accuracy: number | null = null;
     if (shotCount !== null && firesBullets(weaponName)) {
-      hitCount = weaponDamages.length;
+      // A shotgun shot can hit with several pellets at once, which gives one damage event per pellet.
+      // Counting the ticks instead of the damage events counts that shot once, so the accuracy can't go over 100%.
+      hitCount = new Set(weaponDamages.map((damage) => damage.tick)).size;
       accuracy = shotCount === 0 ? 0 : roundNumberPercentage(hitCount / shotCount);
     }
 

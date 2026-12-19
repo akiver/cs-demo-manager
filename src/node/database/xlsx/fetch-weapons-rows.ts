@@ -26,7 +26,11 @@ export async function fetchWeaponsRows(checksums: string[]) {
         .selectFrom('damages')
         .select([
           'weapon_name',
-          count('damages.id').as('hit_count'),
+          // A shotgun shot can hit with several pellets at once, which gives one damage event per pellet.
+          // Counting the ticks of each attacker instead of the damage events counts that shot once.
+          sql<number>`COUNT(DISTINCT (damages.match_checksum, damages.attacker_steam_id, damages.tick))`.as(
+            'hit_count',
+          ),
           sum('damages.health_damage').as('health_damage'),
           sum('damages.armor_damage').as('armor_damage'),
         ])
