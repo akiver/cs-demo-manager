@@ -13,9 +13,8 @@ function Value({ children }: { children: ReactNode }) {
 
 type WeaponStats = {
   weaponName: WeaponName;
-  shotCount: number;
-  // Null for weapons that don't fire bullets.
-  hitCount: number | null;
+  shotCount: number | null; // Null for weapons that don't fire bullets
+  hitCount: number | null; // Null for weapons that don't fire bullets
   accuracy: number | null;
   killCount: number;
   damageCount: number;
@@ -50,7 +49,9 @@ function buildWeaponsStats(match: Match, player: MatchPlayer, kills: Kill[]): We
 
   const stats: WeaponStats[] = [];
   for (const weaponName of weaponNames) {
-    const shotCount = shots.filter((shot) => shot.weaponName === weaponName).length;
+    // Every knife swing counts as a shot, so its shots and accuracy would only say how often the player swings.
+    const isKnife = weaponName === WeaponName.Knife;
+    const shotCount = isKnife ? null : shots.filter((shot) => shot.weaponName === weaponName).length;
     const weaponDamages = damages.filter((damage) => damage.weaponName === weaponName);
     const damageCount = weaponDamages.reduce((total, damage) => total + damage.healthDamage, 0);
     const weaponKills = kills.filter((kill) => kill.weaponName === weaponName);
@@ -59,7 +60,7 @@ function buildWeaponsStats(match: Match, player: MatchPlayer, kills: Kill[]): We
     const headshotPercentage = roundNumberPercentage(headshotKillCount / killCount);
     let hitCount: number | null = null;
     let accuracy: number | null = null;
-    if (firesBullets(weaponName)) {
+    if (shotCount !== null && firesBullets(weaponName)) {
       hitCount = weaponDamages.length;
       accuracy = shotCount === 0 ? 0 : roundNumberPercentage(hitCount / shotCount);
     }
@@ -128,7 +129,7 @@ export function WeaponsPanel({ match, player, kills }: Props) {
             <Value>{stat.killCount}</Value>
             <Value>{`${stat.headshotPercentage}%`}</Value>
             <Value>{stat.damageCount}</Value>
-            <Value>{stat.shotCount}</Value>
+            <Value>{stat.shotCount ?? '-'}</Value>
             <Value>{stat.hitCount ?? '-'}</Value>
             <Value>{stat.accuracy === null ? '-' : `${stat.accuracy}%`}</Value>
           </div>
