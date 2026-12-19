@@ -22,7 +22,7 @@ export function KillsPanel({ header, kills, demoPath, tickrate, rounds, emptyMes
 
   return (
     <Panel header={header} fitHeight={true}>
-      <div className="flex flex-col gap-y-4">
+      <div className="flex max-h-[500px] flex-col gap-y-4 overflow-y-auto">
         {sortedKills.length === 0 && <p className="text-gray-700">{emptyMessage}</p>}
         {sortedKills.map((kill, index) => {
           const { tick, victimName, killerSteamId, roundNumber } = kill;
