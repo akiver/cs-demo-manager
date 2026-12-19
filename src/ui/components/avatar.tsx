@@ -12,10 +12,11 @@ type Props = {
 
 export function Avatar({ avatarUrl, playerName, playerColor, size }: Props) {
   const defaultAvatarPath = window.csdm.getDefaultPlayerAvatar();
-  const [src, setSrc] = useState(avatarUrl);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const src = avatarUrl && avatarUrl !== failedUrl ? avatarUrl : defaultAvatarPath;
 
   const onError = () => {
-    setSrc(defaultAvatarPath);
+    setFailedUrl(avatarUrl);
   };
 
   return (
@@ -29,7 +30,7 @@ export function Avatar({ avatarUrl, playerName, playerColor, size }: Props) {
         height: size,
       }}
       title={playerName}
-      src={src || defaultAvatarPath}
+      src={src}
       onError={onError}
     />
   );

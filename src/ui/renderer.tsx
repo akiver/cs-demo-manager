@@ -6,7 +6,7 @@ import { RouterProvider } from 'react-router';
 import { onWindowError } from 'csdm/common/on-window-error';
 import { router } from 'csdm/ui/router';
 import { ThemeName } from 'csdm/common/types/theme-name';
-import { isSelectAllKeyboardEvent } from 'csdm/ui/keyboard/keyboard';
+import { isEditableTarget, isSelectAllKeyboardEvent } from 'csdm/ui/keyboard/keyboard';
 import { ROOT_ELEMENT_ID } from 'csdm/ui/shared/element-ids';
 import './index.css';
 
@@ -18,11 +18,7 @@ window.addEventListener('unhandledrejection', (error) => {
   }
 });
 window.addEventListener('keydown', (event) => {
-  if (
-    isSelectAllKeyboardEvent(event) &&
-    !(event.target instanceof HTMLInputElement) &&
-    !(event.target instanceof HTMLTextAreaElement)
-  ) {
+  if (isSelectAllKeyboardEvent(event) && !isEditableTarget(event.target)) {
     event.preventDefault();
   }
 });

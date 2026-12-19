@@ -9,3 +9,15 @@ export function isSelectAllKeyboardEvent(event: KeyboardEvent): boolean {
 
   return isCtrlOrCmdEvent(event);
 }
+
+export function isEditableTarget(target: EventTarget | null) {
+  return (
+    target instanceof HTMLInputElement ||
+    target instanceof HTMLTextAreaElement ||
+    (target instanceof HTMLElement && target.isContentEditable)
+  );
+}
+
+export function hasModifierKey(event: KeyboardEvent) {
+  return event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
+}

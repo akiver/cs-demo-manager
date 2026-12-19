@@ -484,6 +484,7 @@ msgid "Copy share code"
 msgstr "Copy share code"
 
 #: src/ui/components/buttons/copy-steamid-button.tsx
+#: src/ui/match/players/player-action-bar.tsx
 msgid "Copy SteamID"
 msgstr "Copy SteamID"
 
@@ -5029,14 +5030,23 @@ msgid "Banned player"
 msgstr "Banned player"
 
 #: src/ui/match/players/player-action-bar.tsx
-msgctxt "Button"
-msgid "Copy crosshair code"
-msgstr "Copy crosshair code"
+msgid "Player actions"
+msgstr "Player actions"
 
 #: src/ui/match/players/player-action-bar.tsx
 msgctxt "Button"
 msgid "See global stats"
 msgstr "See global stats"
+
+#: src/ui/match/players/player-action-bar.tsx
+msgctxt "Button"
+msgid "Open Steam profile"
+msgstr "Open Steam profile"
+
+#: src/ui/match/players/player-action-bar.tsx
+msgctxt "Button"
+msgid "Copy crosshair code"
+msgstr "Copy crosshair code"
 
 #: src/ui/match/players/player-rounds.tsx
 msgid "Round {number}"
@@ -5204,6 +5214,21 @@ msgstr "Utility & objectives"
 msgctxt "Stats group"
 msgid "Other"
 msgstr "Other"
+
+#: src/ui/match/players/player-switcher.tsx
+msgctxt "Player kills / deaths / assists"
+msgid "{killCount} K / {deathCount} D / {assistCount} A"
+msgstr "{killCount} K / {deathCount} D / {assistCount} A"
+
+#: src/ui/match/players/player-switcher.tsx
+msgctxt "Tooltip"
+msgid "Previous player (←)"
+msgstr "Previous player (←)"
+
+#: src/ui/match/players/player-switcher.tsx
+msgctxt "Tooltip"
+msgid "Next player (→)"
+msgstr "Next player (→)"
 
 #: src/ui/match/players/rating-panel.tsx
 msgctxt "Panel label"

@@ -4,10 +4,6 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Content } from 'csdm/ui/components/content';
 import { Message } from 'csdm/ui/components/message';
 import { useCurrentMatch } from '../use-current-match';
-import { buildMatchPlayerPath } from 'csdm/ui/routes-paths';
-import { Avatar } from 'csdm/ui/components/avatar';
-import { TabLinks } from 'csdm/ui/components/tabs/tab-links';
-import { TabLink } from 'csdm/ui/components/tabs/tab-link';
 import { KillsPanel } from './kills-panel';
 import { WeaponsPanel } from './weapons-panel';
 import { ClutchesPanel } from './clutches-panel';
@@ -40,19 +36,7 @@ export function MatchPlayers() {
 
   return (
     <>
-      <TabLinks>
-        {match.players.map((player) => {
-          return (
-            <TabLink key={player.steamId} url={buildMatchPlayerPath(match.checksum, player.steamId)}>
-              <div className="flex items-center gap-x-4">
-                <Avatar avatarUrl={player.avatar} playerName={player.name} size={20} />
-                <p>{player.name}</p>
-              </div>
-            </TabLink>
-          );
-        })}
-      </TabLinks>
-      <PlayerActionBar player={player} />
+      <PlayerActionBar match={match} player={player} />
       <Content>
         <div className="flex flex-col gap-y-12">
           <PlayerStats match={match} player={player} />
