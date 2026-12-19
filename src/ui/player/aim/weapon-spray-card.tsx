@@ -160,24 +160,17 @@ export function WeaponSprayCard({ average }: Props) {
   return (
     <div className="flex flex-col gap-y-8 rounded-4 border border-gray-300 bg-gray-75 p-12">
       <div className="flex items-center gap-x-8">
-        <div className="flex flex-1 flex-wrap items-center justify-center gap-x-12 gap-y-4">
-          <LegendItem line="player">
-            <Trans context="Spray chart legend">Player</Trans>
-          </LegendItem>
-          <LegendItem line="weapon">
-            <span className="flex items-center gap-x-4">
-              {average.weaponName}
-              <WeaponIcon height={20} />
-            </span>
-          </LegendItem>
+        <div className="flex flex-1 items-center gap-x-8">
+          <h3 className="text-body-strong">{average.weaponName}</h3>
+          <WeaponIcon height={20} />
         </div>
         <Tooltip
           content={
             <>
               <p>
                 <Trans>
-                  The player's line is the median mouse movement of their sprays, the weapon's line is the movement that
-                  cancels its recoil.
+                  The player's line is the median mouse movement of their sprays, the ideal line is the movement that
+                  cancels the weapon's recoil.
                 </Trans>
               </p>
               <p>
@@ -202,6 +195,14 @@ export function WeaponSprayCard({ average }: Props) {
         <Path points={average.weapon} radius={radius} line="weapon" />
         <Path points={average.player} radius={radius} line="player" />
       </svg>
+      <div className="flex items-center justify-center gap-x-12">
+        <LegendItem line="player">
+          <Trans context="Spray chart legend">Player</Trans>
+        </LegendItem>
+        <LegendItem line="weapon">
+          <Trans context="Spray chart legend">Ideal</Trans>
+        </LegendItem>
+      </div>
       <div className="flex flex-col gap-y-4">
         <Stat label={<Trans>Sprays</Trans>}>{average.sprayCount}</Stat>
         <Stat

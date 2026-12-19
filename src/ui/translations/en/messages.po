@@ -6903,13 +6903,8 @@ msgid "No sprays found. Demos analyzed with a previous version must be analyzed 
 msgstr "No sprays found. Demos analyzed with a previous version must be analyzed again."
 
 #: src/ui/player/aim/weapon-spray-card.tsx
-msgctxt "Spray chart legend"
-msgid "Player"
-msgstr "Player"
-
-#: src/ui/player/aim/weapon-spray-card.tsx
-msgid "The player's line is the median mouse movement of their sprays, the weapon's line is the movement that cancels its recoil."
-msgstr "The player's line is the median mouse movement of their sprays, the weapon's line is the movement that cancels its recoil."
+msgid "The player's line is the median mouse movement of their sprays, the ideal line is the movement that cancels the weapon's recoil."
+msgstr "The player's line is the median mouse movement of their sprays, the ideal line is the movement that cancels the weapon's recoil."
 
 #: src/ui/player/aim/weapon-spray-card.tsx
 msgid "A spray is 3 or more bullets fired without releasing the trigger."
@@ -6918,6 +6913,16 @@ msgstr "A spray is 3 or more bullets fired without releasing the trigger."
 #: src/ui/player/aim/weapon-spray-card.tsx
 msgid "Each grid square is 1 degree."
 msgstr "Each grid square is 1 degree."
+
+#: src/ui/player/aim/weapon-spray-card.tsx
+msgctxt "Spray chart legend"
+msgid "Player"
+msgstr "Player"
+
+#: src/ui/player/aim/weapon-spray-card.tsx
+msgctxt "Spray chart legend"
+msgid "Ideal"
+msgstr "Ideal"
 
 #: src/ui/player/aim/weapon-spray-card.tsx
 msgid "Pull down"
