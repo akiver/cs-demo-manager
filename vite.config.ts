@@ -82,6 +82,10 @@ export default defineConfig({
       },
       'better-tailwindcss': {
         entryPoint: 'src/ui/index.css',
+        selectors: {
+          // tw`...` marks classes outside a className, see src/ui/styles/tw.ts.
+          extends: [{ kind: 'tag', name: '^tw$' }],
+        },
       },
     },
     ignorePatterns: [

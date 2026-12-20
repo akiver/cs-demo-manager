@@ -14,7 +14,7 @@ export function AvatarCell({ avatarUrl, playerName, playerColor }: Props) {
   return (
     <img
       src={src}
-      className={playerColor ? `border ${getPlayerColorBorderClassName(playerColor)}` : undefined}
+      className={getPlayerColorBorderClassName(playerColor)}
       alt={playerName}
       title={playerName}
       onError={() => {

@@ -140,7 +140,13 @@ export function PlayerSwitcher({ match, player }: Props) {
                       );
                     }}
                   >
-                    <Avatar avatarUrl={teamPlayer.avatar} playerColor={teamPlayer.color} size={24} />
+                    <Avatar
+                      avatarUrl={teamPlayer.avatar}
+                      playerName={teamPlayer.name}
+                      playerColor={teamPlayer.color}
+                      size={24}
+                      showNameOnHover={false}
+                    />
                   </NavLink>
                 </Tooltip>
               ))}

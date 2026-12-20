@@ -20,6 +20,7 @@
     "csgo-server-plugin/csgo-server-plugin/deps": true
   },
   "tailwindCSS.rootFontSize": 14,
+  "tailwindCSS.classFunctions": ["tw"],
   "js/ts.tsdk.path": "node_modules/typescript/lib",
   "[c]": {
     "editor.defaultFormatter": "ms-vscode.cpptools"
