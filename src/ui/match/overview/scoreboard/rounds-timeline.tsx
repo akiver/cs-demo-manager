@@ -14,7 +14,7 @@ type LineProps = {
 function Line({ sideTeamA, winnerSide }: LineProps) {
   return (
     <div
-      className="mx-4 flex h-[2px] grow"
+      className="mx-4 flex h-2 grow"
       style={{
         alignSelf: sideTeamA === winnerSide ? 'flex-start' : 'flex-end',
         backgroundColor: getTeamColor(winnerSide),

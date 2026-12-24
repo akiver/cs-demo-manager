@@ -70,7 +70,7 @@ export function TickContextMenu({ tick }: Props) {
               >
                 <div className="flex items-center gap-x-12">
                   <div className="size-12 rounded-full" style={{ backgroundColor: camera.color }} />
-                  <p className="max-w-[300px] truncate" title={camera.name}>
+                  <p className="max-w-300 truncate" title={camera.name}>
                     {camera.name}
                   </p>
                 </div>

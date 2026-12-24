@@ -11,7 +11,7 @@ export function Indicator({ ref, color, leftX }: Props) {
   return (
     <div
       ref={ref}
-      className="absolute h-full w-[2px]"
+      className="absolute h-full w-2"
       style={{
         backgroundColor: color,
         left: `${leftX}px`,

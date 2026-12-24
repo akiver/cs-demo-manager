@@ -11,7 +11,7 @@ type RowProps = {
 
 function Row({ title, value, tooltip }: RowProps) {
   return (
-    <Tooltip content={<div className="max-w-[300px]">{tooltip}</div>}>
+    <Tooltip content={<div className="max-w-300">{tooltip}</div>}>
       <div>
         <PanelRow>
           <p>{title}</p>

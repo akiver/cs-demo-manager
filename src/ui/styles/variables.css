@@ -69,6 +69,7 @@
 
   --spacing-*: initial;
   --spacing-0: 0;
+  --spacing-2: 2px;
   --spacing-4: 4px;
   --spacing-8: 8px;
   --spacing-10: 10px;
@@ -110,6 +111,8 @@
 
   --min-width-40: 40px;
   --min-width-48: 48px;
+
+  --max-width-300: 300px;
 
   --transition-property-stroke-dashoffset: stroke-dashoffset;
 
