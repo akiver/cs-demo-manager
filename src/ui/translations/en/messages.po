@@ -7143,6 +7143,40 @@ msgctxt "Panel label"
 msgid "Best weapon"
 msgstr "Best weapon"
 
+#: src/ui/player/overview/player-overview.tsx
+msgctxt "Stats group"
+msgid "Performance"
+msgstr "Performance"
+
+#: src/ui/player/overview/player-overview.tsx
+msgctxt "Stats group"
+msgid "Matches"
+msgstr "Matches"
+
+#: src/ui/player/overview/player-overview.tsx
+msgctxt "Stats group"
+msgid "Aim and weapons"
+msgstr "Aim and weapons"
+
+#: src/ui/player/overview/player-overview.tsx
+msgctxt "Stats group"
+msgid "Duels"
+msgstr "Duels"
+
+#: src/ui/player/overview/player-overview.tsx
+msgctxt "Stats group"
+msgid "Utility and objectives"
+msgstr "Utility and objectives"
+
+#: src/ui/player/overview/player-overview.tsx
+msgctxt "Stats group"
+msgid "Account"
+msgstr "Account"
+
+#: src/ui/player/overview/player-overview.tsx
+msgid "Comment"
+msgstr "Comment"
+
 #: src/ui/player/overview/player-utilities-panel.tsx
 msgctxt "Panel title"
 msgid "Utilities"
