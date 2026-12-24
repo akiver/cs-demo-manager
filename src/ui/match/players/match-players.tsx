@@ -1,71 +1,36 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useParams } from 'react-router';
-import { Trans, useLingui } from '@lingui/react/macro';
+import { Trans } from '@lingui/react/macro';
 import { Content } from 'csdm/ui/components/content';
 import { Message } from 'csdm/ui/components/message';
 import { useCurrentMatch } from '../use-current-match';
-import { KillsPanel } from './kills-panel';
-import { WeaponsPanel } from './weapons-panel';
-import { ClutchesPanel } from './clutches-panel';
 import { SpraysSection } from './sprays-section';
 import { PlayerActionBar } from './player-action-bar';
-import { PlayerStats } from './player-stats';
+import { PlayerHeadlineStats, PlayerStats, PlayerWeapons } from './player-stats';
 import { PlayerRounds } from './player-rounds';
-import type { Kill } from 'csdm/common/types/kill';
-import type { Clutch } from 'csdm/common/types/clutch';
 
 export function MatchPlayers() {
-  const { t } = useLingui();
   const match = useCurrentMatch();
   const { steamId } = useParams<{ steamId: string }>();
   const player = match.players.find((player) => player.steamId === steamId);
-  // Kept when switching to another player to compare what they did in the same round.
-  const [selectedRoundNumber, setSelectedRoundNumber] = useState<number>();
 
   if (player === undefined) {
     return <Message message={<Trans>Player not found.</Trans>} />;
   }
 
-  const isInSelectedRound = ({ roundNumber }: Kill | Clutch) => {
-    return selectedRoundNumber === undefined || roundNumber === selectedRoundNumber;
-  };
-  const allKills = match.kills.filter((kill) => kill.killerSteamId === steamId);
-  const killsAndDeaths = match.kills.filter((kill) => {
-    return (kill.killerSteamId === steamId || kill.victimSteamId === steamId) && isInSelectedRound(kill);
-  });
-
   return (
     <>
       <PlayerActionBar match={match} player={player} />
       <Content>
-        <div className="flex flex-col gap-y-12">
-          <PlayerStats match={match} player={player} />
-          <SpraysSection match={match} player={player} />
-          <PlayerRounds
-            match={match}
-            player={player}
-            selectedRoundNumber={selectedRoundNumber}
-            onRoundClick={setSelectedRoundNumber}
-          />
-          <div className="flex flex-wrap gap-8">
-            <KillsPanel
-              header={t`Kills and deaths`}
-              kills={killsAndDeaths}
-              emptyMessage={<Trans>No kills or deaths</Trans>}
-              demoPath={match.demoFilePath}
-              tickrate={match.tickrate}
-              rounds={match.rounds}
-            />
-            <div className="flex flex-col gap-y-8">
-              <WeaponsPanel match={match} player={player} kills={allKills} />
-              <ClutchesPanel
-                clutches={match.clutches.filter(isInSelectedRound)}
-                demoPath={match.demoFilePath}
-                game={match.game}
-                playerSteamId={player.steamId}
-                tickrate={match.tickrate}
-              />
+        <div className="@container flex flex-col gap-y-12">
+          <PlayerHeadlineStats match={match} player={player} />
+          <PlayerRounds match={match} player={player} />
+          <div className="grid items-start gap-12 @[1100px]:grid-cols-[auto_1fr]">
+            <div className="flex min-w-0 flex-col gap-y-12">
+              <PlayerWeapons match={match} player={player} />
+              <PlayerStats player={player} />
             </div>
+            <SpraysSection match={match} player={player} />
           </div>
         </div>
       </Content>

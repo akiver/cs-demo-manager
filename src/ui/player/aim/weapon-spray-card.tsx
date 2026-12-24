@@ -16,18 +16,15 @@ type ViewBox = {
 };
 
 const VIEW_ASPECT_RATIO = 3 / 4;
-// The chart always shows at least 4 degrees vertically, otherwise a short spray would be stretched to fill it and look
-// much bigger than it is.
+// Without a minimum height in degrees, a short spray would be stretched to fill the chart and look bigger than it is.
 const MIN_VIEW_HEIGHT = 4;
 const VIEW_MARGIN = 0.15;
-// How far from a perfect pull down (1) a ratio is still good, or only a bit off.
 const PULL_DOWN_GOOD_TOLERANCE = 0.15;
 const PULL_DOWN_OFF_TOLERANCE = 0.3;
-// How far the chart follows the player's line around the weapon's one, as a share of the height of the weapon's one.
-// Without a limit, a player who flicks to a target would make the weapon's line too small to be read.
+// The chart follows the player's line only within this share of the height of the weapon's line, because a player who
+// flicks to a target would make the weapon's line too small to be read.
 const PLAYER_MAX_OVERFLOW = 0.5;
 
-// The range of the weapon's line, extended to the player's one within the overflow.
 function getRange(weaponValues: number[], playerValues: number[], overflow: number) {
   const weaponMin = Math.min(...weaponValues);
   const weaponMax = Math.max(...weaponValues);
@@ -178,7 +175,7 @@ export function WeaponSprayCard({ average }: Props) {
   const viewBox = getViewBox(average);
   const radius = viewBox.width * 0.01;
   const WeaponIcon = WEAPONS_ICONS[average.weaponName];
-  // The player's line may be shorter than the weapon's one, both share the bullet where the dashes start.
+  // Both parts of the weapon's line contain the bullet where the dashes start, so that there is no gap between them.
   const playerBulletCount = average.player.length;
   const comparedWeaponPoints = average.weapon.slice(0, playerBulletCount);
   const remainingWeaponPoints = average.weapon.slice(playerBulletCount - 1);

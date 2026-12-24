@@ -1,7 +1,7 @@
 import React, { useEffect, type ReactNode } from 'react';
 import clsx from 'clsx';
 import { NavLink, useLocation, useNavigate } from 'react-router';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import type { Match } from 'csdm/common/types/match';
 import type { MatchPlayer } from 'csdm/common/types/match-player';
 import { buildMatchPlayerPath } from 'csdm/ui/routes-paths';
@@ -36,17 +36,19 @@ function buildTeams(match: Match): TeamPlayers[] {
 }
 
 type ArrowButtonProps = {
+  label: string;
   tooltip: ReactNode;
   onClick: () => void;
   children: ReactNode;
 };
 
-function ArrowButton({ tooltip, onClick, children }: ArrowButtonProps) {
+function ArrowButton({ label, tooltip, onClick, children }: ArrowButtonProps) {
   return (
     <Tooltip content={tooltip}>
       <button
         type="button"
         className="flex size-24 items-center justify-center rounded-4 text-gray-800 hover:bg-gray-200 hover:text-gray-900"
+        aria-label={label}
         onClick={onClick}
       >
         {children}
@@ -76,16 +78,18 @@ type Props = {
 };
 
 export function PlayerSwitcher({ match, player }: Props) {
+  const { t } = useLingui();
   const navigate = useNavigate();
-  // Pass the location state, otherwise the previous/next match arrows would not work after switching player.
-  const { state } = useLocation();
+  // Without the location state, the previous/next match arrows wouldn't work after switching player. The search is kept
+  // so that the selected round stays the same and what the players did in it can be compared.
+  const { state, search } = useLocation();
   const teams = buildTeams(match);
   const players = teams.flatMap((team) => team.players);
   const index = players.findIndex(({ steamId }) => steamId === player.steamId);
 
   const goToPlayer = async (offset: number) => {
     const nextPlayer = players[(index + offset + players.length) % players.length];
-    await navigate(buildMatchPlayerPath(match.checksum, nextPlayer.steamId), { state });
+    await navigate({ pathname: buildMatchPlayerPath(match.checksum, nextPlayer.steamId), search }, { state });
   };
 
   useEffect(() => {
@@ -110,11 +114,15 @@ export function PlayerSwitcher({ match, player }: Props) {
 
   return (
     <nav className="flex w-max items-center gap-x-8">
-      <ArrowButton tooltip={<Trans context="Tooltip">Previous player (←)</Trans>} onClick={() => goToPlayer(-1)}>
+      <ArrowButton
+        label={t`Previous player`}
+        tooltip={<Trans context="Tooltip">Previous player (←)</Trans>}
+        onClick={() => goToPlayer(-1)}
+      >
         <LeftArrowIcon height={14} />
       </ArrowButton>
       {teams.map((team, index) => {
-        // Like a scoreboard, the second team is mirrored around the scores: Team A ◉◉◉ 8 : 13 ◉◉◉ Team B.
+        // The second team is mirrored around the scores like on a scoreboard, as in Team A ◉◉◉ 8 : 13 ◉◉◉ Team B.
         const isSecondTeam = index === 1;
         const name = <p className="whitespace-nowrap">{team.name}</p>;
         const score = (
@@ -129,7 +137,7 @@ export function PlayerSwitcher({ match, player }: Props) {
               {team.players.map((teamPlayer) => (
                 <Tooltip key={teamPlayer.steamId} content={<PlayerTooltip player={teamPlayer} />} delay={100}>
                   <NavLink
-                    to={buildMatchPlayerPath(match.checksum, teamPlayer.steamId)}
+                    to={{ pathname: buildMatchPlayerPath(match.checksum, teamPlayer.steamId), search }}
                     state={state}
                     className={({ isActive }) => {
                       return clsx(
@@ -155,7 +163,11 @@ export function PlayerSwitcher({ match, player }: Props) {
           </div>
         );
       })}
-      <ArrowButton tooltip={<Trans context="Tooltip">Next player (→)</Trans>} onClick={() => goToPlayer(1)}>
+      <ArrowButton
+        label={t`Next player`}
+        tooltip={<Trans context="Tooltip">Next player (→)</Trans>}
+        onClick={() => goToPlayer(1)}
+      >
         <RightArrowIcon height={14} />
       </ArrowButton>
     </nav>

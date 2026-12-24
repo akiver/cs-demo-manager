@@ -1718,7 +1718,7 @@ msgstr "Win"
 
 #: src/ui/components/maps-stats.tsx
 #: src/ui/components/panels/clutches.tsx
-#: src/ui/match/players/player-rounds.tsx
+#: src/ui/match/players/round-summary.tsx
 #: src/ui/team/economy/teams-round-outcomes-by-economy-type-chart.tsx
 msgid "Lost"
 msgstr "Lost"
@@ -2329,7 +2329,7 @@ msgid "Average kills/round"
 msgstr "Average kills/round"
 
 #: src/ui/components/panels/clutches.tsx
-#: src/ui/match/players/player-rounds.tsx
+#: src/ui/match/players/round-summary.tsx
 #: src/ui/team/economy/teams-round-outcomes-by-economy-type-chart.tsx
 msgid "Won"
 msgstr "Won"
@@ -2371,13 +2371,13 @@ msgid "1v5"
 msgstr "1v5"
 
 #: src/ui/components/panels/headshot-panel.tsx
+#: src/ui/match/players/player-stats-panels.tsx
 msgctxt "Panel title"
 msgid "HS%"
 msgstr "HS%"
 
 #: src/ui/components/panels/headshot-panel.tsx
-#: src/ui/match/players/clutches-panel.tsx
-#: src/ui/match/players/weapons-panel.tsx
+#: src/ui/match/players/weapons-table.tsx
 msgctxt "Panel label"
 msgid "Kills"
 msgstr "Kills"
@@ -2418,6 +2418,7 @@ msgid "KAST"
 msgstr "KAST"
 
 #: src/ui/components/panels/kill-death-ratio-panel.tsx
+#: src/ui/match/players/player-stats-panels.tsx
 msgctxt "Panel title"
 msgid "K/D"
 msgstr "K/D"
@@ -2491,7 +2492,6 @@ msgid "Hostage rescued"
 msgstr "Hostage rescued"
 
 #: src/ui/components/panels/rounds-panel.tsx
-#: src/ui/match/players/player-stats-panels.tsx
 msgctxt "Panel label"
 msgid "Total"
 msgstr "Total"
@@ -2532,42 +2532,6 @@ msgstr "Avg time to kill"
 #: src/ui/components/panels/time-to-damage-panels.tsx
 msgid "Average time between the moment the player saw an enemy and the moment they killed them."
 msgstr "Average time between the moment the player saw an enemy and the moment they killed them."
-
-#: src/ui/components/panels/utilities-panel.tsx
-#: src/ui/player/overview/player-utilities-panel.tsx
-msgctxt "Panel title"
-msgid "Utilities"
-msgstr "Utilities"
-
-#: src/ui/components/panels/utilities-panel.tsx
-msgctxt "Panel label"
-msgid "HE grenades"
-msgstr "HE grenades"
-
-#: src/ui/components/panels/utilities-panel.tsx
-msgctxt "Panel label"
-msgid "Flashbangs"
-msgstr "Flashbangs"
-
-#: src/ui/components/panels/utilities-panel.tsx
-msgctxt "Panel label"
-msgid "Smokes"
-msgstr "Smokes"
-
-#: src/ui/components/panels/utilities-panel.tsx
-msgctxt "Panel label"
-msgid "Molotovs"
-msgstr "Molotovs"
-
-#: src/ui/components/panels/utilities-panel.tsx
-msgctxt "Panel label"
-msgid "Incendiaries"
-msgstr "Incendiaries"
-
-#: src/ui/components/panels/utilities-panel.tsx
-msgctxt "Panel label"
-msgid "Decoys"
-msgstr "Decoys"
 
 #: src/ui/components/panels/weapon-inspections-panel.tsx
 msgctxt "Panel title"
@@ -4369,6 +4333,7 @@ msgstr "Fire"
 
 #: src/ui/match/grenades/stats/labels/fire-labels.tsx
 #: src/ui/match/grenades/stats/labels/he-grenade-labels.tsx
+#: src/ui/match/players/player-rounds.tsx
 #: src/ui/match/rounds/round/players-information.tsx
 #: src/ui/match/weapons/weapons-accuracy.tsx
 msgid "Damage"
@@ -4654,6 +4619,7 @@ msgid "Checksum"
 msgstr "Checksum"
 
 #: src/ui/match/overview/scoreboard/rounds-timeline.tsx
+#: src/ui/match/players/player-rounds.tsx
 #: src/ui/match/rounds/overview/rounds-entries.tsx
 msgctxt "Tooltip"
 msgid "Switch sides"
@@ -4972,54 +4938,6 @@ msgctxt "Table header tooltip"
 msgid "1 versus 1 won"
 msgstr "1 versus 1 won"
 
-#: src/ui/match/players/clutches-panel.tsx
-#: src/ui/match/rounds/round/clutches.tsx
-msgctxt "Panel title"
-msgid "Clutches"
-msgstr "Clutches"
-
-#: src/ui/match/players/clutches-panel.tsx
-msgctxt "Panel label"
-msgid "Round"
-msgstr "Round"
-
-#: src/ui/match/players/clutches-panel.tsx
-msgctxt "Panel label"
-msgid "Situation"
-msgstr "Situation"
-
-#: src/ui/match/players/clutches-panel.tsx
-msgctxt "Panel label"
-msgid "Won"
-msgstr "Won"
-
-#: src/ui/match/players/clutches-panel.tsx
-msgctxt "Panel label"
-msgid "Survived"
-msgstr "Survived"
-
-#: src/ui/match/players/clutches-panel.tsx
-msgctxt "Clutch situation"
-msgid "1v{opponentCount}"
-msgstr "1v{opponentCount}"
-
-#: src/ui/match/players/clutches-panel.tsx
-msgctxt "Tooltip"
-msgid "Watch clutch"
-msgstr "Watch clutch"
-
-#: src/ui/match/players/kills-panel.tsx
-#: src/ui/match/rounds/overview/round-entry.tsx
-#: src/ui/search/results/result-row.tsx
-msgid "Round {roundNumber}"
-msgstr "Round {roundNumber}"
-
-#: src/ui/match/players/kills-panel.tsx
-#: src/ui/match/rounds/round/kill-feed.tsx
-msgctxt "Tooltip"
-msgid "Watch kill"
-msgstr "Watch kill"
-
 #: src/ui/match/players/match-players-loader.tsx
 msgid "No players found."
 msgstr "No players found."
@@ -5030,14 +4948,6 @@ msgstr "No players found."
 #: src/ui/settings/downloads/use-add-renown-account.tsx
 msgid "Player not found."
 msgstr "Player not found."
-
-#: src/ui/match/players/match-players.tsx
-msgid "Kills and deaths"
-msgstr "Kills and deaths"
-
-#: src/ui/match/players/match-players.tsx
-msgid "No kills or deaths"
-msgstr "No kills or deaths"
 
 #: src/ui/match/players/player-action-bar.tsx
 msgctxt "Tooltip"
@@ -5064,36 +4974,82 @@ msgid "Copy crosshair code"
 msgstr "Copy crosshair code"
 
 #: src/ui/match/players/player-rounds.tsx
+#: src/ui/match/players/round-detail.tsx
 msgid "Round {number}"
 msgstr "Round {number}"
 
 #: src/ui/match/players/player-rounds.tsx
-msgid "Ace"
-msgstr "Ace"
+msgctxt "Rounds legend"
+msgid "Round won"
+msgstr "Round won"
 
 #: src/ui/match/players/player-rounds.tsx
-msgid "{killCount}K"
-msgstr "{killCount}K"
+msgctxt "Rounds legend"
+msgid "Round lost"
+msgstr "Round lost"
+
+#: src/ui/match/players/player-rounds.tsx
+msgctxt "Rounds legend"
+msgid "Kill"
+msgstr "Kill"
+
+#: src/ui/match/players/player-rounds.tsx
+msgctxt "Rounds legend"
+msgid "Headshot kill"
+msgstr "Headshot kill"
+
+#: src/ui/match/players/player-rounds.tsx
+msgctxt "Rounds legend"
+msgid "Damage"
+msgstr "Damage"
+
+#: src/ui/match/players/player-rounds.tsx
+msgctxt "Rounds legend"
+msgid "Died"
+msgstr "Died"
+
+#: src/ui/match/players/player-rounds.tsx
+msgctxt "Rounds legend"
+msgid "Bomb planted"
+msgstr "Bomb planted"
+
+#: src/ui/match/players/player-rounds.tsx
+msgctxt "Rounds legend"
+msgid "Bomb defused"
+msgstr "Bomb defused"
+
+#: src/ui/match/players/player-rounds.tsx
+msgctxt "Rounds legend"
+msgid "Hostage rescued"
+msgstr "Hostage rescued"
+
+#: src/ui/match/players/player-rounds.tsx
+msgid "Round {number} won"
+msgstr "Round {number} won"
+
+#: src/ui/match/players/player-rounds.tsx
+msgid "Round {number} lost"
+msgstr "Round {number} lost"
+
+#: src/ui/match/players/player-rounds.tsx
+msgid "{killCount, plural, one {# kill} other {# kills}}"
+msgstr "{killCount, plural, one {# kill} other {# kills}}"
 
 #: src/ui/match/players/player-rounds.tsx
 msgid "{damage} damage"
 msgstr "{damage} damage"
 
 #: src/ui/match/players/player-rounds.tsx
-msgid "Opening kill"
-msgstr "Opening kill"
+msgid "Died"
+msgstr "Died"
 
 #: src/ui/match/players/player-rounds.tsx
-msgid "Opening death"
-msgstr "Opening death"
+msgid "1v{opponentCount} clutch won"
+msgstr "1v{opponentCount} clutch won"
 
 #: src/ui/match/players/player-rounds.tsx
-msgid "1v{opponentCount} won"
-msgstr "1v{opponentCount} won"
-
-#: src/ui/match/players/player-rounds.tsx
-msgid "1v{opponentCount} lost"
-msgstr "1v{opponentCount} lost"
+msgid "1v{opponentCount} clutch lost"
+msgstr "1v{opponentCount} clutch lost"
 
 #: src/ui/match/players/player-rounds.tsx
 msgid "Bomb planted"
@@ -5104,14 +5060,52 @@ msgid "Bomb defused"
 msgstr "Bomb defused"
 
 #: src/ui/match/players/player-rounds.tsx
+msgid "Hostage rescued"
+msgstr "Hostage rescued"
+
+#: src/ui/match/players/player-rounds.tsx
+msgid "{killCount}K"
+msgstr "{killCount}K"
+
+#: src/ui/match/players/player-rounds.tsx
+msgctxt "Clutch situation"
+msgid "1v{opponentCount}"
+msgstr "1v{opponentCount}"
+
+#: src/ui/match/players/player-rounds.tsx
 msgctxt "Stats group"
 msgid "Rounds"
 msgstr "Rounds"
 
 #: src/ui/match/players/player-rounds.tsx
-msgctxt "Button"
-msgid "Show all rounds"
-msgstr "Show all rounds"
+msgid "Press Shift+← or Shift+→ to select the previous or next round."
+msgstr "Press Shift+← or Shift+→ to select the previous or next round."
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgid "Kills / Deaths / Assists"
+msgstr "Kills / Deaths / Assists"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgid "Average kills per round"
+msgstr "Average kills per round"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgctxt "Panel title"
+msgid "KPR"
+msgstr "KPR"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgid "Average deaths per round"
+msgstr "Average deaths per round"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgctxt "Panel title"
+msgid "DPR"
+msgstr "DPR"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgid "{headshotCount, plural, one {# headshot} other {# headshots}}"
+msgstr "{headshotCount, plural, one {# headshot} other {# headshots}}"
 
 #: src/ui/match/players/player-stats-panels.tsx
 #: src/ui/player/overview/player-opening-duels-panel.tsx
@@ -5130,27 +5124,10 @@ msgid "First deaths"
 msgstr "First deaths"
 
 #: src/ui/match/players/player-stats-panels.tsx
+#: src/ui/player/overview/player-opening-duels-panel.tsx
 msgctxt "Panel label"
-msgid "Success"
-msgstr "Success"
-
-#: src/ui/match/players/player-stats-panels.tsx
-msgctxt "Panel label"
-msgid "First trade kills"
-msgstr "First trade kills"
-
-#: src/ui/match/players/player-stats-panels.tsx
-msgid "Opening kills that revenged a teammate who died within the last 5 seconds"
-msgstr "Opening kills that revenged a teammate who died within the last 5 seconds"
-
-#: src/ui/match/players/player-stats-panels.tsx
-msgctxt "Panel label"
-msgid "First trade deaths"
-msgstr "First trade deaths"
-
-#: src/ui/match/players/player-stats-panels.tsx
-msgid "Opening deaths revenged by a teammate within 5 seconds"
-msgstr "Opening deaths revenged by a teammate within 5 seconds"
+msgid "Win rate"
+msgstr "Win rate"
 
 #: src/ui/match/players/player-stats-panels.tsx
 msgctxt "Panel title"
@@ -5176,13 +5153,26 @@ msgid "Deaths revenged by a teammate within 5 seconds"
 msgstr "Deaths revenged by a teammate within 5 seconds"
 
 #: src/ui/match/players/player-stats-panels.tsx
-msgid "Clutches won out of the clutches played"
-msgstr "Clutches won out of the clutches played"
+msgctxt "Panel label"
+msgid "First trade kills"
+msgstr "First trade kills"
 
 #: src/ui/match/players/player-stats-panels.tsx
-msgctxt "Panel title"
-msgid "Clutches won"
-msgstr "Clutches won"
+msgid "Kills that revenged the first death of the round within 5 seconds"
+msgstr "Kills that revenged the first death of the round within 5 seconds"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgctxt "Panel label"
+msgid "First trade deaths"
+msgstr "First trade deaths"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgid "Opening deaths revenged by a teammate within 5 seconds"
+msgstr "Opening deaths revenged by a teammate within 5 seconds"
+
+#: src/ui/match/players/player-stats-panels.tsx
+msgid "Damage done to enemies with grenades"
+msgstr "Damage done to enemies with grenades"
 
 #: src/ui/match/players/player-stats-panels.tsx
 msgctxt "Panel title"
@@ -5191,8 +5181,8 @@ msgstr "Utility damage"
 
 #: src/ui/match/players/player-stats-panels.tsx
 msgctxt "Panel label"
-msgid "Per round"
-msgstr "Per round"
+msgid "{roundedAverage}/round"
+msgstr "{roundedAverage}/round"
 
 #: src/ui/match/players/player-stats-panels.tsx
 msgctxt "Panel title"
@@ -5205,29 +5195,17 @@ msgid "No-scope kills"
 msgstr "No-scope kills"
 
 #: src/ui/match/players/player-stats.tsx
-msgctxt "Stats group"
-msgid "Performance"
-msgstr "Performance"
+msgid "{inspectWeaponCount, plural, one {# inspection} other {# inspections}}"
+msgstr "{inspectWeaponCount, plural, one {# inspection} other {# inspections}}"
+
+#: src/ui/match/players/player-stats.tsx
+msgid "{deathWhileInspectingWeaponCount, plural, one {# death while inspecting} other {# deaths while inspecting}}"
+msgstr "{deathWhileInspectingWeaponCount, plural, one {# death while inspecting} other {# deaths while inspecting}}"
 
 #: src/ui/match/players/player-stats.tsx
 msgctxt "Stats group"
-msgid "Aim"
-msgstr "Aim"
-
-#: src/ui/match/players/player-stats.tsx
-msgctxt "Stats group"
-msgid "Impact"
-msgstr "Impact"
-
-#: src/ui/match/players/player-stats.tsx
-msgctxt "Stats group"
-msgid "Utility & objectives"
-msgstr "Utility & objectives"
-
-#: src/ui/match/players/player-stats.tsx
-msgctxt "Stats group"
-msgid "Other"
-msgstr "Other"
+msgid "Weapons"
+msgstr "Weapons"
 
 #: src/ui/match/players/player-switcher.tsx
 msgctxt "Player kills / deaths / assists"
@@ -5235,9 +5213,17 @@ msgid "{killCount} K / {deathCount} D / {assistCount} A"
 msgstr "{killCount} K / {deathCount} D / {assistCount} A"
 
 #: src/ui/match/players/player-switcher.tsx
+msgid "Previous player"
+msgstr "Previous player"
+
+#: src/ui/match/players/player-switcher.tsx
 msgctxt "Tooltip"
 msgid "Previous player (←)"
 msgstr "Previous player (←)"
+
+#: src/ui/match/players/player-switcher.tsx
+msgid "Next player"
+msgstr "Next player"
 
 #: src/ui/match/players/player-switcher.tsx
 msgctxt "Tooltip"
@@ -5245,9 +5231,39 @@ msgid "Next player (→)"
 msgstr "Next player (→)"
 
 #: src/ui/match/players/rating-panel.tsx
-msgctxt "Panel label"
-msgid "HLTV 1.0: {rating}"
-msgstr "HLTV 1.0: {rating}"
+msgid "Rating from HLTV made of the KAST, kills, deaths, impact and damage per round, around 1.00 for an average performance"
+msgstr "Rating from HLTV made of the KAST, kills, deaths, impact and damage per round, around 1.00 for an average performance"
+
+#: src/ui/match/players/round-detail.tsx
+msgctxt "Tooltip"
+msgid "Watch clutch"
+msgstr "Watch clutch"
+
+#: src/ui/match/players/round-detail.tsx
+msgid "No kills or deaths"
+msgstr "No kills or deaths"
+
+#: src/ui/match/players/round-detail.tsx
+#: src/ui/match/rounds/round/kill-feed.tsx
+msgctxt "Tooltip"
+msgid "Watch kill"
+msgstr "Watch kill"
+
+#: src/ui/match/players/round-summary.tsx
+msgid "Opening kill"
+msgstr "Opening kill"
+
+#: src/ui/match/players/round-summary.tsx
+msgid "Opening death"
+msgstr "Opening death"
+
+#: src/ui/match/players/round-summary.tsx
+msgid "1v{opponentCount} won"
+msgstr "1v{opponentCount} won"
+
+#: src/ui/match/players/round-summary.tsx
+msgid "1v{opponentCount} lost"
+msgstr "1v{opponentCount} lost"
 
 #: src/ui/match/players/sprays-section.tsx
 msgid "This demo was analyzed with a previous version, analyze it again to see the sprays."
@@ -5266,40 +5282,57 @@ msgstr "It takes at least 3 sprays with the same weapon, each long enough to hav
 msgid "Sprays"
 msgstr "Sprays"
 
-#: src/ui/match/players/weapons-panel.tsx
-msgctxt "Panel title"
-msgid "Weapons"
-msgstr "Weapons"
-
-#: src/ui/match/players/weapons-panel.tsx
+#: src/ui/match/players/use-match-comparisons.tsx
 msgctxt "Panel label"
-msgid "Name"
-msgstr "Name"
+msgid "Match avg {average}"
+msgstr "Match avg {average}"
 
-#: src/ui/match/players/weapons-panel.tsx
+#: src/ui/match/players/use-match-comparisons.tsx
+msgid "A full bar is the best value of the match."
+msgstr "A full bar is the best value of the match."
+
+#: src/ui/match/players/use-match-comparisons.tsx
+msgid "The mark is the average of the match."
+msgstr "The mark is the average of the match."
+
+#: src/ui/match/players/weapons-table.tsx
+msgctxt "Table row header"
+msgid "Total"
+msgstr "Total"
+
+#: src/ui/match/players/weapons-table.tsx
+msgctxt "Panel label"
+msgid "Weapon"
+msgstr "Weapon"
+
+#: src/ui/match/players/weapons-table.tsx
 msgctxt "Panel label"
 msgid "HS%"
 msgstr "HS%"
 
-#: src/ui/match/players/weapons-panel.tsx
+#: src/ui/match/players/weapons-table.tsx
 msgctxt "Panel label"
-msgid "Damages"
-msgstr "Damages"
+msgid "Damage"
+msgstr "Damage"
 
-#: src/ui/match/players/weapons-panel.tsx
+#: src/ui/match/players/weapons-table.tsx
 msgctxt "Panel label"
 msgid "Shots"
 msgstr "Shots"
 
-#: src/ui/match/players/weapons-panel.tsx
+#: src/ui/match/players/weapons-table.tsx
 msgctxt "Panel label"
 msgid "Hits"
 msgstr "Hits"
 
-#: src/ui/match/players/weapons-panel.tsx
+#: src/ui/match/players/weapons-table.tsx
 msgctxt "Panel label"
 msgid "Accuracy"
 msgstr "Accuracy"
+
+#: src/ui/match/players/weapons-table.tsx
+msgid "No weapons used"
+msgstr "No weapons used"
 
 #: src/ui/match/rounds/overview/round-entry.tsx
 #: src/ui/match/rounds/round/players-economy-chart.tsx
@@ -5316,6 +5349,11 @@ msgstr "Cash spent"
 #: src/ui/match/rounds/overview/round-entry.tsx
 msgid "Economy type"
 msgstr "Economy type"
+
+#: src/ui/match/rounds/overview/round-entry.tsx
+#: src/ui/search/results/result-row.tsx
+msgid "Round {roundNumber}"
+msgstr "Round {roundNumber}"
 
 #: src/ui/match/rounds/overview/round-entry.tsx
 #: src/ui/match/rounds/round/round-top-bar.tsx
@@ -5342,6 +5380,11 @@ msgstr "{clutcherName} won a 1v{opponentCount}"
 #: src/ui/match/rounds/round/clutches.tsx
 msgid "{clutcherName} lost a 1v{opponentCount}"
 msgstr "{clutcherName} lost a 1v{opponentCount}"
+
+#: src/ui/match/rounds/round/clutches.tsx
+msgctxt "Panel title"
+msgid "Clutches"
+msgstr "Clutches"
 
 #: src/ui/match/rounds/round/end-reason.tsx
 msgid "Unknown"
@@ -7092,11 +7135,6 @@ msgstr "Competitive rank"
 
 #: src/ui/player/overview/player-opening-duels-panel.tsx
 msgctxt "Panel label"
-msgid "Win rate"
-msgstr "Win rate"
-
-#: src/ui/player/overview/player-opening-duels-panel.tsx
-msgctxt "Panel label"
 msgid "Traded"
 msgstr "Traded"
 
@@ -7104,6 +7142,11 @@ msgstr "Traded"
 msgctxt "Panel label"
 msgid "Best weapon"
 msgstr "Best weapon"
+
+#: src/ui/player/overview/player-utilities-panel.tsx
+msgctxt "Panel title"
+msgid "Utilities"
+msgstr "Utilities"
 
 #: src/ui/player/overview/player-utilities-panel.tsx
 msgid "On average, how long enemies stay blind whilst affected by a player's flashbang."

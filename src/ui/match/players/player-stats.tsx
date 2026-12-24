@@ -1,108 +1,98 @@
-import React, { type ReactNode } from 'react';
-import { Trans } from '@lingui/react/macro';
+import React from 'react';
+import { Plural, Trans } from '@lingui/react/macro';
 import type { Match } from 'csdm/common/types/match';
 import type { MatchPlayer } from 'csdm/common/types/match-player';
-import { MultiKillsPanel } from 'csdm/ui/components/panels/multi-kills-panel';
-import { KillDeathRatioPanel } from 'csdm/ui/components/panels/kill-death-ratio-panel';
 import { AverageDamagesPerRoundPanel } from 'csdm/ui/components/panels/average-damages-per-round-panel';
-import { HeadshotPanel } from 'csdm/ui/components/panels/headshot-panel';
 import { KastPanel } from 'csdm/ui/components/panels/kast-panel';
 import { AverageTimeToDamagePanel, AverageTimeToKillPanel } from 'csdm/ui/components/panels/time-to-damage-panels';
-import { ObjectivesPanel } from 'csdm/ui/components/panels/objectives-panel';
-import { AverageKillsPerRoundPanel } from 'csdm/ui/components/panels/average-kills-per-round-panel';
-import { AverageDeathsPerRoundPanel } from 'csdm/ui/components/panels/average-deaths-per-round-panel';
-import { WeaponInspectionsPanel } from 'csdm/ui/components/panels/weapon-inspections-panel';
-import { UtilitiesPanel } from './utilities-panel';
+import { Section } from 'csdm/ui/components/section';
+import { WeaponsTable } from './weapons-table';
 import { RatingPanel } from './rating-panel';
+import { useMatchComparisons } from './use-match-comparisons';
 import {
-  ClutchesWonPanel,
+  DeathsPerRoundPanel,
+  HeadshotsPanel,
+  KillsDeathsPanel,
+  KillsPerRoundPanel,
   OpeningDuelsPanel,
-  SpecialKillsPanel,
   TradesPanel,
+  SpecialKillsPanel,
   UtilityDamagePanel,
 } from './player-stats-panels';
-
-type GroupProps = {
-  title: ReactNode;
-  children: ReactNode;
-};
-
-function Group({ title, children }: GroupProps) {
-  return (
-    <section className="flex flex-col gap-y-8">
-      <h2 className="text-body-strong">{title}</h2>
-      {children}
-    </section>
-  );
-}
 
 type Props = {
   match: Match;
   player: MatchPlayer;
 };
 
-export function PlayerStats({ match, player }: Props) {
+export function PlayerHeadlineStats({ match, player }: Props) {
+  const comparisons = useMatchComparisons(match, player);
+
   return (
-    <div className="flex flex-wrap gap-x-24 gap-y-16">
-      <Group title={<Trans context="Stats group">Performance</Trans>}>
-        <div className="grid grid-cols-3 gap-8">
-          <RatingPanel hltvRating={player.hltvRating} hltvRating2={player.hltvRating2} />
-          <KastPanel kast={player.kast} />
-          <AverageDamagesPerRoundPanel averageDamagePerRound={player.averageDamagePerRound} />
-          <KillDeathRatioPanel killDeathRatio={player.killDeathRatio} />
-          <AverageKillsPerRoundPanel averageKillsPerRound={player.averageKillsPerRound} />
-          <AverageDeathsPerRoundPanel averageDeathsPerRound={player.averageDeathsPerRound} />
-        </div>
-      </Group>
-      <Group title={<Trans context="Stats group">Aim</Trans>}>
-        <div className="grid grid-cols-2 gap-8">
-          <div className="row-span-2 grid">
-            <HeadshotPanel
-              headshotCount={player.headshotCount}
-              headshotPercentage={player.headshotPercentage}
-              killCount={player.killCount}
-              assistCount={player.assistCount}
-              deathCount={player.deathCount}
-            />
-          </div>
-          <AverageTimeToDamagePanel milliseconds={player.averageTimeToDamage} />
-          <AverageTimeToKillPanel milliseconds={player.averageTimeToKill} />
-        </div>
-      </Group>
-      <Group title={<Trans context="Stats group">Impact</Trans>}>
-        <div className="flex grow gap-8">
-          <MultiKillsPanel
-            oneKillCount={player.oneKillCount}
-            twoKillCount={player.twoKillCount}
-            threeKillCount={player.threeKillCount}
-            fourKillCount={player.fourKillCount}
-            fiveKillCount={player.fiveKillCount}
-          />
-          <OpeningDuelsPanel player={player} />
-          <TradesPanel player={player} />
-          <ClutchesWonPanel player={player} />
-        </div>
-      </Group>
-      <Group title={<Trans context="Stats group">Utility & objectives</Trans>}>
-        <div className="flex grow gap-8">
-          <UtilitiesPanel shots={match.shots} steamId={player.steamId} />
-          <UtilityDamagePanel player={player} />
-          <ObjectivesPanel
-            bombDefusedCount={player.bombDefusedCount}
-            bombPlantedCount={player.bombPlantedCount}
-            hostageRescuedCount={player.hostageRescuedCount}
-          />
-        </div>
-      </Group>
-      <Group title={<Trans context="Stats group">Other</Trans>}>
-        <div className="flex grow gap-8">
-          <SpecialKillsPanel player={player} />
-          <WeaponInspectionsPanel
-            inspectionCount={player.inspectWeaponCount}
-            deathWhileInspectingCount={player.deathWhileInspectingWeaponCount}
-          />
-        </div>
-      </Group>
+    <div className="grid grid-cols-2 gap-8 @[900px]:grid-cols-5">
+      <KillsDeathsPanel player={player} comparison={comparisons.killDeathRatio} />
+      <KillsPerRoundPanel player={player} comparison={comparisons.averageKillsPerRound} />
+      <DeathsPerRoundPanel player={player} comparison={comparisons.averageDeathsPerRound} />
+      <RatingPanel hltvRating2={player.hltvRating2} comparison={comparisons.hltvRating2} />
+      <KastPanel kast={player.kast} comparison={comparisons.kast} />
+      <AverageDamagesPerRoundPanel
+        averageDamagePerRound={player.averageDamagePerRound}
+        comparison={comparisons.averageDamagePerRound}
+      />
+      <UtilityDamagePanel player={player} comparison={comparisons.utilityDamage} />
+      <HeadshotsPanel player={player} comparison={comparisons.headshotPercentage} />
+      <AverageTimeToDamagePanel
+        milliseconds={player.averageTimeToDamage}
+        comparison={comparisons.averageTimeToDamage}
+      />
+      <AverageTimeToKillPanel milliseconds={player.averageTimeToKill} comparison={comparisons.averageTimeToKill} />
     </div>
+  );
+}
+
+function WeaponInspections({ player }: { player: MatchPlayer }) {
+  const { inspectWeaponCount, deathWhileInspectingWeaponCount } = player;
+  if (inspectWeaponCount === 0) {
+    return null;
+  }
+
+  return (
+    <div className="flex gap-x-4 text-caption text-gray-700">
+      <p className="selectable">
+        <Plural value={inspectWeaponCount} one="# inspection" other="# inspections" />
+      </p>
+      {deathWhileInspectingWeaponCount > 0 && (
+        <>
+          <span aria-hidden={true}>·</span>
+          <p className="selectable">
+            <Plural
+              value={deathWhileInspectingWeaponCount}
+              one="# death while inspecting"
+              other="# deaths while inspecting"
+            />
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
+
+export function PlayerStats({ player }: { player: MatchPlayer }) {
+  return (
+    <div className="flex w-0 min-w-full flex-wrap gap-8 *:flex-1 *:basis-[220px]">
+      <OpeningDuelsPanel player={player} />
+      <TradesPanel player={player} />
+      <SpecialKillsPanel player={player} />
+    </div>
+  );
+}
+
+export function PlayerWeapons({ match, player }: Props) {
+  return (
+    <Section title={<Trans context="Stats group">Weapons</Trans>} caption={<WeaponInspections player={player} />}>
+      <div className="overflow-x-auto rounded-4 border border-gray-300 bg-gray-75 p-8">
+        <WeaponsTable match={match} player={player} />
+      </div>
+    </Section>
   );
 }

@@ -1,30 +1,31 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
-import { Panel, PanelBigValue, PanelTitle } from 'csdm/ui/components/panel';
+import { Panel, PanelBigValue, PanelTitle, type PanelComparisonProps } from 'csdm/ui/components/panel';
 import { roundNumber } from 'csdm/common/math/round-number';
 
 type Props = {
-  hltvRating: number;
   hltvRating2: number;
+  comparison: PanelComparisonProps;
 };
 
-export function RatingPanel({ hltvRating, hltvRating2 }: Props) {
-  const rating = roundNumber(hltvRating, 2);
-
+export function RatingPanel({ hltvRating2, comparison }: Props) {
   return (
     <Panel
-      fitHeight={true}
       header={
         <>
-          <PanelTitle>
+          <PanelTitle
+            tooltip={
+              <p className="max-w-300">
+                <Trans>
+                  Rating from HLTV made of the KAST, kills, deaths, impact and damage per round, around 1.00 for an
+                  average performance
+                </Trans>
+              </p>
+            }
+          >
             <Trans context="Panel title">HLTV 2.0</Trans>
           </PanelTitle>
-          <div className="flex items-baseline justify-between gap-x-8">
-            <PanelBigValue>{roundNumber(hltvRating2, 2)}</PanelBigValue>
-            <p className="selectable text-caption">
-              <Trans context="Panel label">HLTV 1.0: {rating}</Trans>
-            </p>
-          </div>
+          <PanelBigValue comparison={comparison}>{roundNumber(hltvRating2, 2).toFixed(2)}</PanelBigValue>
         </>
       }
     />
