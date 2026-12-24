@@ -7,7 +7,7 @@ import { BanPerCompetitiveRankChart } from './ban-per-competitive-rank-chart';
 import { useWebSocketClient } from 'csdm/ui/hooks/use-web-socket-client';
 import { NoStats } from 'csdm/ui/ban/stats/no-stats';
 import { BanPerDateChart } from './ban-per-date-chart';
-import { Panel, PanelTitle, PanelValue, PanelValueVariant } from 'csdm/ui/components/panel';
+import { Panel, PanelBigValue, PanelTitle } from 'csdm/ui/components/panel';
 import { Content } from 'csdm/ui/components/content';
 import { ServerPushMessageName } from 'csdm/server/messages/server-push-message-name';
 import { LastBans } from './last-bans';
@@ -112,7 +112,7 @@ export function BanStats() {
                 <PanelTitle>
                   <Trans context="Panel title">Players</Trans>
                 </PanelTitle>
-                <PanelValue variant={PanelValueVariant.Big}>{accountCount.toLocaleString()}</PanelValue>
+                <PanelBigValue>{accountCount.toLocaleString()}</PanelBigValue>
               </>
             }
           />
@@ -122,7 +122,7 @@ export function BanStats() {
                 <PanelTitle>
                   <Trans context="Panel title">Banned players</Trans>
                 </PanelTitle>
-                <PanelValue variant={PanelValueVariant.Big}>{bannedAccountCount.toLocaleString()}</PanelValue>
+                <PanelBigValue>{bannedAccountCount.toLocaleString()}</PanelBigValue>
               </>
             }
           />
@@ -132,9 +132,7 @@ export function BanStats() {
                 <PanelTitle>
                   <Trans context="Panel title">Banned players percentage</Trans>
                 </PanelTitle>
-                <PanelValue
-                  variant={PanelValueVariant.Big}
-                >{`${bannedAccountPercentage.toLocaleString()}%`}</PanelValue>
+                <PanelBigValue>{`${bannedAccountPercentage.toLocaleString()}%`}</PanelBigValue>
               </>
             }
           />
@@ -144,7 +142,7 @@ export function BanStats() {
                 <PanelTitle>
                   <Trans context="Panel title">AVG banned players/match</Trans>
                 </PanelTitle>
-                <PanelValue variant={PanelValueVariant.Big}>{averageBannedAccountPerMatch.toLocaleString()}</PanelValue>
+                <PanelBigValue>{averageBannedAccountPerMatch.toLocaleString()}</PanelBigValue>
               </>
             }
           />
@@ -154,9 +152,9 @@ export function BanStats() {
                 <PanelTitle>
                   <Trans context="Panel title">AVG banned account age</Trans>
                 </PanelTitle>
-                <PanelValue variant={PanelValueVariant.Big}>
+                <PanelBigValue>
                   <Plural value={averageBannedAccountAgeInYears} one="# year" other="# years" />
-                </PanelValue>
+                </PanelBigValue>
               </>
             }
           />
@@ -166,9 +164,9 @@ export function BanStats() {
                 <PanelTitle>
                   <Trans context="Panel title">Median banned account age</Trans>
                 </PanelTitle>
-                <PanelValue variant={PanelValueVariant.Big}>
+                <PanelBigValue>
                   <Plural value={medianBannedAccountAgeInYears} one="# year" other="# years" />
-                </PanelValue>
+                </PanelBigValue>
               </>
             }
           />

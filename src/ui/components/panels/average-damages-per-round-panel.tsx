@@ -1,22 +1,22 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import { roundNumber } from 'csdm/common/math/round-number';
-import { Panel, PanelTitle, PanelValue, PanelValueVariant } from 'csdm/ui/components/panel';
+import { Panel, PanelBigValue, PanelTitle, type PanelComparisonProps } from 'csdm/ui/components/panel';
 
 type Props = {
   averageDamagePerRound: number;
+  comparison?: PanelComparisonProps;
 };
 
-export function AverageDamagesPerRoundPanel({ averageDamagePerRound }: Props) {
+export function AverageDamagesPerRoundPanel({ averageDamagePerRound, comparison }: Props) {
   return (
     <Panel
-      fitHeight={true}
       header={
         <>
-          <PanelTitle>
+          <PanelTitle tooltip={<Trans>Average damage done to enemies per round</Trans>}>
             <Trans context="Panel title">ADR</Trans>
           </PanelTitle>
-          <PanelValue variant={PanelValueVariant.Big}>{roundNumber(averageDamagePerRound, 1)}</PanelValue>
+          <PanelBigValue comparison={comparison}>{roundNumber(averageDamagePerRound, 1)}</PanelBigValue>
         </>
       }
     />

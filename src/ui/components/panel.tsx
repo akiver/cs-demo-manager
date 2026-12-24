@@ -1,34 +1,116 @@
 import type { ReactNode } from 'react';
 import React from 'react';
 import clsx from 'clsx';
+import { TermTooltip } from 'csdm/ui/components/term-tooltip';
+import { Tooltip } from 'csdm/ui/components/tooltip';
 
 type TitleProps = {
   children: ReactNode;
+  tooltip?: ReactNode;
 };
 
-export function PanelTitle({ children }: TitleProps) {
-  return <p className="text-body-strong">{children}</p>;
+export function PanelTitle({ children, tooltip }: TitleProps) {
+  return (
+    <div className="flex text-body-strong">
+      {tooltip === undefined ? <p>{children}</p> : <TermTooltip content={tooltip}>{children}</TermTooltip>}
+    </div>
+  );
 }
 
 export function PanelRow({ children }: { children: ReactNode }) {
   return <div className="flex items-center justify-between gap-x-16">{children}</div>;
 }
 
-export const PanelValueVariant = {
-  Default: 'default',
-  Big: 'big',
-} as const;
-
-export type PanelValueVariant = (typeof PanelValueVariant)[keyof typeof PanelValueVariant];
-
 type PanelValueProps = {
-  variant?: PanelValueVariant;
   children: ReactNode;
 };
 
-export function PanelValue({ children, variant = PanelValueVariant.Default }: PanelValueProps) {
+export function PanelValue({ children }: PanelValueProps) {
+  const isEmpty = children === '-' || children === 0;
+
+  return <p className={clsx('selectable', isEmpty ? 'text-gray-700' : 'text-gray-900')}>{children}</p>;
+}
+
+type ComparisonBarProps = {
+  value: number;
+  reference: number;
+  best: number;
+  tooltip: ReactNode;
+};
+
+export type PanelDeltaProps = {
+  text: string;
+  trend: 'better' | 'worse' | 'same';
+};
+
+export type PanelComparisonProps = {
+  label: ReactNode;
+  delta?: PanelDeltaProps;
+  bar?: ComparisonBarProps;
+};
+
+function ComparisonBar({ value, reference, best, tooltip }: ComparisonBarProps) {
+  const toPercentage = (value: number) => Math.min(100, Math.max(0, (value / best) * 100));
+
   return (
-    <p className={clsx('selectable text-gray-900', variant === PanelValueVariant.Big && 'text-title')}>{children}</p>
+    <Tooltip content={tooltip} placement="bottom">
+      <div className="relative flex h-12 items-center" aria-hidden={true}>
+        <div className="h-4 w-full overflow-hidden rounded-full bg-gray-400">
+          <div className="h-full bg-gray-700" style={{ width: `${toPercentage(value)}%` }} />
+        </div>
+        <div
+          className="absolute h-12 w-2 -translate-x-1/2 rounded-full bg-gray-900"
+          style={{ left: `${toPercentage(reference)}%` }}
+        />
+      </div>
+    </Tooltip>
+  );
+}
+
+function Delta({ text, trend }: PanelDeltaProps) {
+  return (
+    <p
+      className={clsx(
+        'selectable text-caption',
+        trend === 'better' && 'text-green-700',
+        trend === 'worse' && 'text-red-600',
+        trend === 'same' && 'text-gray-700',
+      )}
+    >
+      {text}
+    </p>
+  );
+}
+
+function Comparison({ label, bar, delta }: PanelComparisonProps) {
+  return (
+    <div className="mt-4 flex flex-col gap-y-4">
+      {bar !== undefined && bar.best > 0 ? <ComparisonBar {...bar} /> : <div className="h-12" />}
+      <div className="flex flex-wrap items-baseline justify-between gap-x-8">
+        <p className="selectable text-caption text-gray-700">{label}</p>
+        {delta !== undefined && <Delta {...delta} />}
+      </div>
+    </div>
+  );
+}
+
+type PanelBigValueProps = {
+  children: ReactNode;
+  caption?: ReactNode;
+  comparison?: PanelComparisonProps;
+};
+
+export function PanelBigValue({ children, caption, comparison }: PanelBigValueProps) {
+  return (
+    <>
+      <div className="flex items-baseline justify-between gap-x-8">
+        <p className={clsx('selectable text-title', children === '-' ? 'text-gray-700' : 'text-gray-900')}>
+          {children}
+        </p>
+        {caption !== undefined && <div className="selectable text-caption text-gray-700">{caption}</div>}
+      </div>
+      {comparison !== undefined && <Comparison {...comparison} />}
+    </>
   );
 }
 

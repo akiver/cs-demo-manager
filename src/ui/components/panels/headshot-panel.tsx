@@ -1,7 +1,7 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import { roundNumber } from 'csdm/common/math/round-number';
-import { Panel, PanelRow, PanelTitle, PanelValue, PanelValueVariant } from 'csdm/ui/components/panel';
+import { Panel, PanelBigValue, PanelRow, PanelTitle, PanelValue } from 'csdm/ui/components/panel';
 
 type Props = {
   headshotPercentage: number;
@@ -17,9 +17,9 @@ export function HeadshotPanel({ headshotPercentage, headshotCount, killCount, de
       header={
         <>
           <PanelTitle>
-            <Trans context="Panel title">HS %</Trans>
+            <Trans context="Panel title">HS%</Trans>
           </PanelTitle>
-          <PanelValue variant={PanelValueVariant.Big}>{`${roundNumber(headshotPercentage, 1)}%`}</PanelValue>
+          <PanelBigValue>{`${roundNumber(headshotPercentage, 1)}%`}</PanelBigValue>
         </>
       }
     >

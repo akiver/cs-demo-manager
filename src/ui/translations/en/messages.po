@@ -2310,6 +2310,10 @@ msgid "Make sure HLAE is up to date and compatible with the last CS2 version on 
 msgstr "Make sure HLAE is up to date and compatible with the last CS2 version on <0>GitHub</0> or <1>Discord</1>."
 
 #: src/ui/components/panels/average-damages-per-round-panel.tsx
+msgid "Average damage done to enemies per round"
+msgstr "Average damage done to enemies per round"
+
+#: src/ui/components/panels/average-damages-per-round-panel.tsx
 msgctxt "Panel title"
 msgid "ADR"
 msgstr "ADR"
@@ -2368,8 +2372,8 @@ msgstr "1v5"
 
 #: src/ui/components/panels/headshot-panel.tsx
 msgctxt "Panel title"
-msgid "HS %"
-msgstr "HS %"
+msgid "HS%"
+msgstr "HS%"
 
 #: src/ui/components/panels/headshot-panel.tsx
 #: src/ui/match/players/clutches-panel.tsx
@@ -2405,14 +2409,18 @@ msgid "HLTV 1.0"
 msgstr "HLTV 1.0"
 
 #: src/ui/components/panels/kast-panel.tsx
+msgid "Percentage of rounds in which the player got a kill, an assist, survived or was traded"
+msgstr "Percentage of rounds in which the player got a kill, an assist, survived or was traded"
+
+#: src/ui/components/panels/kast-panel.tsx
 msgctxt "Panel title"
 msgid "KAST"
 msgstr "KAST"
 
 #: src/ui/components/panels/kill-death-ratio-panel.tsx
 msgctxt "Panel title"
-msgid "Kills/Deaths"
-msgstr "Kills/Deaths"
+msgid "K/D"
+msgstr "K/D"
 
 #: src/ui/components/panels/kills-panel.tsx
 #: src/ui/match/rounds/round/kill-feed.tsx
@@ -2501,6 +2509,11 @@ msgstr "T"
 #: src/ui/components/panels/time-to-damage-panels.tsx
 msgid "Only available for CS2 demos analyzed with the map geometry, analyze the demos again if they were analyzed with a previous version."
 msgstr "Only available for CS2 demos analyzed with the map geometry, analyze the demos again if they were analyzed with a previous version."
+
+#: src/ui/components/panels/time-to-damage-panels.tsx
+msgctxt "Panel label"
+msgid "Not available"
+msgstr "Not available"
 
 #: src/ui/components/panels/time-to-damage-panels.tsx
 msgctxt "Panel title"

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
-import { Panel, PanelTitle, PanelValue, PanelValueVariant } from 'csdm/ui/components/panel';
+import { Panel, PanelBigValue, PanelTitle } from 'csdm/ui/components/panel';
 import { roundNumber } from 'csdm/common/math/round-number';
 
 type Props = {
@@ -20,7 +20,7 @@ export function RatingPanel({ hltvRating, hltvRating2 }: Props) {
             <Trans context="Panel title">HLTV 2.0</Trans>
           </PanelTitle>
           <div className="flex items-baseline justify-between gap-x-8">
-            <PanelValue variant={PanelValueVariant.Big}>{roundNumber(hltvRating2, 2)}</PanelValue>
+            <PanelBigValue>{roundNumber(hltvRating2, 2)}</PanelBigValue>
             <p className="selectable text-caption">
               <Trans context="Panel label">HLTV 1.0: {rating}</Trans>
             </p>

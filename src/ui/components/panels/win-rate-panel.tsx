@@ -2,7 +2,7 @@ import React from 'react';
 import clsx from 'clsx';
 import { Trans } from '@lingui/react/macro';
 import { roundNumberPercentage } from 'csdm/common/math/round-number-percentage';
-import { Panel, PanelRow, PanelTitle, PanelValue, PanelValueVariant } from 'csdm/ui/components/panel';
+import { Panel, PanelBigValue, PanelRow, PanelTitle, PanelValue } from 'csdm/ui/components/panel';
 
 type CircleProps = {
   className: string;
@@ -29,7 +29,7 @@ export function WinRatePanel({ matchCount, wonMatchCount, lostMatchCount, tiedMa
           <PanelTitle>
             <Trans context="Panel title">Win ratio</Trans>
           </PanelTitle>
-          <PanelValue variant={PanelValueVariant.Big}>{`${winRatePercent}%`}</PanelValue>
+          <PanelBigValue>{`${winRatePercent}%`}</PanelBigValue>
         </>
       }
     >

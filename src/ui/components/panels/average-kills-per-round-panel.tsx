@@ -1,7 +1,7 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import { roundNumber } from 'csdm/common/math/round-number';
-import { Panel, PanelTitle, PanelValue, PanelValueVariant } from 'csdm/ui/components/panel';
+import { Panel, PanelBigValue, PanelTitle } from 'csdm/ui/components/panel';
 
 type Props = {
   averageKillsPerRound: number;
@@ -16,7 +16,7 @@ export function AverageKillsPerRoundPanel({ averageKillsPerRound }: Props) {
           <PanelTitle>
             <Trans context="Panel title">Average kills/round</Trans>
           </PanelTitle>
-          <PanelValue variant={PanelValueVariant.Big}>{roundNumber(averageKillsPerRound, 2)}</PanelValue>
+          <PanelBigValue>{roundNumber(averageKillsPerRound, 2)}</PanelBigValue>
         </>
       }
     />
