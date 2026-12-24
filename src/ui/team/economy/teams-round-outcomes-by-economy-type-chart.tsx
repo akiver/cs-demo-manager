@@ -142,7 +142,7 @@ export function TeamsRoundOutcomesByEconomyTypeChart({ economyStats, showTeamNam
 
   return (
     <Section title={<Trans>Round outcomes by economy type</Trans>}>
-      <div className="my-12">
+      <div className="mb-12">
         <SideSelect
           selectedSides={selectedSides}
           onChange={(side) => {

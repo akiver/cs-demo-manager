@@ -4,13 +4,17 @@ import type { ReactNode } from 'react';
 type Props = {
   title: ReactNode;
   children: ReactNode;
+  caption?: ReactNode;
 };
 
-export function Section({ title, children }: Props) {
+export function Section({ title, caption, children }: Props) {
   return (
-    <div className="flex flex-col rounded-4 bg-gray-75 p-8">
-      <h3 className="text-body-strong">{title}</h3>
-      <div className="mt-4 flex h-full flex-col justify-end">{children}</div>
-    </div>
+    <section className="flex min-w-0 flex-col gap-y-8">
+      <div className="flex flex-wrap items-center gap-x-24 gap-y-4">
+        <h2 className="text-body-strong">{title}</h2>
+        {caption}
+      </div>
+      {children}
+    </section>
   );
 }

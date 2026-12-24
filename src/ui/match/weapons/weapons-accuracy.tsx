@@ -15,6 +15,7 @@ import { ArrowUpLongIcon } from 'csdm/ui/icons/arrow-up-long-icon';
 import { ArrowDownLongIcon } from 'csdm/ui/icons/arrow-down-long-icon';
 import type { Match } from 'csdm/common/types/match';
 import { WEAPONS_ICONS } from 'csdm/ui/components/weapons-icons';
+import { Section } from 'csdm/ui/components/section';
 
 type HitGroupData = {
   killCount: number;
@@ -312,78 +313,79 @@ function WeaponsTable({ weapons, title }: WeaponTableProps) {
   };
 
   return (
-    <div className="flex flex-col">
-      <p className="mb-8 text-body-strong">{title}</p>
-      <div className="grid grid-cols-6 rounded-t-4 bg-gray-100 py-4">
-        <HeaderCell
-          onClick={() => {
-            updateSort('name');
-          }}
-          sortDirection={sort.column === 'name' ? sort.direction : undefined}
-        >
-          <Trans context="Table header">Name</Trans>
-        </HeaderCell>
-        <HeaderCell
-          onClick={() => {
-            updateSort('killCount');
-          }}
-          sortDirection={sort.column === 'killCount' ? sort.direction : undefined}
-        >
-          <Trans context="Table header">Kills</Trans>
-        </HeaderCell>
-        <HeaderCell
-          onClick={() => {
-            updateSort('damageCount');
-          }}
-          sortDirection={sort.column === 'damageCount' ? sort.direction : undefined}
-        >
-          <Trans context="Table header">Damages</Trans>
-        </HeaderCell>
-        <HeaderCell
-          onClick={() => {
-            updateSort('hitCount');
-          }}
-          sortDirection={sort.column === 'hitCount' ? sort.direction : undefined}
-        >
-          <Trans context="Table header">Hits</Trans>
-        </HeaderCell>
-        <HeaderCell
-          onClick={() => {
-            updateSort('accuracy');
-          }}
-          sortDirection={sort.column === 'accuracy' ? sort.direction : undefined}
-        >
-          <Trans context="Table header">Accuracy</Trans>
-        </HeaderCell>
-        <HeaderCell
-          onClick={() => {
-            updateSort('headshotPercentage');
-          }}
-          sortDirection={sort.column === 'headshotPercentage' ? sort.direction : undefined}
-        >
-          <Trans context="Table header">HS%</Trans>
-        </HeaderCell>
-      </div>
-      {sortedWeapons.map((weapon) => {
-        const WeaponIcon = WEAPONS_ICONS[weapon.name];
+    <Section title={title}>
+      <div>
+        <div className="grid grid-cols-6 rounded-t-4 bg-gray-100 py-4">
+          <HeaderCell
+            onClick={() => {
+              updateSort('name');
+            }}
+            sortDirection={sort.column === 'name' ? sort.direction : undefined}
+          >
+            <Trans context="Table header">Name</Trans>
+          </HeaderCell>
+          <HeaderCell
+            onClick={() => {
+              updateSort('killCount');
+            }}
+            sortDirection={sort.column === 'killCount' ? sort.direction : undefined}
+          >
+            <Trans context="Table header">Kills</Trans>
+          </HeaderCell>
+          <HeaderCell
+            onClick={() => {
+              updateSort('damageCount');
+            }}
+            sortDirection={sort.column === 'damageCount' ? sort.direction : undefined}
+          >
+            <Trans context="Table header">Damages</Trans>
+          </HeaderCell>
+          <HeaderCell
+            onClick={() => {
+              updateSort('hitCount');
+            }}
+            sortDirection={sort.column === 'hitCount' ? sort.direction : undefined}
+          >
+            <Trans context="Table header">Hits</Trans>
+          </HeaderCell>
+          <HeaderCell
+            onClick={() => {
+              updateSort('accuracy');
+            }}
+            sortDirection={sort.column === 'accuracy' ? sort.direction : undefined}
+          >
+            <Trans context="Table header">Accuracy</Trans>
+          </HeaderCell>
+          <HeaderCell
+            onClick={() => {
+              updateSort('headshotPercentage');
+            }}
+            sortDirection={sort.column === 'headshotPercentage' ? sort.direction : undefined}
+          >
+            <Trans context="Table header">HS%</Trans>
+          </HeaderCell>
+        </div>
+        {sortedWeapons.map((weapon) => {
+          const WeaponIcon = WEAPONS_ICONS[weapon.name];
 
-        return (
-          <div key={weapon.name} className="grid grid-cols-6 border border-gray-200 py-4 last:rounded-b-4">
-            <Cell>
-              <div className="flex items-center gap-x-4">
-                {WeaponIcon ? <WeaponIcon height={20} /> : <span>?</span>}
-                <span className="selectable">{weapon.name}</span>
-              </div>
-            </Cell>
-            <Cell>{weapon.killCount}</Cell>
-            <Cell>{weapon.damageCount}</Cell>
-            <Cell>{weapon.hitCount}</Cell>
-            <Cell>{weapon.accuracy}</Cell>
-            <Cell>{weapon.headshotPercentage}</Cell>
-          </div>
-        );
-      })}
-    </div>
+          return (
+            <div key={weapon.name} className="grid grid-cols-6 border border-gray-200 py-4 last:rounded-b-4">
+              <Cell>
+                <div className="flex items-center gap-x-4">
+                  {WeaponIcon ? <WeaponIcon height={20} /> : <span>?</span>}
+                  <span className="selectable">{weapon.name}</span>
+                </div>
+              </Cell>
+              <Cell>{weapon.killCount}</Cell>
+              <Cell>{weapon.damageCount}</Cell>
+              <Cell>{weapon.hitCount}</Cell>
+              <Cell>{weapon.accuracy}</Cell>
+              <Cell>{weapon.headshotPercentage}</Cell>
+            </div>
+          );
+        })}
+      </div>
+    </Section>
   );
 }
 
