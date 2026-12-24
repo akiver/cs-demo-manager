@@ -433,7 +433,7 @@ function Damages({ roundShots, roundDamages, playersTeamA, playersTeamB }: Damag
     <>
       <Middle area="damages-title">
         <Title>
-          <Trans>Damages</Trans>
+          <Trans>Damage</Trans>
         </Title>
       </Middle>
       {renderDamagesGrid(playersTeamA, 'damages-team-a')}

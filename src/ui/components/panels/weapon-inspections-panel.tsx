@@ -12,7 +12,7 @@ export function WeaponInspectionsPanel({ inspectionCount, deathWhileInspectingCo
     <Panel
       header={
         <PanelTitle>
-          <Trans context="Panel title">Weapon Inspections</Trans>
+          <Trans context="Panel title">Weapon inspections</Trans>
         </PanelTitle>
       }
     >

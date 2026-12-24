@@ -8,7 +8,7 @@ export function HeGrenadeLabels() {
       <StatLabel text={<Trans>Damage</Trans>} />
       <StatLabel text={<Trans>Damage per throw</Trans>} />
       <StatLabel text={<Trans>Enemies damaged per throw</Trans>} />
-      <StatLabel text={<Trans>Damages per round</Trans>} />
+      <StatLabel text={<Trans>Damage per round</Trans>} />
       <StatLabel text={<Trans>Killed</Trans>} />
     </>
   );

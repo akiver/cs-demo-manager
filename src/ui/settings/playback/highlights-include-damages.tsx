@@ -20,10 +20,10 @@ export function HighlightsIncludeDamages() {
       interactiveComponent={<Switch isChecked={highlights.includeDamages} onChange={onChange} />}
       description={
         <span>
-          <Trans>Include health damages above 40HP that did not result into a player's kill in highlights</Trans>
+          <Trans>Highlights also include damage above 40 HP that did not lead to a kill</Trans>
         </span>
       }
-      title={<Trans context="Settings title">Include damages (highlights)</Trans>}
+      title={<Trans context="Settings title">Include damage (highlights)</Trans>}
     />
   );
 }

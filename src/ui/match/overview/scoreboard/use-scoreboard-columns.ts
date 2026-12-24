@@ -195,11 +195,11 @@ export function useScoreboardColumns(isDefuseMap: boolean) {
       }),
       headerTooltip: t({
         context: 'Table header tooltip',
-        message: 'Damages',
+        message: 'Damage',
       }),
       visibilityText: t({
         context: 'Dropdown column visibility',
-        message: 'Damages',
+        message: 'Damage',
       }),
       width: 60,
       maxWidth: 100,
@@ -507,7 +507,7 @@ export function useScoreboardColumns(isDefuseMap: boolean) {
       }),
       headerTooltip: t({
         context: 'Table header tooltip',
-        message: 'First Trade Kills (Kill revenged within 5s after a teammate died)',
+        message: 'First Trade Kills (Kill that revenged the first death of the round within 5s)',
       }),
       visibilityText: t({
         context: 'Dropdown column visibility',
@@ -526,7 +526,7 @@ export function useScoreboardColumns(isDefuseMap: boolean) {
       }),
       headerTooltip: t({
         context: 'Table header tooltip',
-        message: 'First Trade Deaths (Death revenged by a teammate within 5s after the player died)',
+        message: 'First Trade Deaths (First death of the round, revenged by a teammate within 5s)',
       }),
       visibilityText: t({
         context: 'Dropdown column visibility',

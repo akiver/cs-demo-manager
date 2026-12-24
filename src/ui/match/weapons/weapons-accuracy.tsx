@@ -220,7 +220,7 @@ function HitGroupStats({ text, value }: BodyPartProps) {
       </div>
       <div className="flex flex-col">
         <p className="selectable">
-          <Trans>Damages</Trans>
+          <Trans>Damage</Trans>
         </p>
         <p className="selectable text-subtitle">{value.damageCount}</p>
       </div>
@@ -338,7 +338,7 @@ function WeaponsTable({ weapons, title }: WeaponTableProps) {
             }}
             sortDirection={sort.column === 'damageCount' ? sort.direction : undefined}
           >
-            <Trans context="Table header">Damages</Trans>
+            <Trans context="Table header">Damage</Trans>
           </HeaderCell>
           <HeaderCell
             onClick={() => {

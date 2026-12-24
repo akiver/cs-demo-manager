@@ -2558,8 +2558,8 @@ msgstr "Decoys"
 
 #: src/ui/components/panels/weapon-inspections-panel.tsx
 msgctxt "Panel title"
-msgid "Weapon Inspections"
-msgstr "Weapon Inspections"
+msgid "Weapon inspections"
+msgstr "Weapon inspections"
 
 #: src/ui/components/panels/weapon-inspections-panel.tsx
 msgctxt "Panel label"
@@ -4356,6 +4356,8 @@ msgstr "Fire"
 
 #: src/ui/match/grenades/stats/labels/fire-labels.tsx
 #: src/ui/match/grenades/stats/labels/he-grenade-labels.tsx
+#: src/ui/match/rounds/round/players-information.tsx
+#: src/ui/match/weapons/weapons-accuracy.tsx
 msgid "Damage"
 msgstr "Damage"
 
@@ -4404,8 +4406,8 @@ msgid "Usage"
 msgstr "Usage"
 
 #: src/ui/match/grenades/stats/labels/he-grenade-labels.tsx
-msgid "Damages per round"
-msgstr "Damages per round"
+msgid "Damage per round"
+msgstr "Damage per round"
 
 #: src/ui/match/grenades/stats/labels/he-grenade-labels.tsx
 msgid "Killed"
@@ -4667,13 +4669,13 @@ msgstr "DMG"
 
 #: src/ui/match/overview/scoreboard/use-scoreboard-columns.ts
 msgctxt "Table header tooltip"
-msgid "Damages"
-msgstr "Damages"
+msgid "Damage"
+msgstr "Damage"
 
 #: src/ui/match/overview/scoreboard/use-scoreboard-columns.ts
 msgctxt "Dropdown column visibility"
-msgid "Damages"
-msgstr "Damages"
+msgid "Damage"
+msgstr "Damage"
 
 #: src/ui/match/overview/scoreboard/use-scoreboard-columns.ts
 #: src/ui/players/table/use-players-columns.ts
@@ -4789,8 +4791,8 @@ msgstr "FTK"
 
 #: src/ui/match/overview/scoreboard/use-scoreboard-columns.ts
 msgctxt "Table header tooltip"
-msgid "First Trade Kills (Kill revenged within 5s after a teammate died)"
-msgstr "First Trade Kills (Kill revenged within 5s after a teammate died)"
+msgid "First Trade Kills (Kill that revenged the first death of the round within 5s)"
+msgstr "First Trade Kills (Kill that revenged the first death of the round within 5s)"
 
 #: src/ui/match/overview/scoreboard/use-scoreboard-columns.ts
 msgctxt "Dropdown column visibility"
@@ -4804,8 +4806,8 @@ msgstr "FTD"
 
 #: src/ui/match/overview/scoreboard/use-scoreboard-columns.ts
 msgctxt "Table header tooltip"
-msgid "First Trade Deaths (Death revenged by a teammate within 5s after the player died)"
-msgstr "First Trade Deaths (Death revenged by a teammate within 5s after the player died)"
+msgid "First Trade Deaths (First death of the round, revenged by a teammate within 5s)"
+msgstr "First Trade Deaths (First death of the round, revenged by a teammate within 5s)"
 
 #: src/ui/match/overview/scoreboard/use-scoreboard-columns.ts
 msgctxt "Dropdown column visibility"
@@ -5115,7 +5117,6 @@ msgid "First deaths"
 msgstr "First deaths"
 
 #: src/ui/match/players/player-stats-panels.tsx
-#: src/ui/player/overview/player-opening-duels-panel.tsx
 msgctxt "Panel label"
 msgid "Success"
 msgstr "Success"
@@ -5403,11 +5404,6 @@ msgstr "Decoy"
 #: src/ui/match/rounds/round/players-information.tsx
 msgid "Molotov"
 msgstr "Molotov"
-
-#: src/ui/match/rounds/round/players-information.tsx
-#: src/ui/match/weapons/weapons-accuracy.tsx
-msgid "Damages"
-msgstr "Damages"
 
 #: src/ui/match/rounds/round/players-information.tsx
 #: src/ui/match/viewer-2d/playback-bar/settings-button.tsx
@@ -6751,8 +6747,8 @@ msgstr "Kills"
 
 #: src/ui/match/weapons/weapons-accuracy.tsx
 msgctxt "Table header"
-msgid "Damages"
-msgstr "Damages"
+msgid "Damage"
+msgstr "Damage"
 
 #: src/ui/match/weapons/weapons-accuracy.tsx
 msgctxt "Table header"
@@ -7063,6 +7059,11 @@ msgstr "Competitive rank"
 
 #: src/ui/player/overview/player-opening-duels-panel.tsx
 msgctxt "Panel label"
+msgid "Win rate"
+msgstr "Win rate"
+
+#: src/ui/player/overview/player-opening-duels-panel.tsx
+msgctxt "Panel label"
 msgid "Traded"
 msgstr "Traded"
 
@@ -7100,8 +7101,8 @@ msgstr "On average, how much damage is dealt to enemies with HE grenades thrown 
 
 #: src/ui/player/overview/player-utilities-panel.tsx
 msgctxt "Panel label"
-msgid "Avg HE damages"
-msgstr "Avg HE damages"
+msgid "Avg HE damage"
+msgstr "Avg HE damage"
 
 #: src/ui/player/overview/player-utilities-panel.tsx
 msgid "On average, how many smokes are thrown by the player in a single match. This includes only 5v5 matches."
@@ -8402,13 +8403,13 @@ msgid "Display mode"
 msgstr "Display mode"
 
 #: src/ui/settings/playback/highlights-include-damages.tsx
-msgid "Include health damages above 40HP that did not result into a player's kill in highlights"
-msgstr "Include health damages above 40HP that did not result into a player's kill in highlights"
+msgid "Highlights also include damage above 40 HP that did not lead to a kill"
+msgstr "Highlights also include damage above 40 HP that did not lead to a kill"
 
 #: src/ui/settings/playback/highlights-include-damages.tsx
 msgctxt "Settings title"
-msgid "Include damages (highlights)"
-msgstr "Include damages (highlights)"
+msgid "Include damage (highlights)"
+msgstr "Include damage (highlights)"
 
 #: src/ui/settings/playback/highlights-watch-after-kill-delay.tsx
 msgctxt "Settings title"
@@ -8443,13 +8444,13 @@ msgid "Launch parameters"
 msgstr "Launch parameters"
 
 #: src/ui/settings/playback/lowlights-include-damages.tsx
-msgid "Include health damages above 40HP that did not result into a player's death in lowlights"
-msgstr "Include health damages above 40HP that did not result into a player's death in lowlights"
+msgid "Lowlights also include damage above 40 HP that did not lead to the player's death"
+msgstr "Lowlights also include damage above 40 HP that did not lead to the player's death"
 
 #: src/ui/settings/playback/lowlights-include-damages.tsx
 msgctxt "Settings title"
-msgid "Include damages (lowlights)"
-msgstr "Include damages (lowlights)"
+msgid "Include damage (lowlights)"
+msgstr "Include damage (lowlights)"
 
 #: src/ui/settings/playback/lowlights-watch-after-kill-delay.tsx
 msgctxt "Settings title"

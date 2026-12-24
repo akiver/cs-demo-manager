@@ -60,7 +60,7 @@ export function PlayerUtilitiesPanel({
       />
       <Row
         tooltip={<Trans>On average, how much damage is dealt to enemies with HE grenades thrown by the player.</Trans>}
-        title={<Trans context="Panel label">Avg HE damages</Trans>}
+        title={<Trans context="Panel label">Avg HE damage</Trans>}
         value={averageHeGrenadeDamage}
       />
       <Row

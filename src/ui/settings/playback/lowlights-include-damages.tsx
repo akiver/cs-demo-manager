@@ -20,10 +20,10 @@ export function LowlightsIncludeDamages() {
       interactiveComponent={<Switch isChecked={lowlights.includeDamages} onChange={onChange} />}
       description={
         <span>
-          <Trans>Include health damages above 40HP that did not result into a player's death in lowlights</Trans>
+          <Trans>Lowlights also include damage above 40 HP that did not lead to the player's death</Trans>
         </span>
       }
-      title={<Trans context="Settings title">Include damages (lowlights)</Trans>}
+      title={<Trans context="Settings title">Include damage (lowlights)</Trans>}
     />
   );
 }

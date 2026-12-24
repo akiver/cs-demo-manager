@@ -20,7 +20,7 @@ export function PlayerOpeningDuelsStats() {
       }
     >
       <PanelRow>
-        <p>{<Trans context="Panel label">Success</Trans>}</p>
+        <p>{<Trans context="Panel label">Win rate</Trans>}</p>
         <PanelValue>{`${successPercentage}%`}</PanelValue>
       </PanelRow>
       <PanelRow>
