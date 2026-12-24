@@ -47,7 +47,7 @@ export function DemoTypesFilter({ selectedTypes, onChange, hasActiveFilter }: Pr
   return (
     <FilterCategory
       name={<Trans context="Demo type filter label">Demo types</Trans>}
-      right={
+      actions={
         <FilterSelection
           onSelectAllClick={onSelectAllClick}
           onDeselectAllClick={onDeselectAllClick}

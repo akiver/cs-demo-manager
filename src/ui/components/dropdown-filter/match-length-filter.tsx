@@ -53,7 +53,7 @@ export function MatchLengthFilter({ selectedMaxRounds, onChange, hasActiveFilter
   return (
     <FilterCategory
       name={<Trans context="Match length filter label">Length</Trans>}
-      right={
+      actions={
         <FilterSelection
           onSelectAllClick={onSelectAllClick}
           onDeselectAllClick={onDeselectAllClick}

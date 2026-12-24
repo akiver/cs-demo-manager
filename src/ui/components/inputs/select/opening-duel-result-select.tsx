@@ -2,6 +2,7 @@ import React from 'react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { OpeningDuelResult } from 'csdm/common/types/opening-duel-result';
 import type { SelectOption } from 'csdm/ui/components/inputs/select';
+import { FilterGroup } from 'csdm/ui/components/dropdown-filter/filter-group';
 import { FilterValue } from 'csdm/ui/components/dropdown-filter/filter-value';
 
 type Props = {
@@ -29,10 +30,7 @@ export function OpeningDuelResultSelect({ onChange, selectedResult }: Props) {
   ];
 
   return (
-    <div className="flex flex-col gap-y-8">
-      <p>
-        <Trans context="Opening duel result filter category">Opening duel result</Trans>
-      </p>
+    <FilterGroup name={<Trans context="Opening duel result filter category">Opening duel result</Trans>}>
       <div className="flex flex-wrap gap-4">
         {results.map((result) => {
           const isSelected = selectedResult === result.value;
@@ -50,6 +48,6 @@ export function OpeningDuelResultSelect({ onChange, selectedResult }: Props) {
           );
         })}
       </div>
-    </div>
+    </FilterGroup>
   );
 }

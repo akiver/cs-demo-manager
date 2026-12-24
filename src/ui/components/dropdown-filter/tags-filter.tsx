@@ -38,7 +38,7 @@ export function TagsFilter({ selectedTagIds, onChange, hasActiveFilter, title }:
   return (
     <FilterCategory
       name={title ?? <Trans context="Tags filter label">Tags</Trans>}
-      right={
+      actions={
         <FilterSelection
           onSelectAllClick={onSelectAllClick}
           onDeselectAllClick={onDeselectAllClick}

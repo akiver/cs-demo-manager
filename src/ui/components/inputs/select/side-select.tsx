@@ -1,8 +1,8 @@
 import React from 'react';
-import clsx from 'clsx';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { TeamNumber } from 'csdm/common/types/counter-strike';
 import type { SelectOption } from '../select';
+import { FilterGroup } from 'csdm/ui/components/dropdown-filter/filter-group';
 import { FilterValue } from '../../dropdown-filter/filter-value';
 
 type Props = {
@@ -31,10 +31,7 @@ export function SideSelect({ onChange, selectedSides, direction = 'vertical' }: 
   ];
 
   return (
-    <div className={clsx('flex gap-8', direction === 'vertical' ? 'flex-col' : 'flex-row')}>
-      <p>
-        <Trans context="Filter side category">Side</Trans>
-      </p>
+    <FilterGroup name={<Trans context="Filter side category">Side</Trans>} direction={direction}>
       <div className="flex flex-wrap gap-4">
         {sides.map((side) => {
           const isSelected = selectedSides.includes(side.value);
@@ -52,6 +49,6 @@ export function SideSelect({ onChange, selectedSides, direction = 'vertical' }: 
           );
         })}
       </div>
-    </div>
+    </FilterGroup>
   );
 }

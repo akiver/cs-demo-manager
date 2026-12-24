@@ -2,6 +2,7 @@ import React from 'react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { WeaponType } from 'csdm/common/types/counter-strike';
 import { FilterSelection } from '../../dropdown-filter/filter-selection';
+import { FilterGroup } from 'csdm/ui/components/dropdown-filter/filter-group';
 import { FilterValue } from '../../dropdown-filter/filter-value';
 
 type Props = {
@@ -72,22 +73,19 @@ export function WeaponTypesFilter({ onChange, selectedWeaponTypes }: Props) {
   ];
 
   return (
-    <div className="flex flex-col gap-y-8">
-      <div className="flex items-baseline justify-between">
-        <p>
-          <Trans context="Filter weapon types category">Weapon types</Trans>
-        </p>
-        <div className="mt-px ml-16">
-          <FilterSelection
-            onSelectAllClick={() => {
-              onChange(weaponTypes.map((weaponType) => weaponType.value));
-            }}
-            onDeselectAllClick={() => {
-              onChange([]);
-            }}
-          />
-        </div>
-      </div>
+    <FilterGroup
+      name={<Trans context="Filter weapon types category">Weapon types</Trans>}
+      actions={
+        <FilterSelection
+          onSelectAllClick={() => {
+            onChange(weaponTypes.map((weaponType) => weaponType.value));
+          }}
+          onDeselectAllClick={() => {
+            onChange([]);
+          }}
+        />
+      }
+    >
       <div className="flex flex-wrap gap-4">
         {weaponTypes.map((weaponType) => {
           const isSelected = selectedWeaponTypes.includes(weaponType.value);
@@ -109,6 +107,6 @@ export function WeaponTypesFilter({ onChange, selectedWeaponTypes }: Props) {
           );
         })}
       </div>
-    </div>
+    </FilterGroup>
   );
 }

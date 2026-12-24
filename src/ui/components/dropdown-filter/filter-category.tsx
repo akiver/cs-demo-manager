@@ -1,20 +1,17 @@
 import React from 'react';
 import type { ReactNode } from 'react';
+import { FilterGroup } from './filter-group';
 
 type Props = {
   name: ReactNode;
   children: ReactNode;
-  right?: ReactNode;
+  actions?: ReactNode;
 };
 
-export function FilterCategory({ name, children, right }: Props) {
+export function FilterCategory({ name, children, actions }: Props) {
   return (
-    <div className="flex flex-col gap-y-8">
-      <div className="flex justify-between">
-        <p>{name}</p>
-        {right}
-      </div>
+    <FilterGroup name={name} actions={actions}>
       <div className="flex max-h-[150px] flex-wrap gap-x-8 gap-y-4 overflow-auto py-4">{children}</div>
-    </div>
+    </FilterGroup>
   );
 }

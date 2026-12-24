@@ -27,7 +27,7 @@ export function GameFilter({ selectedGames, onChange, hasActiveFilter }: Props) 
   return (
     <FilterCategory
       name={<Trans context="Games filter label">Games</Trans>}
-      right={
+      actions={
         <FilterSelection
           onSelectAllClick={onSelectAllClick}
           onDeselectAllClick={onDeselectAllClick}

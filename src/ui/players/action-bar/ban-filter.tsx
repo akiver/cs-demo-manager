@@ -61,7 +61,7 @@ export function BansFilter({ selectedBans, onChange, hasActiveFilter }: Props) {
   return (
     <FilterCategory
       name={<Trans context="Ban filter title">Bans</Trans>}
-      right={
+      actions={
         <FilterSelection
           onSelectAllClick={onSelectAllClick}
           onDeselectAllClick={onDeselectAllClick}

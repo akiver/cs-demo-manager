@@ -1,6 +1,7 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import type { SelectOption } from '../select';
+import { FilterGroup } from 'csdm/ui/components/dropdown-filter/filter-group';
 import { FilterValue } from 'csdm/ui/components/dropdown-filter/filter-value';
 import { uniqueArray } from 'csdm/common/array/unique-array';
 
@@ -21,10 +22,7 @@ export function TeamsSelect({ teamNameA, teamNameB, onChange, selectedTeamNames 
   });
 
   return (
-    <div className="flex flex-col gap-y-8">
-      <p>
-        <Trans context="Filter teams name category">Teams</Trans>
-      </p>
+    <FilterGroup name={<Trans context="Filter teams name category">Teams</Trans>}>
       <div className="flex flex-wrap gap-4">
         {options.map((team) => {
           const isSelected = selectedTeamNames.includes(team.value);
@@ -41,6 +39,6 @@ export function TeamsSelect({ teamNameA, teamNameB, onChange, selectedTeamNames 
           );
         })}
       </div>
-    </div>
+    </FilterGroup>
   );
 }

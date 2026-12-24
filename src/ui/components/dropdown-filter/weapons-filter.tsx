@@ -24,7 +24,7 @@ export function WeaponsFilter({ weapons, selectedWeapons, onChange, hasActiveFil
   return (
     <FilterCategory
       name={<Trans context="Weapons filter label">Weapons</Trans>}
-      right={
+      actions={
         <FilterSelection
           hasActiveFilter={hasActiveFilter}
           onSelectAllClick={onSelectAllClick}

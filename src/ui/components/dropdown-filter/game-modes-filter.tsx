@@ -59,7 +59,7 @@ export function GameModesFilter({ selectedGameModes, onChange, hasActiveFilter }
   return (
     <FilterCategory
       name={<Trans context="Game modes filter label">Modes</Trans>}
-      right={
+      actions={
         <FilterSelection
           onSelectAllClick={onSelectAllClick}
           onDeselectAllClick={onDeselectAllClick}

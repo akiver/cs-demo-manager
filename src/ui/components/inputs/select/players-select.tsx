@@ -1,6 +1,7 @@
 import React, { type ReactNode } from 'react';
 import { Trans } from '@lingui/react/macro';
 import { FilterSelection } from 'csdm/ui/components/dropdown-filter/filter-selection';
+import { FilterGroup } from 'csdm/ui/components/dropdown-filter/filter-group';
 import { FilterValue } from 'csdm/ui/components/dropdown-filter/filter-value';
 import { Checkbox } from 'csdm/ui/components/inputs/checkbox';
 
@@ -118,11 +119,7 @@ export function PlayersSelect({
   const shouldGroupByTeam = teams.filter((team) => team.name !== '').length > 1;
 
   return (
-    <div className="flex flex-col gap-y-8">
-      <div className="flex items-baseline justify-between">
-        <p>{label}</p>
-        <div className="mt-px ml-16">{filter}</div>
-      </div>
+    <FilterGroup name={label} actions={filter}>
       {shouldGroupByTeam ? (
         teams.map((team) => {
           return (
@@ -135,6 +132,6 @@ export function PlayersSelect({
       ) : (
         <PlayersList players={players} selectedSteamIds={selectedSteamIds} onChange={onChange} />
       )}
-    </div>
+    </FilterGroup>
   );
 }

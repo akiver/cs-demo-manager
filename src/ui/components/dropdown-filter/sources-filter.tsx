@@ -27,7 +27,7 @@ export function SourcesFilter({ selectedSources, onChange, hasActiveFilter }: Pr
   return (
     <FilterCategory
       name={<Trans context="Demo source filter label">Sources</Trans>}
-      right={
+      actions={
         <FilterSelection
           hasActiveFilter={hasActiveFilter}
           onSelectAllClick={onSelectAllClick}
