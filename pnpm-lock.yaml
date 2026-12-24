@@ -200,8 +200,8 @@ importers:
         specifier: 1.7.0
         version: 1.7.0
       '@akiver/cs-demo-analyzer':
-        specifier: 1.16.1
-        version: 1.16.1
+        specifier: 1.16.2
+        version: 1.16.2
       '@akiver/cs-spray-patterns':
         specifier: 1.0.1
         version: 1.0.1
@@ -495,8 +495,8 @@ packages:
     cpu: [x64, arm64]
     os: [darwin, linux, win32]
 
-  '@akiver/cs-demo-analyzer@1.16.1':
-    resolution: {integrity: sha512-LF3XzzM14cJivld204gWCdyuAHOOOWBkKtzzERAQv+9Wnf4Kc3qm6Jg9U9Sz8k6Zql7KAB1EVwgiB3R+nCPLiQ==}
+  '@akiver/cs-demo-analyzer@1.16.2':
+    resolution: {integrity: sha512-X1dEFA53zgvPpjnMU/JVHxe56IBIQOsssbE4mRc33CP6Z6/zPPKzW4PsgfNWqLZcKeUgqQqVpog5oFsoJ+m8og==}
     cpu: [x64, arm64]
     os: [darwin, linux, win32]
     hasBin: true
@@ -6057,7 +6057,7 @@ snapshots:
 
   '@akiver/boiler-writter@1.7.0': {}
 
-  '@akiver/cs-demo-analyzer@1.16.1': {}
+  '@akiver/cs-demo-analyzer@1.16.2': {}
 
   '@akiver/cs-spray-patterns@1.0.1': {}
 
