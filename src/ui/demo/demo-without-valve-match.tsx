@@ -16,7 +16,7 @@ function ActionBar() {
 
   return (
     <CommonActionBar
-      left={
+      start={
         <>
           <PreviousDemoLink />
           <SeeMatchButton />

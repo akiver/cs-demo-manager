@@ -65,7 +65,7 @@ function DownloadAllButton() {
 export function FiveEPlayActionBar() {
   return (
     <CommonActionBar
-      left={
+      start={
         <>
           <RefreshMatchesButton />
           <DownloadAllButton />

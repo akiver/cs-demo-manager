@@ -109,10 +109,10 @@ type TimeElapsedOption = {
 type Props = {
   kill: Kill;
   timeElapsedOption?: TimeElapsedOption;
-  right?: ReactNode;
+  end?: ReactNode;
 };
 
-export function KillFeedEntry({ kill, timeElapsedOption, right }: Props) {
+export function KillFeedEntry({ kill, timeElapsedOption, end }: Props) {
   return (
     <div className="flex items-center gap-8">
       {timeElapsedOption && (
@@ -130,7 +130,7 @@ export function KillFeedEntry({ kill, timeElapsedOption, right }: Props) {
       {renderAssister(kill)}
       {renderWeapon(kill)}
       {renderVictimName(kill)}
-      <div className="ml-auto">{right}</div>
+      <div className="ms-auto">{end}</div>
     </div>
   );
 }

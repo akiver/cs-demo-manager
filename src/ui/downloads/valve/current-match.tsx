@@ -33,7 +33,7 @@ export function CurrentMatch() {
   return (
     <div className="flex flex-1 flex-col overflow-auto">
       <ActionBar
-        left={
+        start={
           <>
             <MatchDownloadDemoButton />
             <RevealDemoInExplorerButton demoFileName={match.name} downloadStatus={match.downloadStatus} />

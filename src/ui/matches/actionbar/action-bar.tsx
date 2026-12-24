@@ -10,14 +10,14 @@ import { RevealMatchesInExplorerButton } from './reveal-matches-in-explorer-butt
 export function MatchesActionBar() {
   return (
     <ActionBar
-      left={
+      start={
         <>
           <MatchDetailsButton />
           <WatchMatchButton />
           <RevealMatchesInExplorerButton />
         </>
       }
-      right={
+      end={
         <>
           <MatchesColumnsVisibility />
           <MatchesFilterDropdown />

@@ -6,7 +6,7 @@ import { RemoveAllAnalysesButton } from './remove-all-analyses-button';
 export function AnalysesActionBar() {
   return (
     <ActionBar
-      left={
+      start={
         <>
           <RemoveAllAnalysesButton />
           <RemoveAnalysesSucceedButton />

@@ -42,7 +42,7 @@ export function KillsPanel({ header, kills, demoPath, tickrate, rounds, emptyMes
                   tickrate: match.tickrate,
                   roundFreezetimeEndTick: round?.freezetimeEndTick ?? 1,
                 }}
-                right={
+                end={
                   <PlayDemoAtTickButton
                     demoPath={demoPath}
                     game={match.game}

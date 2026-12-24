@@ -35,7 +35,7 @@ export function PlayerActionBar({ match, player }: Props) {
 
   return (
     <ActionBar
-      left={
+      start={
         <div className="flex w-max items-center gap-x-8">
           <div className="flex items-center gap-x-4">
             <Avatar avatarUrl={player.avatar} playerName={player.name} playerColor={player.color} size={30} />
@@ -56,7 +56,7 @@ export function PlayerActionBar({ match, player }: Props) {
         </div>
       }
       center={<PlayerSwitcher match={match} player={player} />}
-      right={
+      end={
         <div className="flex w-max items-center gap-x-8">
           <Tags tagIds={player.tagIds} onEditClick={onEditTagsClick} />
           <div className="flex h-30">

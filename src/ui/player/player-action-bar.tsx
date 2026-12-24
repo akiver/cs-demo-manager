@@ -32,8 +32,8 @@ export function PlayerActionBar() {
 
   return (
     <ActionBar
-      left={player && <Left player={player} />}
-      right={
+      start={player && <Left player={player} />}
+      end={
         <>
           <ExportPlayerAsXlsxButton />
           <PlayerFilterDropdown />

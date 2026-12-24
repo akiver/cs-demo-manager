@@ -9,12 +9,12 @@ import { TeamDetailsButton } from './action-bar/team-details-button';
 export function TeamsActionBar() {
   return (
     <ActionBar
-      left={
+      start={
         <>
           <TeamDetailsButton />
         </>
       }
-      right={
+      end={
         <>
           <RefreshTeamsButton />
           <TeamsFilterDropdown />

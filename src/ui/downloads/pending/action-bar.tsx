@@ -7,7 +7,7 @@ import { RemoveDownloadsButton } from './remove-downloads-button';
 export function DownloadsActionBar() {
   return (
     <ActionBar
-      left={
+      start={
         <>
           <DownloadDemoFromShareCodeButton />
           <RevealDownloadFolderInExplorerButton />

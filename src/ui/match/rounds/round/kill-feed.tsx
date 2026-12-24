@@ -27,7 +27,7 @@ export function KillFeed() {
                 tickrate: match.tickrate,
                 roundFreezetimeEndTick: currentRound.freezetimeEndTick,
               }}
-              right={
+              end={
                 <div className="flex items-center gap-8">
                   <TimeToKill timeToKill={kill.timeToKill} />
                   <PlayDemoAtTickButton

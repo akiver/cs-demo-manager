@@ -9,12 +9,12 @@ import { PlayerDetailsButton } from './action-bar/player-details-button';
 export function PlayersActionBar() {
   return (
     <ActionBar
-      left={
+      start={
         <>
           <PlayerDetailsButton />
         </>
       }
-      right={
+      end={
         <>
           <RefreshPlayersButton />
           <PlayersFilterDropdown />

@@ -59,8 +59,8 @@ export function ChatMessages() {
   return (
     <>
       <ActionBar
-        left={<ExportChatMessagesButton checksum={checksum} messages={visibleChatMessages} />}
-        right={
+        start={<ExportChatMessagesButton checksum={checksum} messages={visibleChatMessages} />}
+        end={
           <>
             <Select
               options={options}

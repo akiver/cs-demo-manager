@@ -31,7 +31,7 @@ function ActionBar() {
 
   return (
     <CommonActionBar
-      left={
+      start={
         <>
           <DownloadButton />
           <RevealDemoInExplorerButton demoFileName={match.id} downloadStatus={match.downloadStatus} />

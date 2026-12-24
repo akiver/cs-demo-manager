@@ -68,7 +68,7 @@ function DownloadAllButton() {
 export function ActionBar() {
   return (
     <CommonActionBar
-      left={
+      start={
         <>
           <RefreshMatchesButton />
           <DownloadAllButton />

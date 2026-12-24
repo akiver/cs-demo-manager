@@ -17,7 +17,7 @@ export function PlayerCharts() {
   return (
     <>
       <ActionBar
-        left={
+        start={
           <>
             <XAxis
               selectedAxis={axis}

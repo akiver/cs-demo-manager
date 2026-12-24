@@ -12,7 +12,7 @@ import { ScoreboardColumnsVisibility } from './scoreboard-columns-visibility';
 export function MatchActionBar() {
   return (
     <ActionBar
-      left={
+      start={
         <>
           <WatchMatchButton />
           <WatchMatchAtTickButton />
@@ -23,7 +23,7 @@ export function MatchActionBar() {
           <ExportMatchToJsonButton />
         </>
       }
-      right={<ScoreboardColumnsVisibility />}
+      end={<ScoreboardColumnsVisibility />}
     />
   );
 }

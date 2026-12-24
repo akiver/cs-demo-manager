@@ -13,7 +13,7 @@ import { AnalyzeNotaAnalyzedDemosButton } from './analyze-not-analyzed-demos-but
 export function DemosActionBar() {
   return (
     <ActionBar
-      left={
+      start={
         <>
           <DemoDetailsButton />
           <WatchDemoButton />
@@ -22,7 +22,7 @@ export function DemosActionBar() {
           <AnalyzeNotaAnalyzedDemosButton />
         </>
       }
-      right={
+      end={
         <>
           <RefreshDemosButton />
           <DemosColumnsVisibility />

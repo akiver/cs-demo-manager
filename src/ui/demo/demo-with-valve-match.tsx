@@ -27,7 +27,7 @@ type ActionBarProps = {
 function ActionBar({ demo }: ActionBarProps) {
   return (
     <CommonActionBar
-      left={
+      start={
         <>
           <PreviousDemoLink />
           <SeeMatchButton />

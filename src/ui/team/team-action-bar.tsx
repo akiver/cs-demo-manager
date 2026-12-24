@@ -4,5 +4,5 @@ import { TeamFilterDropdown } from './team-filter-dropdown';
 import { TeamName } from './team-name';
 
 export function TeamActionBar() {
-  return <ActionBar left={<TeamName />} right={<TeamFilterDropdown />} />;
+  return <ActionBar start={<TeamName />} end={<TeamFilterDropdown />} />;
 }
