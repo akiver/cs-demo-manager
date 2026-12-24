@@ -52,9 +52,14 @@ function buildSpray({
   };
 }
 
+function buildSprays(count: number, options: SprayOptions) {
+  return Array.from({ length: count }, () => buildSpray(options));
+}
+
 describe('averageSprays', () => {
   it('should compute the mouse movement that cancels the weapon recoil up to the longest spray', () => {
     const [average] = averageSprays([
+      buildSpray({ bulletCount: 5, step: 1 }),
       buildSpray({ bulletCount: 5, step: 1 }),
       buildSpray({ bulletCount: 10, step: 1 }),
     ]);
@@ -80,46 +85,63 @@ describe('averageSprays', () => {
     expect(average.player[5]).toEqual({ x: 15, y: -15 });
   });
 
-  it('should use every spray when there are only a few', () => {
-    const [average] = averageSprays([buildSpray({ bulletCount: 5, step: 1 }), buildSpray({ bulletCount: 8, step: 3 })]);
+  it('should ignore sprays without enough recoil to tell how the player controls it', () => {
+    // The recoil of a bullet is its index in degrees, 2 degrees need 3 bullets.
+    const averages = averageSprays([
+      buildSpray({ bulletCount: 2, step: 9 }),
+      ...buildSprays(3, { bulletCount: 3, step: 1 }),
+    ]);
 
-    expect(average.player).toHaveLength(5);
-    expect(average.player[4]).toEqual({ x: 8, y: -8 });
+    expect(averages).toHaveLength(1);
+    expect(averages[0].sprayCount).toBe(3);
+    expect(averages[0].pullDownRatio).toBeCloseTo(1, 5);
+  });
+
+  it('should ignore weapons that do not have enough sprays', () => {
+    const averages = averageSprays([
+      buildSpray({ bulletCount: 5, step: 1 }),
+      buildSpray({ bulletCount: 5, step: 1 }),
+      buildSpray({ bulletCount: 5, step: 1 }),
+      buildSpray({ bulletCount: 5, step: 1, weaponName: WeaponName.MP9 }),
+      // Enough sprays, but only 2 of them have enough recoil.
+      buildSpray({ bulletCount: 5, step: 1, weaponName: WeaponName.M4A4 }),
+      buildSpray({ bulletCount: 5, step: 1, weaponName: WeaponName.M4A4 }),
+      buildSpray({ bulletCount: 2, step: 1, weaponName: WeaponName.M4A4 }),
+    ]);
+
+    expect(averages.map(({ weaponName }) => weaponName)).toEqual([WeaponName.AK47]);
   });
 
   it('should ignore sprays that did not start at the first bullet of the pattern', () => {
     const averages = averageSprays([
-      buildSpray({ bulletCount: 5, step: 1 }),
+      ...buildSprays(3, { bulletCount: 5, step: 1 }),
       buildSpray({ bulletCount: 5, step: 3, startsFromRest: false }),
     ]);
 
     expect(averages).toHaveLength(1);
-    expect(averages[0].sprayCount).toBe(1);
+    expect(averages[0].sprayCount).toBe(3);
     expect(averages[0].player[4]).toEqual({ x: 4, y: -4 });
   });
 
   it('should average each weapon separately', () => {
     const averages = averageSprays([
-      buildSpray({ bulletCount: 5, step: 1, weaponName: WeaponName.M4A4 }),
-      buildSpray({ bulletCount: 5, step: 1 }),
-      buildSpray({ bulletCount: 5, step: 1 }),
-      buildSpray({ bulletCount: 5, step: 1 }),
+      ...buildSprays(3, { bulletCount: 5, step: 1, weaponName: WeaponName.M4A4 }),
+      ...buildSprays(4, { bulletCount: 5, step: 1 }),
     ]);
 
     expect(averages.map(({ weaponName, sprayCount }) => ({ weaponName, sprayCount }))).toEqual([
-      { weaponName: WeaponName.AK47, sprayCount: 3 },
-      { weaponName: WeaponName.M4A4, sprayCount: 1 },
+      { weaponName: WeaponName.AK47, sprayCount: 4 },
+      { weaponName: WeaponName.M4A4, sprayCount: 3 },
     ]);
   });
 
   it('should sort the averages by game, CS2 first, then by spray count', () => {
     const averages = averageSprays([
-      buildSpray({ bulletCount: 5, step: 1, game: Game.CSGO }),
-      buildSpray({ bulletCount: 5, step: 1, game: Game.CSGO }),
-      buildSpray({ bulletCount: 5, step: 1, game: Game.CSGO }),
-      buildSpray({ bulletCount: 5, step: 1, weaponName: WeaponName.M4A4 }),
-      buildSpray({ bulletCount: 5, step: 1 }),
-      buildSpray({ bulletCount: 5, step: 1 }),
+      ...buildSprays(5, { bulletCount: 5, step: 1, game: Game.CSGO }),
+      ...buildSprays(3, { bulletCount: 5, step: 1, weaponName: WeaponName.M4A4 }),
+      // More sprays than the AK-47, but fewer with enough recoil.
+      ...buildSprays(3, { bulletCount: 2, step: 1, weaponName: WeaponName.M4A4 }),
+      ...buildSprays(4, { bulletCount: 5, step: 1 }),
     ]);
 
     expect(averages.map(({ game, weaponName }) => ({ game, weaponName }))).toEqual([
@@ -131,14 +153,13 @@ describe('averageSprays', () => {
 
   it('should average a weapon separately for each game', () => {
     const averages = averageSprays([
-      buildSpray({ bulletCount: 5, step: 1 }),
-      buildSpray({ bulletCount: 5, step: 3, game: Game.CSGO }),
-      buildSpray({ bulletCount: 5, step: 3, game: Game.CSGO }),
+      ...buildSprays(3, { bulletCount: 5, step: 1 }),
+      ...buildSprays(4, { bulletCount: 5, step: 3, game: Game.CSGO }),
     ]);
 
     expect(averages.map(({ game, weaponName, sprayCount }) => ({ game, weaponName, sprayCount }))).toEqual([
-      { game: Game.CS2, weaponName: WeaponName.AK47, sprayCount: 1 },
-      { game: Game.CSGO, weaponName: WeaponName.AK47, sprayCount: 2 },
+      { game: Game.CS2, weaponName: WeaponName.AK47, sprayCount: 3 },
+      { game: Game.CSGO, weaponName: WeaponName.AK47, sprayCount: 4 },
     ]);
     expect(averages[0].player[4]).toEqual({ x: 4, y: -4 });
     expect(averages[1].player[4]).toEqual({ x: 12, y: -12 });

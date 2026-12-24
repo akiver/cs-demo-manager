@@ -5250,6 +5250,18 @@ msgid "HLTV 1.0: {rating}"
 msgstr "HLTV 1.0: {rating}"
 
 #: src/ui/match/players/sprays-section.tsx
+msgid "This demo was analyzed with a previous version, analyze it again to see the sprays."
+msgstr "This demo was analyzed with a previous version, analyze it again to see the sprays."
+
+#: src/ui/match/players/sprays-section.tsx
+msgid "The player didn't spray enough with a weapon to tell how they control its recoil."
+msgstr "The player didn't spray enough with a weapon to tell how they control its recoil."
+
+#: src/ui/match/players/sprays-section.tsx
+msgid "It takes at least 3 sprays with the same weapon, each long enough to have 2 degrees of recoil."
+msgstr "It takes at least 3 sprays with the same weapon, each long enough to have 2 degrees of recoil."
+
+#: src/ui/match/players/sprays-section.tsx
 #: src/ui/player/aim/weapon-spray-card.tsx
 msgid "Sprays"
 msgstr "Sprays"
@@ -6908,20 +6920,24 @@ msgid "Loading sprays…"
 msgstr "Loading sprays…"
 
 #: src/ui/player/aim/player-aim.tsx
-msgid "No sprays found. Demos analyzed with a previous version must be analyzed again."
-msgstr "No sprays found. Demos analyzed with a previous version must be analyzed again."
+msgid "Not enough long sprays found."
+msgstr "Not enough long sprays found."
 
 #: src/ui/player/aim/weapon-spray-card.tsx
 msgid "The player's line is the median mouse movement of their sprays, the ideal line is the movement that cancels the weapon's recoil."
 msgstr "The player's line is the median mouse movement of their sprays, the ideal line is the movement that cancels the weapon's recoil."
 
 #: src/ui/player/aim/weapon-spray-card.tsx
-msgid "A spray is 3 or more bullets fired without releasing the trigger."
-msgstr "A spray is 3 or more bullets fired without releasing the trigger."
+msgid "The player's line stops when too few sprays are that long, the ideal line is dashed from there."
+msgstr "The player's line stops when too few sprays are that long, the ideal line is dashed from there."
 
 #: src/ui/player/aim/weapon-spray-card.tsx
-msgid "Each grid square is 1 degree."
-msgstr "Each grid square is 1 degree."
+msgid "A spray is 3 or more bullets fired without releasing the trigger. Those that are too short to have at least 2 degrees of recoil are ignored, and a weapon with fewer than 3 sprays left is not shown."
+msgstr "A spray is 3 or more bullets fired without releasing the trigger. Those that are too short to have at least 2 degrees of recoil are ignored, and a weapon with fewer than 3 sprays left is not shown."
+
+#: src/ui/player/aim/weapon-spray-card.tsx
+msgid "Each grid square is 1 degree. The player's line leaves the chart when they aimed far away from the ideal line, to follow a target for example."
+msgstr "Each grid square is 1 degree. The player's line leaves the chart when they aimed far away from the ideal line, to follow a target for example."
 
 #: src/ui/player/aim/weapon-spray-card.tsx
 msgctxt "Spray chart legend"
@@ -6944,6 +6960,10 @@ msgstr "How much the player pulled the mouse down compared with what the weapon 
 #: src/ui/player/aim/weapon-spray-card.tsx
 msgid "100% is the exact amount, below is not enough and above is too much."
 msgstr "100% is the exact amount, below is not enough and above is too much."
+
+#: src/ui/player/aim/weapon-spray-card.tsx
+msgid "Only the vertical movement counts, moving the mouse sideways doesn't change it."
+msgstr "Only the vertical movement counts, moving the mouse sideways doesn't change it."
 
 #: src/ui/player/aim/weapon-spray-card.tsx
 msgid "Recoil controlled"

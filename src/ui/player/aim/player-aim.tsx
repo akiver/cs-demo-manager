@@ -56,11 +56,7 @@ export function PlayerAim() {
   }
 
   if (averages.length === 0) {
-    return (
-      <Message
-        message={<Trans>No sprays found. Demos analyzed with a previous version must be analyzed again.</Trans>}
-      />
-    );
+    return <Message message={<Trans>Not enough long sprays found.</Trans>} />;
   }
 
   const sprayGames = [...new Set(averages.map((average) => average.game))];
@@ -71,7 +67,7 @@ export function PlayerAim() {
         {sprayGames.map((game) => (
           <div key={game} className="flex flex-col gap-y-8">
             {sprayGames.length > 1 && <h2 className="text-subtitle">{getGameName(game)}</h2>}
-            <div className="flex flex-wrap gap-12">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-12">
               {averages
                 .filter((average) => average.game === game)
                 .map((average) => (
