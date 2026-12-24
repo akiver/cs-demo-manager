@@ -17,14 +17,13 @@ type FocusScores = {
   opponentScore: number;
 };
 
-export function getFocusScores(match: MatchTable, focus: MatchesFocus): FocusScores | undefined {
+type MatchTeams = Pick<MatchTable, 'teamAName' | 'teamBName' | 'teamAScore' | 'teamBScore'>;
+
+export function getTeamScores(match: MatchTeams, teamName: string | undefined): FocusScores | undefined {
   // Can't tell which side is the focused one if both teams have the same name.
   if (match.teamAName === match.teamBName) {
     return undefined;
   }
-
-  const teamName =
-    focus.type === 'team' ? focus.teamName : match.players.find((player) => player.steamId === focus.steamId)?.teamName;
 
   if (teamName === match.teamAName) {
     return { score: match.teamAScore, opponentScore: match.teamBScore };
@@ -35,6 +34,13 @@ export function getFocusScores(match: MatchTable, focus: MatchesFocus): FocusSco
   }
 
   return undefined;
+}
+
+export function getFocusScores(match: MatchTable, focus: MatchesFocus): FocusScores | undefined {
+  const teamName =
+    focus.type === 'team' ? focus.teamName : match.players.find((player) => player.steamId === focus.steamId)?.teamName;
+
+  return getTeamScores(match, teamName);
 }
 
 // Returns 1 for a win, 0 for a tie and -1 for a loss.

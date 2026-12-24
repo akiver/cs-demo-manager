@@ -1763,17 +1763,17 @@ msgstr "HS%"
 msgid "No maps stats found."
 msgstr "No maps stats found."
 
-#: src/ui/components/matches/focus-result-cell.tsx
+#: src/ui/components/matches/match-result.tsx
 msgctxt "Match result tie"
 msgid "T"
 msgstr "T"
 
-#: src/ui/components/matches/focus-result-cell.tsx
+#: src/ui/components/matches/match-result.tsx
 msgctxt "Match result win"
 msgid "W"
 msgstr "W"
 
-#: src/ui/components/matches/focus-result-cell.tsx
+#: src/ui/components/matches/match-result.tsx
 msgctxt "Match result loss"
 msgid "L"
 msgstr "L"

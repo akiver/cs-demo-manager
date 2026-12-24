@@ -1,7 +1,9 @@
+import { tw } from 'csdm/ui/styles/tw';
+
 export function getTeamScoreClassName(score: number, oppositeScore: number) {
   if (score === oppositeScore) {
-    return 'text-blue-400';
+    return tw`text-blue-600`;
   }
 
-  return score > oppositeScore ? 'text-green-400' : 'text-red-400';
+  return score > oppositeScore ? tw`text-green-600` : tw`text-red-600`;
 }

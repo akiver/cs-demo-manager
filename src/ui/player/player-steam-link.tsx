@@ -15,7 +15,7 @@ export function PlayerSteamLink({ player }: Props) {
       rel="noreferrer"
       className="flex w-max items-center gap-x-4"
     >
-      <Avatar avatarUrl={player.avatar} size={30} />
+      <Avatar avatarUrl={player.avatar} playerName={player.name} size={30} />
       <p className="text-body-strong">{player.name}</p>
     </a>
   );

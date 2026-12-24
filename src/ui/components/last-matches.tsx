@@ -31,7 +31,7 @@ export function LastMatches({ matches }: Props) {
         </PanelTitle>
       }
     >
-      <div className="flex gap-x-12">{renderMatches(matches)}</div>
+      <div className="flex gap-x-4">{renderMatches(matches)}</div>
     </Panel>
   );
 }

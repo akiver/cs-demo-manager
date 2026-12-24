@@ -4,9 +4,10 @@ export type LastMatch = {
   checksum: string;
   game: Game;
   date: string;
-  scoreTeamA: number;
-  scoreTeamB: number;
   mapName: string;
-  winnerName: string;
+  teamAName: string;
+  teamBName: string;
+  teamAScore: number;
+  teamBScore: number;
   focusTeamName: string;
 };

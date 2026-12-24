@@ -23,10 +23,11 @@ export async function fetchTeamLastMatches(teamName: string): Promise<LastMatch[
       'matches.checksum',
       'demos.game',
       'demos.map_name as mapName',
-      'matches.winner_name as winnerName',
       sql<string>`to_char(demos.date, 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')`.as('date'),
-      'teamA.score as scoreTeamA',
-      'teamB.score as scoreTeamB',
+      'teamA.name as teamAName',
+      'teamB.name as teamBName',
+      'teamA.score as teamAScore',
+      'teamB.score as teamBScore',
     ])
     .execute();
 
