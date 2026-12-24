@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import React from 'react';
-import { Tooltip } from '../tooltip';
-import { QuestionIcon } from 'csdm/ui/icons/question-icon';
+import { HelpTooltip } from 'csdm/ui/components/help-tooltip';
 
 type Props = {
   htmlFor?: string | undefined;
@@ -13,11 +12,7 @@ export function InputLabel({ children, helpTooltip, ...props }: Props) {
   return (
     <div className="flex items-center gap-x-8">
       <label {...props}>{children}</label>
-      {helpTooltip !== undefined && (
-        <Tooltip content={helpTooltip}>
-          <QuestionIcon height={12} />
-        </Tooltip>
-      )}
+      {helpTooltip !== undefined && <HelpTooltip content={helpTooltip} />}
     </div>
   );
 }

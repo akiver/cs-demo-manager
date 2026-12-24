@@ -4,8 +4,7 @@ import { useVideoSettings } from 'csdm/ui/settings/video/use-video-settings';
 import { TextInput } from 'csdm/ui/components/inputs/text-input';
 import { EncoderSoftware } from 'csdm/common/types/encoder-software';
 import { RecordingOutput } from 'csdm/common/types/recording-output';
-import { Tooltip } from 'csdm/ui/components/tooltip';
-import { QuestionIcon } from 'csdm/ui/icons/question-icon';
+import { HelpTooltip } from 'csdm/ui/components/help-tooltip';
 import { VideoFilenamePlaceholder } from 'csdm/common/types/video-filename-placeholders';
 import { assertNever } from 'csdm/common/assert-never';
 
@@ -58,7 +57,7 @@ export function OutputFileNameInput() {
             <p>
               <Trans context="Input label">Output filename</Trans>
             </p>
-            <Tooltip
+            <HelpTooltip
               keepOpenOnHover={true}
               renderInPortal={true}
               content={
@@ -78,9 +77,7 @@ export function OutputFileNameInput() {
                   </ul>
                 </div>
               }
-            >
-              <QuestionIcon className="size-12" />
-            </Tooltip>
+            />
           </div>
         }
         defaultValue={settings.outputFileName}
