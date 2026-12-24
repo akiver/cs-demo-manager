@@ -80,7 +80,6 @@ export async function fetchPlayerOpeningDuelsStats(
     .unionAll((eb) => {
       return eb
         .selectFrom('opening_duels')
-        .leftJoin('weapon_stats', 'weapon_stats.player_side', 'opening_duels.player_side')
         .select([
           sql<number>`0`.as('player_side'),
           sql<number>`ROUND(SUM(is_success)::numeric / COUNT(*) * 100)`.as('success_percentage'),
