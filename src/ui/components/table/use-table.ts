@@ -10,6 +10,7 @@ import { getTableRowHeight } from './get-table-row-height';
 import { buildRows } from './build-rows';
 import type { Data, RowSelection, Column, TableInstance, SortedColumn } from './table-types';
 import { useLocale } from 'csdm/ui/settings/ui/use-locale';
+import { sumBy } from 'csdm/common/math/sum-by';
 
 function buildColumnsWidthMapping<DataType extends Data>(columns: readonly Column<DataType>[]) {
   return Object.fromEntries(
@@ -299,7 +300,7 @@ export function useTable<DataType extends Data>({
       return {
         ref: wrapperRef,
         style: {
-          width: fixedColumnsWidth ? columns.reduce((sum, col) => sum + col.width, 0) : undefined,
+          width: fixedColumnsWidth ? sumBy(columns, (col) => col.width) : undefined,
         },
       };
     },

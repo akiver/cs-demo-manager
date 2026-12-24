@@ -13,6 +13,7 @@ import type { PlayerEconomy } from 'csdm/common/types/player-economy';
 import { roundNumber } from 'csdm/common/math/round-number';
 import type { Round } from 'csdm/common/types/round';
 import type { ChickenDeath } from 'csdm/common/types/chicken-death';
+import { sumBy } from 'csdm/common/math/sum-by';
 import { useFormatMoney } from 'csdm/ui/hooks/use-format-money';
 import { useTranslateEconomyType } from 'csdm/ui/match/economy/team-economy-breakdown/use-translate-economy-type';
 
@@ -387,23 +388,19 @@ function Damages({ roundShots, roundDamages, playersTeamA, playersTeamB }: Damag
           const playerDamages = roundDamages.filter((damage) => {
             return damage.attackerSteamId === player.steamId;
           });
-          const damageDealt = playerDamages.reduce((previousHealthDamage, { healthDamage }) => {
-            return previousHealthDamage + healthDamage;
-          }, 0);
-          const ownDamage = playerDamages
-            .filter((damage) => {
+          const damageDealt = sumBy(playerDamages, (damage) => damage.healthDamage);
+          const ownDamage = sumBy(
+            playerDamages.filter((damage) => {
               return damage.victimSteamId === player.steamId;
-            })
-            .reduce((previousHealthDamage, { healthDamage }) => {
-              return previousHealthDamage + healthDamage;
-            }, 0);
-          const ownTeamDamage = playerDamages
-            .filter((damage) => {
+            }),
+            (damage) => damage.healthDamage,
+          );
+          const ownTeamDamage = sumBy(
+            playerDamages.filter((damage) => {
               return damage.victimTeamName === player.teamName;
-            })
-            .reduce((previousHealthDamage, { healthDamage }) => {
-              return previousHealthDamage + healthDamage;
-            }, 0);
+            }),
+            (damage) => damage.healthDamage,
+          );
           const opponentHurtSteamIds: string[] = [];
           for (const damage of playerDamages) {
             if (

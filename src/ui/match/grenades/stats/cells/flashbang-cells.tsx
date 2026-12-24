@@ -2,6 +2,7 @@ import React from 'react';
 import { GrenadeName } from 'csdm/common/types/counter-strike';
 import { useCurrentMatch } from 'csdm/ui/match/use-current-match';
 import { roundNumber } from 'csdm/common/math/round-number';
+import { sumBy } from 'csdm/common/math/sum-by';
 import { Cell } from 'csdm/ui/match/grenades/stats/cells/cell';
 import { CellText } from 'csdm/ui/match/grenades/stats/cells/cell-text';
 
@@ -23,9 +24,7 @@ export function FlashbangCells({ playerSteamId }: FlashCellsProps) {
       !blind.isFlasherControllingBot
     );
   });
-  const flashDuration = playerBlinds.reduce((previousDuration, { duration }) => {
-    return previousDuration + duration;
-  }, 0);
+  const flashDuration = sumBy(playerBlinds, (blind) => blind.duration);
 
   let playerFlashedPerThrow = 0;
   if (flashbangThrownCount > 0) {

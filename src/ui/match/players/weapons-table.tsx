@@ -6,6 +6,7 @@ import type { Match } from 'csdm/common/types/match';
 import type { MatchPlayer } from 'csdm/common/types/match-player';
 import { roundNumber } from 'csdm/common/math/round-number';
 import { roundNumberPercentage } from 'csdm/common/math/round-number-percentage';
+import { sumBy } from 'csdm/common/math/sum-by';
 
 const EMPTY_VALUE = '-';
 
@@ -60,7 +61,7 @@ function buildWeaponsStats(match: Match, player: MatchPlayer, roundNumber: numbe
     const isKnife = weaponName === WeaponName.Knife;
     const shotCount = isKnife ? null : shots.filter((shot) => shot.weaponName === weaponName).length;
     const weaponDamages = damages.filter((damage) => damage.weaponName === weaponName);
-    const damageCount = weaponDamages.reduce((total, damage) => total + damage.healthDamage, 0);
+    const damageCount = sumBy(weaponDamages, (damage) => damage.healthDamage);
     const weaponKills = kills.filter((kill) => kill.weaponName === weaponName);
     const headshotKillCount = weaponKills.filter((kill) => kill.isHeadshot).length;
     const killCount = weaponKills.length;

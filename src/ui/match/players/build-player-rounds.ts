@@ -3,6 +3,7 @@ import type { MatchPlayer } from 'csdm/common/types/match-player';
 import type { Clutch } from 'csdm/common/types/clutch';
 import type { TeamNumber } from 'csdm/common/types/counter-strike';
 import type { Kill } from 'csdm/common/types/kill';
+import { sumBy } from 'csdm/common/math/sum-by';
 
 export type PlayerRound = {
   number: number;
@@ -32,15 +33,16 @@ export function buildPlayerRounds(match: Match, player: MatchPlayer): PlayerRoun
       const kills = roundKills.filter((kill) => kill.killerSteamId === player.steamId);
       const openingKill = roundKills.toSorted((killA, killB) => killA.tick - killB.tick)[0];
       // Damage done to teammates is left out so that the value is consistent with the ADR.
-      const damage = match.damages
-        .filter((damage) => {
+      const damage = sumBy(
+        match.damages.filter((damage) => {
           return (
             damage.roundNumber === round.number &&
             damage.attackerSteamId === player.steamId &&
             damage.attackerSide !== damage.victimSide
           );
-        })
-        .reduce((total, damage) => total + damage.healthDamage, 0);
+        }),
+        (damage) => damage.healthDamage,
+      );
 
       return {
         number: round.number,

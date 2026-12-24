@@ -14,6 +14,7 @@ import { roundNumber } from 'csdm/common/math/round-number';
 import { ArrowUpLongIcon } from 'csdm/ui/icons/arrow-up-long-icon';
 import { ArrowDownLongIcon } from 'csdm/ui/icons/arrow-down-long-icon';
 import type { Match } from 'csdm/common/types/match';
+import { sumBy } from 'csdm/common/math/sum-by';
 import { WEAPONS_ICONS } from 'csdm/ui/components/weapons-icons';
 import { Section } from 'csdm/ui/components/section';
 
@@ -30,9 +31,7 @@ function buildHitGroupData(damages: Damage[], totalDamageCount: number): HitGrou
     killCount: damages.filter((damage) => {
       return damage.victimNewHealth === 0;
     }).length,
-    damageCount: damages.reduce((previousDamage, damage) => {
-      return previousDamage + damage.healthDamage;
-    }, 0),
+    damageCount: sumBy(damages, (damage) => damage.healthDamage),
     accuracy: roundNumber((damages.length / totalDamageCount) * 100, 1),
   };
 }
@@ -155,7 +154,7 @@ function buildWeaponsStats(filters: Filter, match: Match) {
     }
 
     const damages = getFilteredDamages(filters, match.damages, weaponName);
-    const damageCount = damages.reduce((previousDamage, damage) => previousDamage + damage.healthDamage, 0);
+    const damageCount = sumBy(damages, (damage) => damage.healthDamage);
     if (damageCount === 0) {
       continue;
     }

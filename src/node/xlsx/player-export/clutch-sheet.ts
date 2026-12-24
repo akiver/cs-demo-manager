@@ -1,5 +1,6 @@
 import type { Column } from '../column';
 import { roundNumber } from 'csdm/common/math/round-number';
+import { sumBy } from 'csdm/common/math/sum-by';
 import { fetchPlayerClutches } from 'csdm/node/database/player/fetch-player-clutches';
 import { SinglePlayerExportSheet } from './single-player-export-sheet';
 
@@ -67,7 +68,7 @@ export class ClutchSheet extends SinglePlayerExportSheet<ClutchRow> {
       const winRate = roundNumber((wonCount / clutches.length) * 100, 1);
       const saveClutchCount = lostClutches.filter((clutch) => clutch.hasClutcherSurvived).length;
       const saveRate = roundNumber((saveClutchCount / lostCount) * 100, 1);
-      const killCount = clutches.reduce((previousClutch, clutch) => previousClutch + clutch.clutcherKillCount, 0);
+      const killCount = sumBy(clutches, (clutch) => clutch.clutcherKillCount);
       const averageKill = roundNumber(killCount / clutches.length, 1);
       this.writeRow({
         opponentCount,

@@ -1,5 +1,6 @@
 import type { MatchPlayer } from 'csdm/common/types/match-player';
 import { getMean } from 'csdm/common/math/get-mean';
+import { sumBy } from 'csdm/common/math/sum-by';
 
 type StatAverage = {
   average: number;
@@ -31,9 +32,9 @@ function getStatAverage(players: MatchPlayer[], getValue: (player: MatchPlayer) 
 }
 
 export function getMatchStatAverages(players: MatchPlayer[]): MatchStatAverages {
-  const killCount = players.reduce((total, player) => total + player.killCount, 0);
-  const deathCount = players.reduce((total, player) => total + player.deathCount, 0);
-  const headshotCount = players.reduce((total, player) => total + player.headshotCount, 0);
+  const killCount = sumBy(players, (player) => player.killCount);
+  const deathCount = sumBy(players, (player) => player.deathCount);
+  const headshotCount = sumBy(players, (player) => player.headshotCount);
 
   return {
     killDeathRatio: {

@@ -5,6 +5,7 @@ import { Section } from 'csdm/ui/components/section';
 import { roundNumber } from 'csdm/common/math/round-number';
 import { WinRate } from 'csdm/ui/components/panels/win-rate';
 import type { Clutch } from 'csdm/common/types/clutch';
+import { sumBy } from 'csdm/common/math/sum-by';
 
 type ClutchProps = {
   title: ReactNode;
@@ -21,7 +22,7 @@ function ClutchPanel({ allClutches, title, opponentCount }: ClutchProps) {
   const winRate = roundNumber((wonCount / clutches.length) * 100, 1);
   const saveClutchCount = lostClutches.filter((clutch) => clutch.hasClutcherSurvived).length;
   const saveRate = roundNumber((saveClutchCount / lostCount) * 100, 1);
-  const killCount = clutches.reduce((previousClutch, clutch) => previousClutch + clutch.clutcherKillCount, 0);
+  const killCount = sumBy(clutches, (clutch) => clutch.clutcherKillCount);
   const averageKill = roundNumber(killCount / clutches.length, 1);
 
   return (
