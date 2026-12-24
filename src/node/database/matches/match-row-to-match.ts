@@ -49,6 +49,7 @@ export async function matchRowToMatch(
     bombsDefused: [],
     bombsPlanted: [],
     bombsExploded: [],
+    hostagesRescued: [],
     chatMessages: [],
     clutches: [],
     damages: [],

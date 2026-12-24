@@ -11,6 +11,7 @@ import { fetchClutches } from 'csdm/node/database/clutches/fetch-cluches';
 import { fetchBombsPlanted } from 'csdm/node/database/bomb-planted/fetch-bombs-planted';
 import { fetchBombsDefused } from 'csdm/node/database/bomb-defused/fetch-bombs-defused';
 import { fetchBombsExploded } from 'csdm/node/database/bomb-exploded/fetch-bombs-exploded';
+import { fetchHostagesRescued } from 'csdm/node/database/hostage-rescued/fetch-hostages-rescued';
 import { fetchDamages } from 'csdm/node/database/damages/fetch-damages';
 import { fetchPlayerBlinds } from 'csdm/node/database/player-blinds/fetch-player-blinds';
 import { fetchPlayersEconomies } from 'csdm/node/database/player-economies/fetch-player-economies';
@@ -45,6 +46,7 @@ export async function fetchMatchesForJsonExport(checksums: string[]): Promise<Ma
       bombsPlanted,
       bombsDefused,
       bombsExploded,
+      hostagesRescued,
       damages,
       blinds,
       playersEconomies,
@@ -60,6 +62,7 @@ export async function fetchMatchesForJsonExport(checksums: string[]): Promise<Ma
       fetchBombsPlanted(checksum),
       fetchBombsDefused(checksum),
       fetchBombsExploded(checksum),
+      fetchHostagesRescued(checksum),
       fetchDamages(checksum),
       fetchPlayerBlinds(checksum),
       fetchPlayersEconomies(checksum),
@@ -78,6 +81,7 @@ export async function fetchMatchesForJsonExport(checksums: string[]): Promise<Ma
     match.bombsPlanted = bombsPlanted;
     match.bombsDefused = bombsDefused;
     match.bombsExploded = bombsExploded;
+    match.hostagesRescued = hostagesRescued;
     match.damages = damages;
     match.blinds = blinds;
     match.playersEconomies = playersEconomies;

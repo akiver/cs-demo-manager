@@ -15,6 +15,7 @@ import type { GrenadePosition } from './grenade-position';
 import type { ChickenDeath } from './chicken-death';
 import type { ChickenPosition } from './chicken-position';
 import type { BombExploded } from './bomb-exploded';
+import type { HostageRescued } from './hostage-rescued';
 import type { PlayerEconomy } from './player-economy';
 import type { TeamEconomyStats } from './team-economy-stats';
 import type { GrenadeBuy } from './grenade-buy';
@@ -50,6 +51,7 @@ export type Match = {
   bombsPlanted: BombPlanted[];
   bombsDefused: BombDefused[];
   bombsExploded: BombExploded[];
+  hostagesRescued: HostageRescued[];
   chatMessages: ChatMessage[];
   playersEconomies: PlayerEconomy[];
   grenadeBuys: GrenadeBuy[];
