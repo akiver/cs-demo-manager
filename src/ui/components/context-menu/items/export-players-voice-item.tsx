@@ -185,7 +185,7 @@ function SelectExportModeDialog({ onSelect, players }: SelectExportModeDialogPro
 
   return (
     <Dialog>
-      <div className="w-[512px]">
+      <div className="w-[524px]">
         <DialogHeader>
           <DialogTitle>
             <Trans>Players voice export</Trans>

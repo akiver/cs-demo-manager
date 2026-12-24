@@ -24,7 +24,7 @@ function SelectPlayersDialog({ players, onConfirm }: SelectPlayersDialogProps) {
 
   return (
     <Dialog>
-      <div className="w-[512px]">
+      <div className="w-[524px]">
         <DialogHeader>
           <DialogTitle>
             <Trans>Chat messages export</Trans>

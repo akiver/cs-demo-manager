@@ -83,6 +83,7 @@ function PlayersList({ players, selectedSteamIds, onChange }: PlayersListProps) 
           <FilterValue
             key={player.steamId}
             isSelected={isSelected}
+            title={player.name}
             onClick={() => {
               onChange(
                 isSelected
