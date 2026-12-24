@@ -135,8 +135,7 @@ export function Tooltip({
     useRole(context, { role: 'tooltip' }),
   ]);
 
-  // oxlint-disable-next-line typescript/no-explicit-any
-  const ref = useMergeRefs([refs.setReference, (children as any).ref]);
+  const ref = useMergeRefs([refs.setReference, children.props.ref as React.Ref<Element> | undefined]);
 
   if (!isEnabled) {
     return children;
@@ -158,7 +157,7 @@ export function Tooltip({
 
   return (
     <>
-      {cloneElement(children, getReferenceProps({ ref, ...children.props }))}
+      {cloneElement(children, getReferenceProps({ ...children.props, ref }))}
       {isVisible ? (renderInPortal ? ReactDOM.createPortal(node, document.body) : node) : null}
     </>
   );
