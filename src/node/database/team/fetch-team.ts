@@ -97,7 +97,7 @@ export async function fetchTeam(filters: TeamFilters): Promise<TeamProfile> {
     bombsStats,
   ] = await Promise.all([
     fetchTeamMatchCountStats(filters),
-    fetchTeamLastMatches(filters.name),
+    fetchTeamLastMatches(filters),
     fetchTeamRoundCount(filters),
     fetchMatchesTable({
       ...filters,

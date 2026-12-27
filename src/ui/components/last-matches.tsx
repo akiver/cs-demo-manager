@@ -13,9 +13,15 @@ function renderMatches(matches: Match[]) {
     );
   }
 
-  return matches.map((match) => {
-    return <LastMatch key={match.checksum} match={match} />;
-  });
+  return (
+    <div className="@container -mx-4">
+      <div className="grid grid-cols-[auto_auto_minmax(0,auto)_1fr] gap-x-12 @[520px]:grid-flow-col @[520px]:grid-cols-[repeat(2,auto_auto_minmax(0,auto)_1fr)] @[520px]:grid-rows-[repeat(4,auto)]">
+        {matches.map((match) => {
+          return <LastMatch key={match.checksum} match={match} />;
+        })}
+      </div>
+    </div>
+  );
 }
 
 type Props = {
@@ -31,7 +37,7 @@ export function LastMatches({ matches }: Props) {
         </PanelTitle>
       }
     >
-      <div className="flex gap-x-4">{renderMatches(matches)}</div>
+      {renderMatches(matches)}
     </Panel>
   );
 }

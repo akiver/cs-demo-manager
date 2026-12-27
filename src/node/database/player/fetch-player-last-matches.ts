@@ -2,9 +2,10 @@ import { sql } from 'kysely';
 import { TeamLetter } from 'csdm/common/types/counter-strike';
 import type { LastMatch } from 'csdm/common/types/last-match';
 import { db } from 'csdm/node/database/database';
+import { applyMatchFilters, type MatchFilters } from '../match/apply-match-filters';
 
-export async function fetchPlayerLastMatches(steamId: string): Promise<LastMatch[]> {
-  const matches = await db
+export async function fetchPlayerLastMatches(steamId: string, filters: MatchFilters): Promise<LastMatch[]> {
+  let query = db
     .selectFrom('matches')
     .innerJoin('demos', 'demos.checksum', 'matches.checksum')
     .innerJoin('players', 'players.match_checksum', 'matches.checksum')
@@ -28,7 +29,21 @@ export async function fetchPlayerLastMatches(steamId: string): Promise<LastMatch
       'teamA.score as teamAScore',
       'teamB.score as teamBScore',
     ])
-    .execute();
+    .groupBy([
+      'matches.checksum',
+      'demos.game',
+      'demos.map_name',
+      'demos.date',
+      'players.team_name',
+      'teamA.name',
+      'teamB.name',
+      'teamA.score',
+      'teamB.score',
+    ]);
+
+  query = applyMatchFilters(query, filters);
+
+  const matches: LastMatch[] = await query.execute();
 
   return matches;
 }

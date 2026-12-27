@@ -29,7 +29,7 @@ export async function fetchPlayerProfile(steamId: string, filters: MatchFilters)
     fetchPlayerPremierRankHistory(steamId, filters),
     fetchPlayerChartsData(steamId, filters),
     fetchPlayerEnemyCountPerRank(steamId, filters),
-    fetchPlayerLastMatches(steamId),
+    fetchPlayerLastMatches(steamId, filters),
     fetchMatchesTable({ ...filters, steamId }),
     fetchPlayerMapsStats(steamId, filters),
     fetchPlayerClutches(steamId, filters),
