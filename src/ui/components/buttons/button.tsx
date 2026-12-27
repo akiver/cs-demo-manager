@@ -18,6 +18,7 @@ export type Props = {
   variant?: ButtonVariant;
   type?: ButtonHTMLAttributes<HTMLButtonElement>['type'];
   form?: string;
+  'aria-expanded'?: boolean;
 };
 
 export function Button({

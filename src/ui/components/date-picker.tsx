@@ -1,8 +1,10 @@
 import React, { type ReactNode } from 'react';
 import { enUS, fr, zhCN, ptBR, de, ru, sl } from '@daypicker/react/locale';
-import { type DateRange, DayPicker } from '@daypicker/react';
+import { type CustomComponents, type DateRange, DayPicker, type Matcher } from '@daypicker/react';
+import { parseISO } from 'date-fns';
 import { useReducedMotion } from 'motion/react';
 import { useLocale } from 'csdm/ui/settings/ui/use-locale';
+import { tw } from 'csdm/ui/styles/tw';
 
 function getLocaleObject(locale: string) {
   switch (locale) {
@@ -29,20 +31,50 @@ type Props = {
   onRangeChange: (range: DateRange | undefined) => void;
   isDisabled?: boolean;
   footer?: ReactNode;
+  variant?: 'primary' | 'secondary';
+  highlightedRange?: DateRange;
+  lastAvailableDay?: Date;
+  startNewRangeOnSelect?: boolean;
+  modifiers?: Record<string, Matcher | Matcher[]>;
+  DayButton?: CustomComponents['DayButton'];
+  month?: Date;
+  onMonthChange?: (month: Date) => void;
 };
 
-export function DatePicker({ isDisabled, startDate, endDate, onRangeChange, footer }: Props) {
+export function DatePicker({
+  isDisabled,
+  startDate,
+  endDate,
+  onRangeChange,
+  footer,
+  variant = 'primary',
+  highlightedRange,
+  lastAvailableDay = new Date(),
+  startNewRangeOnSelect,
+  modifiers,
+  DayButton,
+  month,
+  onMonthChange,
+}: Props) {
   const locale = useLocale();
   const shouldReduceMotion = useReducedMotion();
-  const range: DateRange | undefined = {
-    from: startDate ? new Date(startDate) : undefined,
-    to: endDate ? new Date(endDate) : undefined,
+  const range: DateRange = {
+    from: startDate ? parseISO(startDate) : undefined,
+    to: endDate ? parseISO(endDate) : undefined,
   };
   const csgoReleaseDate = new Date(2011, 10, 30); // Wednesday 30 November 2011, CSGO private beta release date
 
   return (
     <DayPicker
-      disabled={isDisabled}
+      data-variant={variant}
+      components={DayButton && { DayButton }}
+      modifiers={{ ...modifiers, highlighted: highlightedRange }}
+      modifiersClassNames={{ highlighted: tw`bg-blue-700/60` }}
+      disabled={isDisabled || { after: lastAvailableDay }}
+      resetOnSelect={startNewRangeOnSelect}
+      defaultMonth={range.to ?? range.from}
+      month={month}
+      onMonthChange={onMonthChange}
       mode="range"
       footer={footer}
       showOutsideDays={true}
@@ -51,7 +83,7 @@ export function DatePicker({ isDisabled, startDate, endDate, onRangeChange, foot
       selected={range}
       onSelect={onRangeChange}
       startMonth={new Date(csgoReleaseDate.getFullYear(), 0)}
-      endMonth={new Date(new Date().getFullYear(), 11)}
+      endMonth={lastAvailableDay}
       hidden={{
         before: csgoReleaseDate,
       }}

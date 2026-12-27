@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Trans } from '@lingui/react/macro';
 import { Button } from 'csdm/ui/components/buttons/button';
@@ -9,11 +9,13 @@ import { ActiveFilterIndicator } from 'csdm/ui/components/dropdown-filter/active
 type Props = {
   children: ReactNode;
   isDisabled?: boolean;
-  hasActiveFilter: boolean;
+  hasActiveFilter?: boolean;
+  label?: ReactNode;
 };
 
-export function DropdownFilter({ children, isDisabled, hasActiveFilter }: Props) {
+export function DropdownFilter({ children, isDisabled, hasActiveFilter = false, label }: Props) {
   const [isOpened, setIsOpened] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
   const content = useOutsideClick<HTMLDivElement>((event) => {
     if (!isOpened) {
       return;
@@ -21,17 +23,35 @@ export function DropdownFilter({ children, isDisabled, hasActiveFilter }: Props)
     event.stopPropagation();
     setIsOpened(false);
   });
+
+  useEffect(() => {
+    if (!isOpened) {
+      return;
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpened(false);
+        button.current?.focus();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpened]);
+
   const onClick = () => {
     setIsOpened((isOpened) => !isOpened);
   };
 
   return (
     <div className="relative">
-      <Button onClick={onClick} isDisabled={isDisabled}>
+      <Button ref={button} onClick={onClick} isDisabled={isDisabled} aria-expanded={isOpened}>
         <div className="flex items-center">
-          <span>
-            <Trans context="Button">Filters</Trans>
-          </span>
+          {label ?? <Trans context="Button">Filters</Trans>}
           <ChevronDownIcon className="ml-8 size-16" />
         </div>
         {hasActiveFilter && (
