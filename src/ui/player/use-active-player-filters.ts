@@ -23,11 +23,11 @@ export function useActivePlayerFilters() {
     hasActiveDemoTypesFilter ||
     hasActiveTagsFilter ||
     hasActiveGameLengthFilter ||
-    hasActiveRankingFilter ||
-    hasActivePeriodFilter;
+    hasActiveRankingFilter;
 
   return {
     hasActiveFilter,
+    hasActivePeriodFilter,
     hasActiveSourcesFilter,
     hasActiveGamesFilter,
     hasActiveDemoTypesFilter,

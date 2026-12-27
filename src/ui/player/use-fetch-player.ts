@@ -1,5 +1,5 @@
 import type { ErrorCode } from 'csdm/common/error-code';
-import type { MatchFilters } from 'csdm/node/database/match/apply-match-filters';
+import type { PlayerProfileSettings } from 'csdm/node/settings/settings';
 import { RendererClientMessageName } from 'csdm/server/messages/renderer-client-message-name';
 import { useWebSocketClient } from '../hooks/use-web-socket-client';
 import { usePlayerProfileSettings } from '../settings/use-player-profile-settings';
@@ -12,10 +12,21 @@ export function useFetchPlayer() {
   const dispatch = useDispatch();
   const client = useWebSocketClient();
   const steamId = useCurrentPlayerSteamId();
-  const { updateSettings, demoSources, games, demoTypes, ranking, gameModes, tagIds, maxRounds, startDate, endDate } =
-    usePlayerProfileSettings();
+  const {
+    updateSettings,
+    demoSources,
+    games,
+    demoTypes,
+    ranking,
+    gameModes,
+    tagIds,
+    maxRounds,
+    startDate,
+    endDate,
+    comparisonPeriod,
+  } = usePlayerProfileSettings();
 
-  return async (filters?: Partial<MatchFilters>) => {
+  return async (filters?: Partial<PlayerProfileSettings>) => {
     try {
       const payload: FetchPlayerPayload = {
         steamId,
@@ -28,6 +39,7 @@ export function useFetchPlayer() {
         gameModes,
         tagIds,
         maxRounds,
+        comparisonPeriod,
         ...filters,
       };
       dispatch(fetchPlayerStart());
@@ -41,6 +53,7 @@ export function useFetchPlayer() {
         maxRounds: filters?.maxRounds ?? maxRounds,
         startDate: filters && 'startDate' in filters ? filters.startDate : startDate,
         endDate: filters && 'endDate' in filters ? filters.endDate : endDate,
+        comparisonPeriod: filters && 'comparisonPeriod' in filters ? filters.comparisonPeriod : comparisonPeriod,
       });
 
       const player = await client.send({

@@ -230,6 +230,7 @@ import { capturePlayerViewHandler } from './renderer-process/counter-strike/capt
 import type { CapturePlayerViewPayload } from 'csdm/node/counter-strike/launcher/capture-player-view';
 import { fetchPlayerHeatmapPointsHandler } from './renderer-process/player/fetch-player-heatmap-points-handler';
 import { fetchPlayerSpraysHandler } from './renderer-process/player/fetch-player-sprays-handler';
+import { fetchPlayerMatchDatesHandler } from './renderer-process/player/fetch-player-match-dates-handler';
 import type { WeaponAverageSpray } from 'csdm/common/spray-control/average-sprays';
 import type { RenownAccount } from 'csdm/common/types/renown-account';
 import { addRenownAccountHandler } from './renderer-process/renown/add-renown-account-handler';
@@ -339,6 +340,7 @@ export interface RendererMessageHandlers {
   [RendererClientMessageName.ExportMatchesChatMessages]: Handler<ExportMatchesChatMessagesPayload, boolean>;
   [RendererClientMessageName.WriteBase64File]: Handler<WriteBase64FilePayload>;
   [RendererClientMessageName.FetchPlayerStats]: Handler<FetchPlayerPayload, PlayerProfile>;
+  [RendererClientMessageName.FetchPlayerMatchDates]: Handler<FetchPlayerPayload, string[]>;
   [RendererClientMessageName.InsertTag]: Handler<Omit<Tag, 'id'>, Tag>;
   [RendererClientMessageName.UpdateTag]: Handler<Tag>;
   [RendererClientMessageName.DeleteTag]: Handler<ColumnID>;
@@ -455,6 +457,7 @@ export const rendererHandlers: RendererMessageHandlers = {
   [RendererClientMessageName.ExportMatchesChatMessages]: exportMatchesChatMessagesHandler,
   [RendererClientMessageName.WriteBase64File]: writeBase64FileHandler,
   [RendererClientMessageName.FetchPlayerStats]: fetchPlayerHandler,
+  [RendererClientMessageName.FetchPlayerMatchDates]: fetchPlayerMatchDatesHandler,
   [RendererClientMessageName.InsertTag]: insertTagHandler,
   [RendererClientMessageName.UpdateTag]: updateTagHandler,
   [RendererClientMessageName.DeleteTag]: deleteTagHandler,

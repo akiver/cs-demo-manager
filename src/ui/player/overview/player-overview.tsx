@@ -10,6 +10,8 @@ import { MatchmakingPanel } from './matchmaking-panel';
 import { VacPanel } from './vac-panel';
 import { KillsPanel } from 'csdm/ui/components/panels/kills-panel';
 import { usePlayer } from '../use-player';
+import { usePlayerComparisons } from './use-player-comparisons';
+import { ComparisonCaption } from './comparison-caption';
 import { KastPanel } from 'csdm/ui/components/panels/kast-panel';
 import { AverageTimeToDamagePanel, AverageTimeToKillPanel } from 'csdm/ui/components/panels/time-to-damage-panels';
 import { HltvRating2Panel } from 'csdm/ui/components/panels/hltv-rating-2-panel';
@@ -51,32 +53,47 @@ export function PlayerOverview() {
     averageTimeToDamage,
     averageTimeToKill,
   } = usePlayer();
+  const comparisons = usePlayerComparisons();
 
   return (
     <Content>
       <div className="@container flex flex-col gap-y-16">
-        <Section title={<Trans context="Stats group">Performance</Trans>}>
+        <Section title={<Trans context="Stats group">Performance</Trans>} caption={<ComparisonCaption />}>
           <div className="grid grid-cols-2 gap-8 @[900px]:grid-cols-5">
             <KillDeathRatioPanel
               killDeathRatio={killDeathRatio}
               killCount={killCount}
               deathCount={deathCount}
               assistCount={assistCount}
+              comparison={comparisons.killDeathRatio}
             />
-            <AverageKillsPerRoundPanel averageKillsPerRound={averageKillsPerRound} />
-            <AverageDeathsPerRoundPanel averageDeathsPerRound={averageDeathsPerRound} />
-            <HltvRating2Panel hltvRating2={hltvRating2} />
-            <KastPanel kast={kast} />
-            <AverageDamagesPerRoundPanel averageDamagePerRound={averageDamagePerRound} />
-            <PlayerUtilityDamagePanel />
-            <HeadshotPanel headshotPercentage={headshotPercentage} headshotCount={headshotCount} />
-            <AverageTimeToDamagePanel milliseconds={averageTimeToDamage} />
-            <AverageTimeToKillPanel milliseconds={averageTimeToKill} />
+            <AverageKillsPerRoundPanel
+              averageKillsPerRound={averageKillsPerRound}
+              comparison={comparisons.averageKillsPerRound}
+            />
+            <AverageDeathsPerRoundPanel
+              averageDeathsPerRound={averageDeathsPerRound}
+              comparison={comparisons.averageDeathsPerRound}
+            />
+            <HltvRating2Panel hltvRating2={hltvRating2} comparison={comparisons.hltvRating2} />
+            <KastPanel kast={kast} comparison={comparisons.kast} />
+            <AverageDamagesPerRoundPanel
+              averageDamagePerRound={averageDamagePerRound}
+              comparison={comparisons.averageDamagePerRound}
+            />
+            <PlayerUtilityDamagePanel comparison={comparisons.averageUtilityDamagePerRound} />
+            <HeadshotPanel
+              headshotPercentage={headshotPercentage}
+              headshotCount={headshotCount}
+              comparison={comparisons.headshotPercentage}
+            />
+            <AverageTimeToDamagePanel milliseconds={averageTimeToDamage} comparison={comparisons.averageTimeToDamage} />
+            <AverageTimeToKillPanel milliseconds={averageTimeToKill} comparison={comparisons.averageTimeToKill} />
           </div>
         </Section>
         <Section title={<Trans context="Stats group">Matches</Trans>}>
           <div className="flex flex-wrap gap-8">
-            <PlayerWinRatePanel />
+            <PlayerWinRatePanel comparison={comparisons.winRate} />
             <RoundsPanel roundCount={roundCount} roundCountAsCt={roundCountAsCt} roundCountAsT={roundCountAsT} />
             <div className="grid min-w-0 flex-1 basis-[500px]">
               <PlayerLastMatches />

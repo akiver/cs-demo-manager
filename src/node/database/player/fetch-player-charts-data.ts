@@ -10,6 +10,13 @@ export async function fetchPlayerChartsData(steamId: string, filters: MatchFilte
       'headshot_percentage as headshotPercentage',
       'average_damage_per_round as averageDamagePerRound',
       'kill_death_ratio as killDeathRatio',
+      'players.kill_count as killCount',
+      'players.death_count as deathCount',
+      'hltv_rating_2 as hltvRating2',
+      'kast',
+      'average_kill_per_round as averageKillsPerRound',
+      'average_death_per_round as averageDeathsPerRound',
+      'utility_damage_per_round as averageUtilityDamagePerRound',
     ])
     .innerJoin('matches', 'matches.checksum', 'players.match_checksum')
     .innerJoin('demos', 'demos.checksum', 'matches.checksum')
@@ -25,7 +32,7 @@ export async function fetchPlayerChartsData(steamId: string, filters: MatchFilte
       ),
     ])
     .where('steam_id', '=', steamId)
-    .groupBy(['headshotPercentage', 'averageDamagePerRound', 'killDeathRatio', 'demos.date'])
+    .groupBy(['players.id', 'demos.date'])
     .orderBy('date', 'asc');
 
   query = applyMatchFilters(query, filters);

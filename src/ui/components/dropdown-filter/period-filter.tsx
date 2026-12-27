@@ -100,7 +100,7 @@ function getPresetRange({ daysAgo }: Preset): DateRange | undefined {
   };
 }
 
-function useSelectedPeriodPreset(startDate: string | undefined, endDate: string | undefined) {
+export function useSelectedPeriodPreset(startDate: string | undefined, endDate: string | undefined) {
   const { presets } = usePeriodPresets();
 
   return presets.find((preset) => {
@@ -117,7 +117,7 @@ type PeriodPresetsProps = {
   direction?: 'vertical' | 'horizontal';
 };
 
-function PeriodPresets({ startDate, endDate, onRangeChange, direction = 'horizontal' }: PeriodPresetsProps) {
+export function PeriodPresets({ startDate, endDate, onRangeChange, direction = 'horizontal' }: PeriodPresetsProps) {
   const { presets } = usePeriodPresets();
   const selectedPreset = useSelectedPeriodPreset(startDate, endDate);
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ActionBar } from 'csdm/ui/components/action-bar';
 import { PlayerFilterDropdown } from './player-filter-dropdown';
+import { PlayerPeriodDropdown } from './player-period-dropdown';
 import { PlayerSteamLink } from './player-steam-link';
 import { useUnsafePlayer } from './use-unsafe-player';
 import { Tags } from 'csdm/ui/components/tags/tags';
@@ -36,6 +37,7 @@ export function PlayerActionBar() {
       end={
         <>
           <ExportPlayerAsXlsxButton />
+          <PlayerPeriodDropdown />
           <PlayerFilterDropdown />
         </>
       }

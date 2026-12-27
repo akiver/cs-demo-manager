@@ -2,7 +2,14 @@ import React from 'react';
 import clsx from 'clsx';
 import { Trans } from '@lingui/react/macro';
 import { roundNumberPercentage } from 'csdm/common/math/round-number-percentage';
-import { Panel, PanelBigValue, PanelRow, PanelTitle, PanelValue } from 'csdm/ui/components/panel';
+import {
+  Panel,
+  PanelBigValue,
+  PanelRow,
+  PanelTitle,
+  PanelValue,
+  type PanelComparisonProps,
+} from 'csdm/ui/components/panel';
 
 type CircleProps = {
   className: string;
@@ -17,9 +24,10 @@ type Props = {
   wonMatchCount: number;
   lostMatchCount: number;
   tiedMatchCount: number;
+  comparison?: PanelComparisonProps;
 };
 
-export function WinRatePanel({ matchCount, wonMatchCount, lostMatchCount, tiedMatchCount }: Props) {
+export function WinRatePanel({ matchCount, wonMatchCount, lostMatchCount, tiedMatchCount, comparison }: Props) {
   const winRatePercent = matchCount > 0 ? roundNumberPercentage(wonMatchCount / matchCount) : 0;
 
   return (
@@ -29,7 +37,7 @@ export function WinRatePanel({ matchCount, wonMatchCount, lostMatchCount, tiedMa
           <PanelTitle>
             <Trans context="Panel title">Win rate</Trans>
           </PanelTitle>
-          <PanelBigValue>{`${winRatePercent}%`}</PanelBigValue>
+          <PanelBigValue comparison={comparison}>{`${winRatePercent}%`}</PanelBigValue>
         </>
       }
     >

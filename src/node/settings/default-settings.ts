@@ -125,6 +125,7 @@ export const defaultSettings: Settings = {
     maxRounds: [],
     startDate: undefined,
     endDate: undefined,
+    comparisonPeriod: undefined,
   },
   download: {
     folderPath: undefined,

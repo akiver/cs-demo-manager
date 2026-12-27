@@ -1,3 +1,4 @@
+import type { Period } from 'csdm/common/types/period';
 import type { DemoSource, DemoType, Game, GameMode } from 'csdm/common/types/counter-strike';
 import type { Page } from 'csdm/node/settings/page';
 import type { ThemeName } from 'csdm/common/types/theme-name';
@@ -107,6 +108,7 @@ export type PlayerProfileSettings = {
   maxRounds: number[];
   startDate: string | undefined;
   endDate: string | undefined;
+  comparisonPeriod: Period | undefined;
 };
 
 export type FfmpegSettings = {

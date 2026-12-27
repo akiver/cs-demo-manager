@@ -10,12 +10,12 @@ type Props = {
 };
 
 export function LoadPlayerError({ errorCode }: Props) {
-  const { hasActiveFilter } = useActivePlayerFilters();
+  const { hasActiveFilter, hasActivePeriodFilter } = useActivePlayerFilters();
 
   let errorMessage: ReactNode;
   switch (errorCode) {
     case ErrorCode.PlayerNotFound: {
-      if (hasActiveFilter) {
+      if (hasActiveFilter || hasActivePeriodFilter) {
         errorMessage = <Trans>No data was found with active filters.</Trans>;
         break;
       }

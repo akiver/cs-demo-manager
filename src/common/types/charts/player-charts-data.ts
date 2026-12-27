@@ -3,6 +3,13 @@ export type PlayerChartsData = {
   killDeathRatio: number;
   averageDamagePerRound: number;
   clutchWonPercentage: number;
+  killCount: number;
+  deathCount: number;
+  hltvRating2: number;
+  kast: number;
+  averageKillsPerRound: number;
+  averageDeathsPerRound: number;
+  averageUtilityDamagePerRound: number;
   matchDate: string;
 };
 

@@ -26,5 +26,6 @@ export function usePlayerProfileSettings() {
     endDate: settings.playerProfile.endDate,
     ranking: settings.playerProfile.ranking,
     demoTypes: settings.playerProfile.demoTypes,
+    comparisonPeriod: settings.playerProfile.comparisonPeriod,
   };
 }

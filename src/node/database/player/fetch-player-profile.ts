@@ -10,8 +10,14 @@ import { fetchPlayerClutches } from './fetch-player-clutches';
 import { fetchPlayerPremierRankHistory } from './fetch-player-premier-rank-history';
 import { fetchPlayersTagIds } from '../tags/fetch-players-tag-ids';
 import { fetchPlayer } from './fetch-player';
+import { fetchPlayerPreviousPeriod } from './fetch-player-previous-period';
+import type { Period } from 'csdm/common/types/period';
 
-export async function fetchPlayerProfile(steamId: string, filters: MatchFilters): Promise<PlayerProfile> {
+export async function fetchPlayerProfile(
+  steamId: string,
+  filters: MatchFilters,
+  comparisonPeriod?: Period,
+): Promise<PlayerProfile> {
   const [
     player,
     competitiveRankHistory,
@@ -23,6 +29,7 @@ export async function fetchPlayerProfile(steamId: string, filters: MatchFilters)
     mapsStats,
     clutches,
     tagIdsPerSteamId,
+    previousPeriod,
   ] = await Promise.all([
     fetchPlayer(steamId, filters),
     fetchPlayerCompetitiveRankHistory(steamId, filters),
@@ -34,6 +41,7 @@ export async function fetchPlayerProfile(steamId: string, filters: MatchFilters)
     fetchPlayerMapsStats(steamId, filters),
     fetchPlayerClutches(steamId, filters),
     fetchPlayersTagIds([steamId]),
+    fetchPlayerPreviousPeriod(steamId, filters, comparisonPeriod),
   ]);
   const playerProfile: PlayerProfile = {
     ...player,
@@ -46,6 +54,7 @@ export async function fetchPlayerProfile(steamId: string, filters: MatchFilters)
     mapsStats,
     clutches,
     tagIds: tagIdsPerSteamId[steamId] ?? [],
+    previousPeriod,
   };
 
   return playerProfile;
