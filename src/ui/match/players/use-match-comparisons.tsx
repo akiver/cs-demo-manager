@@ -2,9 +2,10 @@ import React, { type ReactNode } from 'react';
 import { Trans } from '@lingui/react/macro';
 import type { Match } from 'csdm/common/types/match';
 import type { MatchPlayer } from 'csdm/common/types/match-player';
-import type { PanelComparisonProps, PanelDeltaProps } from 'csdm/ui/components/panel';
-import { roundNumber } from 'csdm/common/math/round-number';
+import type { PanelComparisonProps } from 'csdm/ui/components/panel';
 import { useFormatTimeToDamage } from 'csdm/ui/hooks/use-format-time-to-damage';
+import { useStatFormats } from 'csdm/ui/hooks/use-stat-formats';
+import { buildStatDelta } from 'csdm/ui/shared/build-stat-delta';
 import { getMatchStatAverages } from './get-match-stat-averages';
 
 function MatchAverage({ average }: { average: ReactNode }) {
@@ -33,47 +34,22 @@ type Stat = {
   format: (roundedValue: number) => string;
 };
 
-function buildDelta({ value, average, isLowerBetter = false, round, format }: Stat): PanelDeltaProps | undefined {
-  if (value === null) {
-    return undefined;
-  }
-
-  const difference = round(round(value) - round(average));
-  if (difference === 0) {
-    return { text: format(0), trend: 'same' };
-  }
-
-  const isBetter = isLowerBetter ? difference < 0 : difference > 0;
-
-  return {
-    text: `${difference > 0 ? '+' : '−'}${format(Math.abs(difference))}`,
-    trend: isBetter ? 'better' : 'worse',
-  };
-}
-
 function compare(stat: Stat): PanelComparisonProps {
-  const { value, average, best, round, format } = stat;
+  const { value, average, best, isLowerBetter, round, format } = stat;
 
   return {
     label: <MatchAverage average={format(round(average))} />,
-    delta: buildDelta(stat),
+    delta: value === null ? undefined : buildStatDelta({ value, reference: average, isLowerBetter, round, format }),
     bar:
-      value === null || best === undefined ? undefined : { value, reference: average, best, tooltip: <BarTooltip /> },
+      value === null || best === undefined || best <= 0
+        ? 'placeholder'
+        : { value, reference: average, best, tooltip: <BarTooltip /> },
   };
 }
 
-const twoDecimals = {
-  round: (value: number) => roundNumber(value, 2),
-  format: (value: number) => value.toFixed(2),
-};
-
-const percentage = {
-  round: (value: number) => roundNumber(value, 1),
-  format: (value: number) => `${value}%`,
-};
-
 export function useMatchComparisons(match: Match, player: MatchPlayer) {
   const formatTimeToDamage = useFormatTimeToDamage();
+  const { integerFormat, oneDecimalFormat, twoDecimalsFormat, percentageFormat } = useStatFormats();
   const averages = getMatchStatAverages(match.players);
 
   const compareTime = (value: number | null, average: number | undefined) => {
@@ -85,36 +61,34 @@ export function useMatchComparisons(match: Match, player: MatchPlayer) {
   };
 
   return {
-    killDeathRatio: compare({ value: player.killDeathRatio, ...averages.killDeathRatio, ...twoDecimals }),
+    killDeathRatio: compare({ value: player.killDeathRatio, ...averages.killDeathRatio, ...twoDecimalsFormat }),
     averageKillsPerRound: compare({
       value: player.averageKillsPerRound,
       ...averages.averageKillsPerRound,
-      ...twoDecimals,
+      ...twoDecimalsFormat,
     }),
     averageDeathsPerRound: compare({
       value: player.averageDeathsPerRound,
       average: averages.averageDeathsPerRound,
       isLowerBetter: true,
-      ...twoDecimals,
+      ...twoDecimalsFormat,
     }),
-    hltvRating2: compare({ value: player.hltvRating2, ...averages.hltvRating2, ...twoDecimals }),
-    kast: compare({ value: player.kast, ...averages.kast, ...percentage }),
+    hltvRating2: compare({ value: player.hltvRating2, ...averages.hltvRating2, ...twoDecimalsFormat }),
+    kast: compare({ value: player.kast, ...averages.kast, ...percentageFormat }),
     averageDamagePerRound: compare({
       value: player.averageDamagePerRound,
       ...averages.averageDamagePerRound,
-      round: (value) => roundNumber(value, 1),
-      format: String,
+      ...oneDecimalFormat,
     }),
     utilityDamage: compare({
       value: player.utilityDamage,
       ...averages.utilityDamage,
-      round: (value) => roundNumber(value),
-      format: String,
+      ...integerFormat,
     }),
     headshotPercentage: compare({
       value: player.headshotPercentage,
       ...averages.headshotPercentage,
-      ...percentage,
+      ...percentageFormat,
     }),
     averageTimeToDamage: compareTime(player.averageTimeToDamage, averages.averageTimeToDamage),
     averageTimeToKill: compareTime(player.averageTimeToKill, averages.averageTimeToKill),

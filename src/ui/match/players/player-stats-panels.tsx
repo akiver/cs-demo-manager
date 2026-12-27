@@ -1,5 +1,5 @@
 import React, { type ReactNode } from 'react';
-import { Plural, Trans } from '@lingui/react/macro';
+import { Trans } from '@lingui/react/macro';
 import type { MatchPlayer } from 'csdm/common/types/match-player';
 import {
   Panel,
@@ -11,7 +11,6 @@ import {
 } from 'csdm/ui/components/panel';
 import { useFormatDecimal } from 'csdm/ui/hooks/use-format-decimal';
 import { TermTooltip } from 'csdm/ui/components/term-tooltip';
-import { roundNumber } from 'csdm/common/math/round-number';
 import { roundNumberPercentage } from 'csdm/common/math/round-number-percentage';
 import { EMPTY_VALUE } from 'csdm/ui/shared/empty-value';
 
@@ -37,88 +36,6 @@ type Props = {
 type ComparedProps = Props & {
   comparison: PanelComparisonProps | undefined;
 };
-
-export function KillsDeathsPanel({ player, comparison }: ComparedProps) {
-  const { killCount, deathCount, assistCount } = player;
-
-  return (
-    <Panel
-      header={
-        <>
-          <PanelTitle>
-            <Trans context="Panel title">K/D</Trans>
-          </PanelTitle>
-          <PanelBigValue
-            caption={
-              <TermTooltip content={<Trans>Kills / Deaths / Assists</Trans>}>
-                {`${killCount} / ${deathCount} / ${assistCount}`}
-              </TermTooltip>
-            }
-            comparison={comparison}
-          >
-            {roundNumber(player.killDeathRatio, 2).toFixed(2)}
-          </PanelBigValue>
-        </>
-      }
-    />
-  );
-}
-
-export function KillsPerRoundPanel({ player, comparison }: ComparedProps) {
-  return (
-    <Panel
-      header={
-        <>
-          <PanelTitle tooltip={<Trans>Average kills per round</Trans>}>
-            <Trans context="Panel title">KPR</Trans>
-          </PanelTitle>
-          <PanelBigValue comparison={comparison}>
-            {roundNumber(player.averageKillsPerRound, 2).toFixed(2)}
-          </PanelBigValue>
-        </>
-      }
-    />
-  );
-}
-
-export function DeathsPerRoundPanel({ player, comparison }: ComparedProps) {
-  return (
-    <Panel
-      header={
-        <>
-          <PanelTitle tooltip={<Trans>Average deaths per round</Trans>}>
-            <Trans context="Panel title">DPR</Trans>
-          </PanelTitle>
-          <PanelBigValue comparison={comparison}>
-            {roundNumber(player.averageDeathsPerRound, 2).toFixed(2)}
-          </PanelBigValue>
-        </>
-      }
-    />
-  );
-}
-
-export function HeadshotsPanel({ player, comparison }: ComparedProps) {
-  const { headshotCount } = player;
-
-  return (
-    <Panel
-      header={
-        <>
-          <PanelTitle>
-            <Trans context="Panel title">HS%</Trans>
-          </PanelTitle>
-          <PanelBigValue
-            caption={<Plural value={headshotCount} one="# headshot" other="# headshots" />}
-            comparison={comparison}
-          >
-            {`${roundNumber(player.headshotPercentage, 1)}%`}
-          </PanelBigValue>
-        </>
-      }
-    />
-  );
-}
 
 export function OpeningDuelsPanel({ player }: Props) {
   const { firstKillCount, firstDeathCount } = player;

@@ -27,7 +27,7 @@ export function WinRatePanel({ matchCount, wonMatchCount, lostMatchCount, tiedMa
       header={
         <>
           <PanelTitle>
-            <Trans context="Panel title">Win ratio</Trans>
+            <Trans context="Panel title">Win rate</Trans>
           </PanelTitle>
           <PanelBigValue>{`${winRatePercent}%`}</PanelBigValue>
         </>

@@ -9,10 +9,8 @@ type Props = {
 
 export function HltvRatingPanel({ hltvRating }: Props) {
   const formatDecimal = useFormatDecimal();
-
   return (
     <Panel
-      fitHeight={true}
       header={
         <>
           <PanelTitle>

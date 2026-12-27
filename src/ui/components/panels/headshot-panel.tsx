@@ -1,18 +1,16 @@
 import React from 'react';
-import { Trans } from '@lingui/react/macro';
+import { Plural, Trans } from '@lingui/react/macro';
 import { roundNumber } from 'csdm/common/math/round-number';
 import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
-import { Panel, PanelBigValue, PanelRow, PanelTitle, PanelValue } from 'csdm/ui/components/panel';
+import { Panel, PanelBigValue, PanelTitle, type PanelComparisonProps } from 'csdm/ui/components/panel';
 
 type Props = {
   headshotPercentage: number;
   headshotCount: number;
-  killCount: number;
-  deathCount: number;
-  assistCount: number;
+  comparison?: PanelComparisonProps;
 };
 
-export function HeadshotPanel({ headshotPercentage, headshotCount, killCount, deathCount, assistCount }: Props) {
+export function HeadshotPanel({ headshotPercentage, headshotCount, comparison }: Props) {
   const formatNumber = useFormatNumber();
 
   return (
@@ -22,34 +20,14 @@ export function HeadshotPanel({ headshotPercentage, headshotCount, killCount, de
           <PanelTitle>
             <Trans context="Panel title">HS%</Trans>
           </PanelTitle>
-          <PanelBigValue>{`${formatNumber(roundNumber(headshotPercentage, 1))}%`}</PanelBigValue>
+          <PanelBigValue
+            caption={<Plural value={headshotCount} one="# headshot" other="# headshots" />}
+            comparison={comparison}
+          >
+            {`${formatNumber(roundNumber(headshotPercentage, 1))}%`}
+          </PanelBigValue>
         </>
       }
-    >
-      <PanelRow>
-        <p>
-          <Trans context="Panel label">Kills</Trans>
-        </p>
-        <PanelValue>{killCount}</PanelValue>
-      </PanelRow>
-      <PanelRow>
-        <p>
-          <Trans context="Panel label">Deaths</Trans>
-        </p>
-        <PanelValue>{deathCount}</PanelValue>
-      </PanelRow>
-      <PanelRow>
-        <p>
-          <Trans context="Panel label">Assists</Trans>
-        </p>
-        <PanelValue>{assistCount}</PanelValue>
-      </PanelRow>
-      <PanelRow>
-        <p>
-          <Trans context="Panel label">Headshots</Trans>
-        </p>
-        <PanelValue>{headshotCount}</PanelValue>
-      </PanelRow>
-    </Panel>
+    />
   );
 }

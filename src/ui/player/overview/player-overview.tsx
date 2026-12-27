@@ -21,6 +21,7 @@ import { AverageKillsPerRoundPanel } from 'csdm/ui/components/panels/average-kil
 import { AverageDeathsPerRoundPanel } from 'csdm/ui/components/panels/average-deaths-per-round-panel';
 import { PlayerClutches } from 'csdm/ui/player/overview/player-clutches';
 import { PlayerCommentInput } from './player-comment-input';
+import { PlayerUtilityDamagePanel } from './player-utility-damage-panel';
 import { PlayerUtilitiesPanel } from './player-utilities-panel';
 import { PlayerOpeningDuelsStats } from './player-opening-duels-panel';
 import { PlayerWeaponInspections } from './player-weapon-inspections';
@@ -55,13 +56,22 @@ export function PlayerOverview() {
     <Content>
       <div className="@container flex flex-col gap-y-16">
         <Section title={<Trans context="Stats group">Performance</Trans>}>
-          <div className="grid grid-cols-3 gap-8 @[1060px]:grid-cols-6">
-            <HltvRating2Panel hltvRating2={hltvRating2} />
-            <KillDeathRatioPanel killDeathRatio={killDeathRatio} />
-            <AverageDamagesPerRoundPanel averageDamagePerRound={averageDamagePerRound} />
-            <KastPanel kast={kast} />
+          <div className="grid grid-cols-2 gap-8 @[900px]:grid-cols-5">
+            <KillDeathRatioPanel
+              killDeathRatio={killDeathRatio}
+              killCount={killCount}
+              deathCount={deathCount}
+              assistCount={assistCount}
+            />
             <AverageKillsPerRoundPanel averageKillsPerRound={averageKillsPerRound} />
             <AverageDeathsPerRoundPanel averageDeathsPerRound={averageDeathsPerRound} />
+            <HltvRating2Panel hltvRating2={hltvRating2} />
+            <KastPanel kast={kast} />
+            <AverageDamagesPerRoundPanel averageDamagePerRound={averageDamagePerRound} />
+            <PlayerUtilityDamagePanel />
+            <HeadshotPanel headshotPercentage={headshotPercentage} headshotCount={headshotCount} />
+            <AverageTimeToDamagePanel milliseconds={averageTimeToDamage} />
+            <AverageTimeToKillPanel milliseconds={averageTimeToKill} />
           </div>
         </Section>
         <Section title={<Trans context="Stats group">Matches</Trans>}>
@@ -74,29 +84,14 @@ export function PlayerOverview() {
           </div>
         </Section>
         <div className="flex flex-wrap gap-x-24 gap-y-16 *:grow">
-          <Section title={<Trans context="Stats group">Aim and weapons</Trans>}>
-            <div className="flex flex-wrap gap-8 *:grow">
-              <HeadshotPanel
-                headshotPercentage={headshotPercentage}
-                headshotCount={headshotCount}
-                killCount={killCount}
-                assistCount={assistCount}
-                deathCount={deathCount}
-              />
-              <div className="flex flex-col gap-y-8 *:grow">
-                <AverageTimeToDamagePanel milliseconds={averageTimeToDamage} />
-                <AverageTimeToKillPanel milliseconds={averageTimeToKill} />
-              </div>
+          <Section title={<Trans context="Stats group">Kills and duels</Trans>}>
+            <div className="flex grow flex-wrap gap-8 *:grow">
+              <PlayerOpeningDuelsStats />
+              <PlayerMultiKillsPanel />
               <div className="flex flex-col gap-y-8 *:grow">
                 <KillsPanel collateralKillCount={collateralKillCount} wallbangKillCount={wallbangKillCount} />
                 <PlayerWeaponInspections />
               </div>
-            </div>
-          </Section>
-          <Section title={<Trans context="Stats group">Duels</Trans>}>
-            <div className="flex grow flex-wrap gap-8 *:grow">
-              <PlayerOpeningDuelsStats />
-              <PlayerMultiKillsPanel />
             </div>
           </Section>
           <Section title={<Trans context="Stats group">Utility and objectives</Trans>}>

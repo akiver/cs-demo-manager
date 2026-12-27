@@ -51,20 +51,19 @@ export function TeamOverview() {
             <KastPanel kast={kast} />
           </div>
           <div className="flex flex-col gap-y-8">
-            <KillDeathRatioPanel killDeathRatio={killDeathRatio} />
+            <KillDeathRatioPanel
+              killDeathRatio={killDeathRatio}
+              killCount={killCount}
+              deathCount={deathCount}
+              assistCount={assistCount}
+            />
             <AverageDamagesPerRoundPanel averageDamagePerRound={averageDamagePerRound} />
           </div>
           <div className="flex flex-col gap-y-8">
             <AverageKillsPerRoundPanel averageKillsPerRound={averageKillsPerRound} />
             <AverageDeathsPerRoundPanel averageDeathsPerRound={averageDeathsPerRound} />
           </div>
-          <HeadshotPanel
-            headshotPercentage={headshotPercentage}
-            headshotCount={headshotCount}
-            killCount={killCount}
-            assistCount={assistCount}
-            deathCount={deathCount}
-          />
+          <HeadshotPanel headshotPercentage={headshotPercentage} headshotCount={headshotCount} />
           <KillsPanel collateralKillCount={collateralKillCount} wallbangKillCount={wallbangKillCount} />
           <RoundsPanel roundCount={roundCount} roundCountAsCt={roundCountAsCt} roundCountAsT={roundCountAsT} />
           <TeamMultiKillsPanel />

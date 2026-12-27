@@ -15,7 +15,7 @@ export function MultiKillsPanel({ oneKillCount, twoKillCount, threeKillCount, fo
     <Panel
       header={
         <PanelTitle>
-          <Trans context="Panel title">Multi kills</Trans>
+          <Trans context="Panel title">Rounds by kills</Trans>
         </PanelTitle>
       }
     >

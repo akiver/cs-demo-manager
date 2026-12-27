@@ -50,7 +50,8 @@ export type PanelDeltaProps = {
 export type PanelComparisonProps = {
   label: ReactNode;
   delta?: PanelDeltaProps;
-  bar?: ComparisonBarProps;
+  // "placeholder" keeps the space of the bar so that the labels are aligned with the cards next to it that have one.
+  bar?: ComparisonBarProps | 'placeholder';
 };
 
 function ComparisonBar({ value, reference, best, tooltip }: ComparisonBarProps) {
@@ -89,7 +90,8 @@ function Delta({ text, trend }: PanelDeltaProps) {
 function Comparison({ label, bar, delta }: PanelComparisonProps) {
   return (
     <div className="mt-4 flex flex-col gap-y-4">
-      {bar !== undefined && bar.best > 0 ? <ComparisonBar {...bar} /> : <div className="h-12" />}
+      {bar === 'placeholder' && <div className="h-12" />}
+      {bar !== undefined && bar !== 'placeholder' && <ComparisonBar {...bar} />}
       <div className="flex flex-wrap items-baseline justify-between gap-x-8">
         <p className="selectable text-caption text-gray-700">{label}</p>
         {delta !== undefined && <Delta {...delta} />}
@@ -110,7 +112,7 @@ export function PanelBigValue({ children, caption, comparison }: PanelBigValuePr
 
   return (
     <>
-      <div className="flex items-baseline justify-between gap-x-8">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-8">
         <p className={clsx('selectable text-title', children === EMPTY_VALUE ? 'text-gray-700' : 'text-gray-900')}>
           {value}
         </p>

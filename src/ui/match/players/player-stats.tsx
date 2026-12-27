@@ -3,22 +3,17 @@ import { Plural, Trans } from '@lingui/react/macro';
 import type { Match } from 'csdm/common/types/match';
 import type { MatchPlayer } from 'csdm/common/types/match-player';
 import { AverageDamagesPerRoundPanel } from 'csdm/ui/components/panels/average-damages-per-round-panel';
+import { AverageDeathsPerRoundPanel } from 'csdm/ui/components/panels/average-deaths-per-round-panel';
+import { AverageKillsPerRoundPanel } from 'csdm/ui/components/panels/average-kills-per-round-panel';
+import { HeadshotPanel } from 'csdm/ui/components/panels/headshot-panel';
+import { HltvRating2Panel } from 'csdm/ui/components/panels/hltv-rating-2-panel';
 import { KastPanel } from 'csdm/ui/components/panels/kast-panel';
+import { KillDeathRatioPanel } from 'csdm/ui/components/panels/kill-death-ratio-panel';
 import { AverageTimeToDamagePanel, AverageTimeToKillPanel } from 'csdm/ui/components/panels/time-to-damage-panels';
 import { Section } from 'csdm/ui/components/section';
 import { WeaponsTable } from './weapons-table';
-import { RatingPanel } from './rating-panel';
 import { useMatchComparisons } from './use-match-comparisons';
-import {
-  DeathsPerRoundPanel,
-  HeadshotsPanel,
-  KillsDeathsPanel,
-  KillsPerRoundPanel,
-  OpeningDuelsPanel,
-  TradesPanel,
-  SpecialKillsPanel,
-  UtilityDamagePanel,
-} from './player-stats-panels';
+import { OpeningDuelsPanel, TradesPanel, SpecialKillsPanel, UtilityDamagePanel } from './player-stats-panels';
 
 type Props = {
   match: Match;
@@ -30,17 +25,33 @@ export function PlayerHeadlineStats({ match, player }: Props) {
 
   return (
     <div className="grid grid-cols-2 gap-8 @[900px]:grid-cols-5">
-      <KillsDeathsPanel player={player} comparison={comparisons.killDeathRatio} />
-      <KillsPerRoundPanel player={player} comparison={comparisons.averageKillsPerRound} />
-      <DeathsPerRoundPanel player={player} comparison={comparisons.averageDeathsPerRound} />
-      <RatingPanel hltvRating2={player.hltvRating2} comparison={comparisons.hltvRating2} />
+      <KillDeathRatioPanel
+        killDeathRatio={player.killDeathRatio}
+        killCount={player.killCount}
+        deathCount={player.deathCount}
+        assistCount={player.assistCount}
+        comparison={comparisons.killDeathRatio}
+      />
+      <AverageKillsPerRoundPanel
+        averageKillsPerRound={player.averageKillsPerRound}
+        comparison={comparisons.averageKillsPerRound}
+      />
+      <AverageDeathsPerRoundPanel
+        averageDeathsPerRound={player.averageDeathsPerRound}
+        comparison={comparisons.averageDeathsPerRound}
+      />
+      <HltvRating2Panel hltvRating2={player.hltvRating2} comparison={comparisons.hltvRating2} />
       <KastPanel kast={player.kast} comparison={comparisons.kast} />
       <AverageDamagesPerRoundPanel
         averageDamagePerRound={player.averageDamagePerRound}
         comparison={comparisons.averageDamagePerRound}
       />
       <UtilityDamagePanel player={player} comparison={comparisons.utilityDamage} />
-      <HeadshotsPanel player={player} comparison={comparisons.headshotPercentage} />
+      <HeadshotPanel
+        headshotPercentage={player.headshotPercentage}
+        headshotCount={player.headshotCount}
+        comparison={comparisons.headshotPercentage}
+      />
       <AverageTimeToDamagePanel
         milliseconds={player.averageTimeToDamage}
         comparison={comparisons.averageTimeToDamage}

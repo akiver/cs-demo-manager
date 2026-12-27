@@ -2319,14 +2319,22 @@ msgid "ADR"
 msgstr "ADR"
 
 #: src/ui/components/panels/average-deaths-per-round-panel.tsx
+msgid "Average deaths per round"
+msgstr "Average deaths per round"
+
+#: src/ui/components/panels/average-deaths-per-round-panel.tsx
 msgctxt "Panel title"
-msgid "Average deaths/round"
-msgstr "Average deaths/round"
+msgid "DPR"
+msgstr "DPR"
+
+#: src/ui/components/panels/average-kills-per-round-panel.tsx
+msgid "Average kills per round"
+msgstr "Average kills per round"
 
 #: src/ui/components/panels/average-kills-per-round-panel.tsx
 msgctxt "Panel title"
-msgid "Average kills/round"
-msgstr "Average kills/round"
+msgid "KPR"
+msgstr "KPR"
 
 #: src/ui/components/panels/clutches.tsx
 #: src/ui/match/players/round-summary.tsx
@@ -2371,34 +2379,19 @@ msgid "1v5"
 msgstr "1v5"
 
 #: src/ui/components/panels/headshot-panel.tsx
-#: src/ui/match/players/player-stats-panels.tsx
 msgctxt "Panel title"
 msgid "HS%"
 msgstr "HS%"
 
 #: src/ui/components/panels/headshot-panel.tsx
-#: src/ui/match/players/weapons-table.tsx
-msgctxt "Panel label"
-msgid "Kills"
-msgstr "Kills"
-
-#: src/ui/components/panels/headshot-panel.tsx
-msgctxt "Panel label"
-msgid "Deaths"
-msgstr "Deaths"
-
-#: src/ui/components/panels/headshot-panel.tsx
-msgctxt "Panel label"
-msgid "Assists"
-msgstr "Assists"
-
-#: src/ui/components/panels/headshot-panel.tsx
-msgctxt "Panel label"
-msgid "Headshots"
-msgstr "Headshots"
+msgid "{headshotCount, plural, one {# headshot} other {# headshots}}"
+msgstr "{headshotCount, plural, one {# headshot} other {# headshots}}"
 
 #: src/ui/components/panels/hltv-rating-2-panel.tsx
-#: src/ui/match/players/rating-panel.tsx
+msgid "Rating from HLTV made of the KAST, kills, deaths, impact and damage per round, around 1.00 for an average performance"
+msgstr "Rating from HLTV made of the KAST, kills, deaths, impact and damage per round, around 1.00 for an average performance"
+
+#: src/ui/components/panels/hltv-rating-2-panel.tsx
 msgctxt "Panel title"
 msgid "HLTV 2.0"
 msgstr "HLTV 2.0"
@@ -2418,10 +2411,13 @@ msgid "KAST"
 msgstr "KAST"
 
 #: src/ui/components/panels/kill-death-ratio-panel.tsx
-#: src/ui/match/players/player-stats-panels.tsx
 msgctxt "Panel title"
 msgid "K/D"
 msgstr "K/D"
+
+#: src/ui/components/panels/kill-death-ratio-panel.tsx
+msgid "Kills / Deaths / Assists"
+msgstr "Kills / Deaths / Assists"
 
 #: src/ui/components/panels/kills-panel.tsx
 #: src/ui/match/rounds/round/kill-feed.tsx
@@ -2443,8 +2439,8 @@ msgstr "Collateral kills"
 
 #: src/ui/components/panels/multi-kills-panel.tsx
 msgctxt "Panel title"
-msgid "Multi kills"
-msgstr "Multi kills"
+msgid "Rounds by kills"
+msgstr "Rounds by kills"
 
 #: src/ui/components/panels/multi-kills-panel.tsx
 msgctxt "Panel label"
@@ -2550,8 +2546,8 @@ msgstr "Deaths while inspecting"
 
 #: src/ui/components/panels/win-rate-panel.tsx
 msgctxt "Panel title"
-msgid "Win ratio"
-msgstr "Win ratio"
+msgid "Win rate"
+msgstr "Win rate"
 
 #: src/ui/components/panels/win-rate-panel.tsx
 msgctxt "Panel label"
@@ -5082,32 +5078,6 @@ msgid "Press Shift+← or Shift+→ to select the previous or next round."
 msgstr "Press Shift+← or Shift+→ to select the previous or next round."
 
 #: src/ui/match/players/player-stats-panels.tsx
-msgid "Kills / Deaths / Assists"
-msgstr "Kills / Deaths / Assists"
-
-#: src/ui/match/players/player-stats-panels.tsx
-msgid "Average kills per round"
-msgstr "Average kills per round"
-
-#: src/ui/match/players/player-stats-panels.tsx
-msgctxt "Panel title"
-msgid "KPR"
-msgstr "KPR"
-
-#: src/ui/match/players/player-stats-panels.tsx
-msgid "Average deaths per round"
-msgstr "Average deaths per round"
-
-#: src/ui/match/players/player-stats-panels.tsx
-msgctxt "Panel title"
-msgid "DPR"
-msgstr "DPR"
-
-#: src/ui/match/players/player-stats-panels.tsx
-msgid "{headshotCount, plural, one {# headshot} other {# headshots}}"
-msgstr "{headshotCount, plural, one {# headshot} other {# headshots}}"
-
-#: src/ui/match/players/player-stats-panels.tsx
 #: src/ui/player/overview/player-opening-duels-panel.tsx
 msgctxt "Panel title"
 msgid "Opening duels"
@@ -5230,10 +5200,6 @@ msgctxt "Tooltip"
 msgid "Next player (→)"
 msgstr "Next player (→)"
 
-#: src/ui/match/players/rating-panel.tsx
-msgid "Rating from HLTV made of the KAST, kills, deaths, impact and damage per round, around 1.00 for an average performance"
-msgstr "Rating from HLTV made of the KAST, kills, deaths, impact and damage per round, around 1.00 for an average performance"
-
 #: src/ui/match/players/round-detail.tsx
 msgctxt "Tooltip"
 msgid "Watch clutch"
@@ -5304,6 +5270,11 @@ msgstr "Total"
 msgctxt "Panel label"
 msgid "Weapon"
 msgstr "Weapon"
+
+#: src/ui/match/players/weapons-table.tsx
+msgctxt "Panel label"
+msgid "Kills"
+msgstr "Kills"
 
 #: src/ui/match/players/weapons-table.tsx
 msgctxt "Panel label"
@@ -7155,13 +7126,8 @@ msgstr "Matches"
 
 #: src/ui/player/overview/player-overview.tsx
 msgctxt "Stats group"
-msgid "Aim and weapons"
-msgstr "Aim and weapons"
-
-#: src/ui/player/overview/player-overview.tsx
-msgctxt "Stats group"
-msgid "Duels"
-msgstr "Duels"
+msgid "Kills and duels"
+msgstr "Kills and duels"
 
 #: src/ui/player/overview/player-overview.tsx
 msgctxt "Stats group"
@@ -7222,6 +7188,20 @@ msgstr "On average, how many smokes are thrown by the player in a single match. 
 msgctxt "Panel label"
 msgid "Avg smokes thrown"
 msgstr "Avg smokes thrown"
+
+#: src/ui/player/overview/player-utility-damage-panel.tsx
+msgid "Average damage done to enemies with grenades per round"
+msgstr "Average damage done to enemies with grenades per round"
+
+#: src/ui/player/overview/player-utility-damage-panel.tsx
+msgctxt "Panel title"
+msgid "Utility damage per round"
+msgstr "Utility damage per round"
+
+#: src/ui/player/overview/player-utility-damage-panel.tsx
+msgctxt "Panel label"
+msgid "{totalDamage} total"
+msgstr "{totalDamage} total"
 
 #: src/ui/player/overview/vac-panel.tsx
 msgctxt "Panel title"
