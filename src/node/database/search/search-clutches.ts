@@ -1,8 +1,8 @@
-import { sql } from 'kysely';
 import { db } from 'csdm/node/database/database';
 import { clutchRowToClutch } from '../clutches/clutch-row-to-clutch';
 import type { SearchFilter } from 'csdm/common/types/search/search-filter';
 import type { ClutchResult } from 'csdm/common/types/search/clutch-result';
+import { isDemoInPeriod } from 'csdm/node/database/match/is-demo-in-period';
 
 type Filter = SearchFilter & {
   opponentCount: 1 | 2 | 3 | 4 | 5;
@@ -71,7 +71,7 @@ export async function searchClutches({
   }
 
   if (startDate !== undefined && endDate !== undefined) {
-    query = query.where(sql<boolean>`demos.date between ${startDate} and ${endDate}`);
+    query = query.where(isDemoInPeriod({ startDate, endDate }));
   }
 
   if (demoSources.length > 0) {

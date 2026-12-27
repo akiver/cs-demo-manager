@@ -1,9 +1,9 @@
-import { sql } from 'kysely';
 import type { PlayerHeatmapFilter } from 'csdm/common/types/heatmap-filters';
 import type { Point } from 'csdm/common/types/point';
 import { HeatmapEvent } from 'csdm/common/types/heatmap-event';
 import { db } from 'csdm/node/database/database';
 import { RadarLevel } from 'csdm/ui/maps/radar-level';
+import { isDemoInPeriod } from 'csdm/node/database/match/is-demo-in-period';
 
 function buildQuery(filters: PlayerHeatmapFilter) {
   let query = db
@@ -18,7 +18,7 @@ function buildQuery(filters: PlayerHeatmapFilter) {
   }
 
   if (filters.startDate !== undefined && filters.endDate !== undefined) {
-    query = query.where(sql<boolean>`demos.date between ${filters.startDate} and ${filters.endDate}`);
+    query = query.where(isDemoInPeriod({ startDate: filters.startDate, endDate: filters.endDate }));
   }
 
   if (filters.sources.length > 0) {

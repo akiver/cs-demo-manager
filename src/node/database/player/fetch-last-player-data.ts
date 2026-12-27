@@ -1,10 +1,10 @@
-import { sql } from 'kysely';
 import { type CompetitiveRank, type PremierRank } from 'csdm/common/types/counter-strike';
 import { db } from 'csdm/node/database/database';
 import type { MatchFilters } from '../match/apply-match-filters';
 import { fetchPlayerLastPremierRank } from './fetch-player-last-premier-rank';
 import { fetchPlayerLastCompetitiveRank } from './fetch-player-last-competitive-rank';
 import { PlayerNotFound } from 'csdm/node/errors/player-not-found';
+import { isDemoInPeriod } from 'csdm/node/database/match/is-demo-in-period';
 
 type LastPlayerData = {
   name: string;
@@ -31,7 +31,7 @@ export async function fetchLastPlayerData(steamId: string, filters?: MatchFilter
     }
 
     if (startDate !== undefined && endDate !== undefined) {
-      query = query.where(sql<boolean>`demos.date between ${startDate} and ${endDate}`);
+      query = query.where(isDemoInPeriod({ startDate, endDate }));
     }
   }
 

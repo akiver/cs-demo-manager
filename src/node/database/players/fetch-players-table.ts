@@ -7,6 +7,7 @@ import { fetchPlayersTags } from 'csdm/node/database/tags/fetch-players-tags';
 import type { SteamAccountTagTable } from 'csdm/node/database/tags/steam-account-tag-table';
 import { fetchLastPlayersData, type LastPlayersData } from './fetch-last-players-data';
 import { fetchPlayersAverageTimesToDamage } from './fetch-players-average-times-to-damage';
+import { isDemoInPeriod } from 'csdm/node/database/match/is-demo-in-period';
 
 type PlayersStatsResult = {
   steamId: string;
@@ -61,7 +62,7 @@ async function fetchPlayersStats(filter: PlayersTableFilter): Promise<PlayersSta
 
   const { startDate, endDate, tagIds } = filter;
   if (startDate && endDate) {
-    query = query.where(sql<boolean>`demos.date between ${startDate} and ${endDate}`);
+    query = query.where(isDemoInPeriod({ startDate, endDate }));
   }
 
   if (Array.isArray(tagIds) && tagIds.length > 0) {

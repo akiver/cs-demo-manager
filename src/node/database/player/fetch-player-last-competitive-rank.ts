@@ -1,7 +1,7 @@
-import { sql } from 'kysely';
 import { CompetitiveRank, DemoSource } from 'csdm/common/types/counter-strike';
 import { db } from 'csdm/node/database/database';
 import type { MatchFilters } from '../match/apply-match-filters';
+import { isDemoInPeriod } from 'csdm/node/database/match/is-demo-in-period';
 
 export async function fetchPlayerLastCompetitiveRank(
   steamId: string,
@@ -18,7 +18,7 @@ export async function fetchPlayerLastCompetitiveRank(
     .orderBy('demos.date', 'desc');
 
   if (filters && filters.startDate && filters.endDate) {
-    query = query.where(sql<boolean>`demos.date between ${filters.startDate} and ${filters.endDate}`);
+    query = query.where(isDemoInPeriod({ startDate: filters.startDate, endDate: filters.endDate }));
   }
 
   const row = await query.executeTakeFirst();

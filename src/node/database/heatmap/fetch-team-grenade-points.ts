@@ -1,9 +1,9 @@
-import { sql } from 'kysely';
 import { GrenadeName } from 'csdm/common/types/counter-strike';
 import type { Point } from 'csdm/common/types/point';
 import type { TeamHeatmapFilter } from 'csdm/common/types/heatmap-filters';
 import { db } from 'csdm/node/database/database';
 import { HeatmapEvent } from 'csdm/common/types/heatmap-event';
+import { isDemoInPeriod } from 'csdm/node/database/match/is-demo-in-period';
 
 export async function fetchTeamGrenadePoints(filters: TeamHeatmapFilter): Promise<Point[]> {
   const grenadeNames: GrenadeName[] = [];
@@ -37,7 +37,7 @@ export async function fetchTeamGrenadePoints(filters: TeamHeatmapFilter): Promis
     .where('grenade_name', 'in', grenadeNames);
 
   if (filters.startDate !== undefined && filters.endDate !== undefined) {
-    query = query.where(sql<boolean>`demos.date between ${filters.startDate} and ${filters.endDate}`);
+    query = query.where(isDemoInPeriod({ startDate: filters.startDate, endDate: filters.endDate }));
   }
 
   if (filters.sources.length > 0) {

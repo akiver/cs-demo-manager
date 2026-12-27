@@ -3,6 +3,7 @@ import { db } from 'csdm/node/database/database';
 import type { SearchFilter } from 'csdm/common/types/search/search-filter';
 import type { RoundResult } from 'csdm/common/types/search/round-result';
 import { roundRowToRound } from '../rounds/round-row-to-round';
+import { isDemoInPeriod } from 'csdm/node/database/match/is-demo-in-period';
 
 type Filter = SearchFilter;
 
@@ -74,7 +75,7 @@ export async function searchRounds({
   }
 
   if (startDate && endDate) {
-    query = query.where(sql<boolean>`demos.date between ${startDate} and ${endDate}`);
+    query = query.where(isDemoInPeriod({ startDate, endDate }));
   }
 
   if (demoSources.length > 0) {

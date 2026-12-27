@@ -1306,8 +1306,8 @@ msgstr "Last month"
 
 #: src/ui/components/dropdown-filter/period-filter.tsx
 msgctxt "Period filter preset"
-msgid "Last 3 month"
-msgstr "Last 3 month"
+msgid "Last 3 months"
+msgstr "Last 3 months"
 
 #: src/ui/components/dropdown-filter/period-filter.tsx
 msgctxt "Period filter preset"

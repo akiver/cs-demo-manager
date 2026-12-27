@@ -4,6 +4,7 @@ import { killRowToKill } from '../kills/kill-row-to-kill';
 import type { MultiKillResult } from 'csdm/common/types/search/multi-kill-result';
 import type { SearchFilter } from 'csdm/common/types/search/search-filter';
 import { lastArrayItem } from 'csdm/common/array/last-array-item';
+import { isDemoInPeriod } from 'csdm/node/database/match/is-demo-in-period';
 
 type Filter = SearchFilter & {
   killCount: number;
@@ -111,7 +112,7 @@ export async function searchMultiKills({
   }
 
   if (startDate !== undefined && endDate !== undefined) {
-    query = query.where(sql<boolean>`demos.date between ${startDate} and ${endDate}`);
+    query = query.where(isDemoInPeriod({ startDate, endDate }));
   }
 
   if (demoSources.length > 0) {

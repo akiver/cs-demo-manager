@@ -3,6 +3,7 @@ import { CompetitiveRank } from 'csdm/common/types/counter-strike';
 import { db } from 'csdm/node/database/database';
 import type { MatchFilters } from '../match/apply-match-filters';
 import type { PremierRankHistory } from 'csdm/common/types/charts/premier-rank-history';
+import { isDemoInPeriod } from 'csdm/node/database/match/is-demo-in-period';
 
 export async function fetchPlayerPremierRankHistory(
   steamId: string,
@@ -18,7 +19,7 @@ export async function fetchPlayerPremierRankHistory(
     .orderBy('demos.date', 'asc');
 
   if (startDate && endDate) {
-    query = query.where(sql<boolean>`demos.date between ${startDate} and ${endDate}`);
+    query = query.where(isDemoInPeriod({ startDate, endDate }));
   }
 
   const history = await query.execute();

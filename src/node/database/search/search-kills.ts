@@ -7,6 +7,7 @@ import type { SearchEvent } from 'csdm/common/types/search/search-event';
 import { TriStateFilter } from 'csdm/common/types/tri-state-filter';
 import { WeaponType } from 'csdm/common/types/counter-strike';
 import { lastArrayItem } from 'csdm/common/array/last-array-item';
+import { isDemoInPeriod } from 'csdm/node/database/match/is-demo-in-period';
 
 export type SearchKillsFilter = SearchFilter & {
   event: typeof SearchEvent.Kills;
@@ -143,7 +144,7 @@ export async function searchKills({
   }
 
   if (startDate !== undefined && endDate !== undefined) {
-    query = query.where(sql<boolean>`demos.date between ${startDate} and ${endDate}`);
+    query = query.where(isDemoInPeriod({ startDate, endDate }));
   }
 
   if (demoSources.length > 0) {

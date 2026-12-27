@@ -1,8 +1,8 @@
-import { sql } from 'kysely';
 import { db } from 'csdm/node/database/database';
 import type { NinjaDefuseResult } from 'csdm/common/types/search/ninja-defuse-result';
 import { bombDefusedRowToBombDefused } from '../bomb-defused/bomb-defused-row-to-bomb-defused';
 import type { SearchFilter } from 'csdm/common/types/search/search-filter';
+import { isDemoInPeriod } from 'csdm/node/database/match/is-demo-in-period';
 
 type Filter = SearchFilter;
 
@@ -59,7 +59,7 @@ export async function searchNinjaDefuse({
   }
 
   if (startDate !== undefined && endDate !== undefined) {
-    query = query.where(sql<boolean>`demos.date between ${startDate} and ${endDate}`);
+    query = query.where(isDemoInPeriod({ startDate, endDate }));
   }
 
   if (demoSources.length > 0) {

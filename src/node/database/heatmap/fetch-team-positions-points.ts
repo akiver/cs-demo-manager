@@ -1,8 +1,8 @@
-import { sql } from 'kysely';
 import type { TeamHeatmapFilter } from 'csdm/common/types/heatmap-filters';
 import type { Point } from 'csdm/common/types/point';
 import { db } from 'csdm/node/database/database';
 import { readPositionSamplePoints } from 'csdm/node/database/player-position-samples/read-position-sample-points';
+import { isDemoInPeriod } from 'csdm/node/database/match/is-demo-in-period';
 
 export async function fetchTeamPositionsPoints(filters: TeamHeatmapFilter): Promise<Point[]> {
   let query = db
@@ -24,7 +24,7 @@ export async function fetchTeamPositionsPoints(filters: TeamHeatmapFilter): Prom
     .where('demos.map_name', '=', filters.mapName);
 
   if (filters.startDate !== undefined && filters.endDate !== undefined) {
-    query = query.where(sql<boolean>`demos.date between ${filters.startDate} and ${filters.endDate}`);
+    query = query.where(isDemoInPeriod({ startDate: filters.startDate, endDate: filters.endDate }));
   }
 
   if (filters.sources.length > 0) {

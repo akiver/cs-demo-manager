@@ -2,6 +2,7 @@ import { sql } from 'kysely';
 import { db } from 'csdm/node/database/database';
 import type { TeamsTableFilter } from './teams-table-filter';
 import type { TeamTable } from 'csdm/common/types/team-table';
+import { isDemoInPeriod } from 'csdm/node/database/match/is-demo-in-period';
 
 export async function fetchTeamsTable(filter: TeamsTableFilter): Promise<TeamTable[]> {
   const { count, sum, avg, max } = db.fn;
@@ -36,7 +37,7 @@ export async function fetchTeamsTable(filter: TeamsTableFilter): Promise<TeamTab
 
   const { startDate, endDate } = filter;
   if (startDate && endDate) {
-    query = query.where(sql<boolean>`demos.date between ${startDate} and ${endDate}`);
+    query = query.where(isDemoInPeriod({ startDate, endDate }));
   }
 
   const teams = await query.execute();

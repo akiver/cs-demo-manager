@@ -1,11 +1,10 @@
 import React from 'react';
+import clsx from 'clsx';
 import { useLingui } from '@lingui/react/macro';
-import { differenceInDays } from 'date-fns';
-import type { DateRange } from '@daypicker/react';
+import { formatDate as formatRangeDate, type DateRange } from 'csdm/common/date/date-range';
 import { subtractDateDays } from 'csdm/common/date/subtract-date-days';
 import { FilterValue } from 'csdm/ui/components/dropdown-filter/filter-value';
-import { useFormatDate } from 'csdm/ui/hooks/use-format-date';
-import { addDateDays } from 'csdm/common/date/add-date-days';
+import { useFormatPeriod } from 'csdm/ui/hooks/use-format-period';
 import { DatePicker } from '../date-picker';
 import { ActiveFilterIndicator } from './active-filter-indicator';
 
@@ -15,28 +14,18 @@ type Preset = {
   daysAgo: number | undefined;
 };
 
-type FooterProps = {
-  startDate: string | undefined;
-  endDate: string | undefined;
-  selectedPreset: Preset | undefined;
-  onPresetClick: (preset: Preset) => void;
-  showFilterIndicator?: boolean;
-};
-
 function usePeriodPresets() {
   const { t } = useLingui();
 
-  const allTime: Preset = {
-    name: 'all-time',
-    label: t({
-      context: 'Period filter preset',
-      message: 'All time',
-    }),
-    daysAgo: undefined,
-  };
-
   const presets: Preset[] = [
-    allTime,
+    {
+      name: 'all-time',
+      label: t({
+        context: 'Period filter preset',
+        message: 'All time',
+      }),
+      daysAgo: undefined,
+    },
     {
       name: 'today',
       label: t({
@@ -65,7 +54,7 @@ function usePeriodPresets() {
       name: 'last-3-month',
       label: t({
         context: 'Period filter preset',
-        message: 'Last 3 month',
+        message: 'Last 3 months',
       }),
       daysAgo: 90,
     },
@@ -95,38 +84,58 @@ function usePeriodPresets() {
     },
   ];
 
-  return { presets, allTime };
+  return { presets };
 }
 
-function Footer({ startDate, endDate, selectedPreset, onPresetClick, showFilterIndicator = true }: FooterProps) {
+function getPresetRange({ daysAgo }: Preset): DateRange | undefined {
+  if (daysAgo === undefined) {
+    return undefined;
+  }
+
+  const now = new Date();
+
+  return {
+    from: subtractDateDays(now, daysAgo),
+    to: now,
+  };
+}
+
+function useSelectedPeriodPreset(startDate: string | undefined, endDate: string | undefined) {
   const { presets } = usePeriodPresets();
-  const formatDate = useFormatDate();
+
+  return presets.find((preset) => {
+    const range = getPresetRange(preset);
+
+    return formatRangeDate(range?.from) === startDate && formatRangeDate(range?.to) === endDate;
+  });
+}
+
+type PeriodPresetsProps = {
+  startDate: string | undefined;
+  endDate: string | undefined;
+  onRangeChange: (range: DateRange | undefined) => void;
+  direction?: 'vertical' | 'horizontal';
+};
+
+function PeriodPresets({ startDate, endDate, onRangeChange, direction = 'horizontal' }: PeriodPresetsProps) {
+  const { presets } = usePeriodPresets();
+  const selectedPreset = useSelectedPeriodPreset(startDate, endDate);
 
   return (
-    <div className="mt-8 flex flex-col gap-y-8">
-      <div className="flex max-w-[270px] flex-wrap gap-8">
-        {presets.map((preset) => {
-          const onClick = () => {
-            onPresetClick(preset);
-          };
-          const isSelected = selectedPreset?.name === preset.name;
-          return (
-            <FilterValue key={preset.name} isSelected={isSelected} onClick={onClick}>
-              <span>{preset.label}</span>
-            </FilterValue>
-          );
-        })}
-      </div>
-      {startDate && endDate && (
-        <div className="flex items-center gap-x-8">
-          <div>
-            <span>{formatDate(startDate, { hour: undefined, minute: undefined, second: undefined })}</span>
-            <span> - </span>
-            <span>{formatDate(endDate, { hour: undefined, minute: undefined, second: undefined })}</span>
-          </div>
-          {showFilterIndicator && <ActiveFilterIndicator />}
-        </div>
-      )}
+    <div className={clsx('flex gap-8', direction === 'vertical' ? 'flex-col' : 'max-w-[270px] flex-wrap')}>
+      {presets.map((preset) => {
+        return (
+          <FilterValue
+            key={preset.name}
+            isSelected={selectedPreset?.name === preset.name}
+            onClick={() => {
+              onRangeChange(getPresetRange(preset));
+            }}
+          >
+            {preset.label}
+          </FilterValue>
+        );
+      })}
     </div>
   );
 }
@@ -139,32 +148,13 @@ type Props = {
   showFilterIndicator?: boolean;
 };
 
-export function PeriodFilter({ isDisabled, startDate, endDate, onRangeChange, showFilterIndicator }: Props) {
-  const { presets, allTime } = usePeriodPresets();
-  let selectedPreset: Preset | undefined = allTime;
-  if (startDate) {
-    const diffDays = Math.abs(differenceInDays(startDate, new Date()));
-    selectedPreset = presets.find((preset) => {
-      return preset.daysAgo !== undefined && Math.abs(preset.daysAgo - diffDays) === 0;
-    });
-  }
+export function PeriodFilter({ isDisabled, startDate, endDate, onRangeChange, showFilterIndicator = true }: Props) {
+  const formatPeriod = useFormatPeriod();
 
-  const onPresetClick = (preset: Preset) => {
-    if (isDisabled) {
-      return;
+  const onPresetClick = (range: DateRange | undefined) => {
+    if (!isDisabled) {
+      onRangeChange(range);
     }
-    if (preset.daysAgo === undefined) {
-      onRangeChange(undefined);
-      return;
-    }
-
-    const now = new Date();
-    const newFrom = subtractDateDays(now, preset.daysAgo);
-    const newTo = addDateDays(now, 1);
-    onRangeChange({
-      from: newFrom,
-      to: newTo,
-    });
   };
 
   return (
@@ -174,13 +164,15 @@ export function PeriodFilter({ isDisabled, startDate, endDate, onRangeChange, sh
       isDisabled={isDisabled}
       onRangeChange={onRangeChange}
       footer={
-        <Footer
-          startDate={startDate}
-          endDate={endDate}
-          selectedPreset={selectedPreset}
-          onPresetClick={onPresetClick}
-          showFilterIndicator={showFilterIndicator}
-        />
+        <div className="mt-8 flex flex-col gap-y-8">
+          <PeriodPresets startDate={startDate} endDate={endDate} onRangeChange={onPresetClick} />
+          {startDate && endDate && (
+            <div className="flex items-center gap-x-8">
+              <p>{formatPeriod({ startDate, endDate })}</p>
+              {showFilterIndicator && <ActiveFilterIndicator />}
+            </div>
+          )}
+        </div>
       }
     />
   );

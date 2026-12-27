@@ -1,4 +1,5 @@
 import { getDemoFromFilePath } from 'csdm/node/demo/get-demo-from-file-path';
+import { isDateInPeriod } from 'csdm/common/date/is-date-in-period';
 import type { Demo } from 'csdm/common/types/demo';
 import { fetchDemosByFilePaths } from 'csdm/node/database/demos/fetch-demos-by-file-paths';
 import { insertDemos } from 'csdm/node/database/demos/insert-demos';
@@ -10,18 +11,14 @@ import type { DemosTableFilter } from 'csdm/node/database/demos/demos-table-filt
 import { LoadDemosStep, type LoadDemosProgress } from 'csdm/common/types/load-demos-progress';
 
 function applyFilters(filter: DemosTableFilter, demos: Demo[]) {
-  const startDate = filter.startDate !== undefined ? new Date(filter.startDate) : undefined;
-  const endDate = filter.endDate !== undefined ? new Date(filter.endDate) : undefined;
+  const { startDate, endDate } = filter;
   const filteredDemos = demos.filter((demo) => {
     let dateMatch = true;
     let tagsMatch = true;
     let sourceMatch = true;
     let gameMatch = true;
     if (startDate !== undefined && endDate !== undefined) {
-      const date = new Date(demo.date);
-      if (date < startDate || date > endDate) {
-        dateMatch = false;
-      }
+      dateMatch = isDateInPeriod(demo.date, { startDate, endDate });
     }
 
     if (filter.tagIds.length > 0) {

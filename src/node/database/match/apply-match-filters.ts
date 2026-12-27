@@ -1,6 +1,6 @@
-import { sql } from 'kysely';
 import type { DemoSource, DemoType, Game, GameMode } from 'csdm/common/types/counter-strike';
 import { RankingFilter } from 'csdm/common/types/ranking-filter';
+import { isDemoInPeriod } from './is-demo-in-period';
 
 export type MatchFilters = {
   startDate: string | undefined;
@@ -17,7 +17,7 @@ export type MatchFilters = {
 // oxlint-disable-next-line typescript/no-explicit-any
 export function applyMatchFilters(query: any, filters: MatchFilters) {
   if (filters.startDate && filters.endDate) {
-    query = query.where(sql<boolean>`demos.date between ${filters.startDate} and ${filters.endDate}`);
+    query = query.where(isDemoInPeriod({ startDate: filters.startDate, endDate: filters.endDate }));
   }
 
   if (filters.ranking && filters.ranking !== RankingFilter.All) {
