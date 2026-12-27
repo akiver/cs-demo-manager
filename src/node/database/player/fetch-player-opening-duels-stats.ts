@@ -16,15 +16,31 @@ export async function fetchPlayerOpeningDuelsStats(
   filters?: MatchFilters,
 ): Promise<PlayerOpeningDuelsStatsPerSide> {
   const query = db
-    .with('first_kill_per_round', (db) => {
+    .with('opening_kills', (db) => {
       let subQuery = db
         .selectFrom('kills')
-        .select(({ fn }) => {
-          return [fn.min('tick').as('first_tick'), 'match_checksum', 'round_number'];
-        })
+        .distinctOn(['kills.match_checksum', 'kills.round_number'])
+        .select([
+          'kills.id',
+          'kills.weapon_name',
+          'kills.killer_steam_id',
+          'kills.killer_side',
+          'kills.victim_steam_id',
+          'kills.victim_side',
+          'kills.is_trade_death',
+        ])
         .innerJoin('matches', 'matches.checksum', 'kills.match_checksum')
         .innerJoin('demos', 'demos.checksum', 'matches.checksum')
-        .groupBy(['match_checksum', 'round_number']);
+        .where('kills.match_checksum', 'in', (eb) => {
+          return eb.selectFrom('players').select('players.match_checksum').where('players.steam_id', '=', steamId);
+        })
+        .where('kills.killer_side', '!=', TeamNumber.UNASSIGNED)
+        .whereRef('kills.killer_side', '!=', 'kills.victim_side')
+        .where('kills.is_killer_controlling_bot', '=', false)
+        .orderBy('kills.match_checksum')
+        .orderBy('kills.round_number')
+        .orderBy('kills.tick')
+        .orderBy('kills.id');
 
       if (filters) {
         subQuery = applyMatchFilters(subQuery, filters);
@@ -34,24 +50,16 @@ export async function fetchPlayerOpeningDuelsStats(
     })
     .with('opening_duels', (db) => {
       return db
-        .selectFrom('kills')
+        .selectFrom('opening_kills')
         .select([
-          'kills.id',
-          'kills.weapon_name',
-          sql<number>`CASE WHEN killer_steam_id = ${sql`${steamId}`} THEN 1 ELSE 0 END`.as('is_success'),
+          'id',
+          'weapon_name',
+          sql<number>`CASE WHEN killer_steam_id = ${steamId} THEN 1 ELSE 0 END`.as('is_success'),
           sql<number>`CASE WHEN is_trade_death = true THEN 1 ELSE 0 END`.as('is_traded'),
-          sql<number>`CASE WHEN killer_steam_id = ${sql`${steamId}`} THEN killer_side ELSE victim_side END`.as(
-            'player_side',
-          ),
+          sql<number>`CASE WHEN killer_steam_id = ${steamId} THEN killer_side ELSE victim_side END`.as('player_side'),
         ])
-        .innerJoin('first_kill_per_round', (qb) => {
-          return qb
-            .onRef('kills.match_checksum', '=', 'first_kill_per_round.match_checksum')
-            .onRef('kills.round_number', '=', 'first_kill_per_round.round_number')
-            .onRef('kills.tick', '=', 'first_kill_per_round.first_tick');
-        })
         .where(({ eb, or }) => {
-          return or([eb('kills.killer_steam_id', '=', steamId), eb('kills.victim_steam_id', '=', steamId)]);
+          return or([eb('killer_steam_id', '=', steamId), eb('victim_steam_id', '=', steamId)]);
         });
     })
     .with('weapon_stats', (db) => {

@@ -20,6 +20,8 @@ import { DefuserIcon } from 'csdm/ui/icons/weapons/defuser-icon';
 import { getTeamColor } from 'csdm/ui/styles/get-team-color';
 import { useLocale } from 'csdm/ui/settings/ui/use-locale';
 import { KillFeedEntry } from 'csdm/ui/components/kill-feed-entry';
+import { isDamageBetweenOpponents } from 'csdm/ui/match/is-damage-between-opponents';
+import { isKillBetweenOpponents } from 'csdm/ui/match/is-kill-between-opponents';
 import { buildPlayerRounds, type PlayerRound } from './build-player-rounds';
 import { RoundOutcome } from './round-summary';
 import { RoundDetail } from './round-detail';
@@ -267,7 +269,7 @@ type Props = {
 
 function getKillSlotCount(match: Match) {
   const killCounts = new Map<string, number>();
-  for (const kill of match.kills) {
+  for (const kill of match.kills.filter(isKillBetweenOpponents)) {
     const key = `${kill.roundNumber}-${kill.killerSteamId}`;
     killCounts.set(key, (killCounts.get(key) ?? 0) + 1);
   }
@@ -279,7 +281,7 @@ function getMaxDamage(match: Match) {
   const playerSteamIds = new Set(match.players.map((player) => player.steamId));
   const damages = new Map<string, number>();
   for (const damage of match.damages) {
-    if (damage.attackerSide === damage.victimSide || !playerSteamIds.has(damage.attackerSteamId)) {
+    if (!isDamageBetweenOpponents(damage) || !playerSteamIds.has(damage.attackerSteamId)) {
       continue;
     }
     const key = `${damage.roundNumber}-${damage.attackerSteamId}`;

@@ -4,6 +4,9 @@ import type { Clutch } from 'csdm/common/types/clutch';
 import type { TeamNumber } from 'csdm/common/types/counter-strike';
 import type { Kill } from 'csdm/common/types/kill';
 import { sumBy } from 'csdm/common/math/sum-by';
+import { getOpeningKills } from 'csdm/ui/match/get-opening-kills';
+import { isDamageBetweenOpponents } from 'csdm/ui/match/is-damage-between-opponents';
+import { isKillBetweenOpponents } from 'csdm/ui/match/is-kill-between-opponents';
 
 export type PlayerRound = {
   number: number;
@@ -25,20 +28,23 @@ export type PlayerRound = {
 
 export function buildPlayerRounds(match: Match, player: MatchPlayer): PlayerRound[] {
   const isTeamA = player.teamName === match.teamA.name;
+  const openingKills = getOpeningKills(match.kills);
 
   return match.rounds
     .toSorted((roundA, roundB) => roundA.number - roundB.number)
     .map((round) => {
       const roundKills = match.kills.filter((kill) => kill.roundNumber === round.number);
-      const kills = roundKills.filter((kill) => kill.killerSteamId === player.steamId);
-      const openingKill = roundKills.toSorted((killA, killB) => killA.tick - killB.tick)[0];
+      const kills = roundKills.filter((kill) => {
+        return kill.killerSteamId === player.steamId && isKillBetweenOpponents(kill);
+      });
+      const openingKill = openingKills.find((kill) => kill.roundNumber === round.number);
       // Damage done to teammates is left out so that the value is consistent with the ADR.
       const damage = sumBy(
         match.damages.filter((damage) => {
           return (
             damage.roundNumber === round.number &&
             damage.attackerSteamId === player.steamId &&
-            damage.attackerSide !== damage.victimSide
+            isDamageBetweenOpponents(damage)
           );
         }),
         (damage) => damage.healthDamage,

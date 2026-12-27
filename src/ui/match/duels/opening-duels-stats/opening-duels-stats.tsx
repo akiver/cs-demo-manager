@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Trans } from '@lingui/react/macro';
 import { useCurrentMatch } from 'csdm/ui/match/use-current-match';
+import { getOpeningKills } from 'csdm/ui/match/get-opening-kills';
 import type { Kill } from 'csdm/common/types/kill';
 import { Tooltip } from 'csdm/ui/components/tooltip';
 import type { MatchPlayer } from 'csdm/common/types/match-player';
@@ -184,14 +185,7 @@ export function OpeningDuelsStats() {
   const [selectedResult, setSelectedResult] = useState<OpeningDuelResult | undefined>(undefined);
   const [selectedSides, setSelectedSides] = useState<TeamNumber[]>([]);
 
-  const openingKills: Kill[] = [];
-  for (const kill of match.kills) {
-    if (openingKills.some((k) => k.roundNumber === kill.roundNumber)) {
-      continue;
-    }
-
-    openingKills.push(kill);
-  }
+  const openingKills = getOpeningKills(match.kills);
 
   return (
     <Content>

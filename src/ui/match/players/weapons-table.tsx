@@ -7,6 +7,8 @@ import type { MatchPlayer } from 'csdm/common/types/match-player';
 import { roundNumber } from 'csdm/common/math/round-number';
 import { roundNumberPercentage } from 'csdm/common/math/round-number-percentage';
 import { sumBy } from 'csdm/common/math/sum-by';
+import { isDamageBetweenOpponents } from 'csdm/ui/match/is-damage-between-opponents';
+import { isKillBetweenOpponents } from 'csdm/ui/match/is-kill-between-opponents';
 
 const EMPTY_VALUE = '-';
 
@@ -44,7 +46,9 @@ function buildWeaponsStats(match: Match, player: MatchPlayer, roundNumber: numbe
   const isInRound = (event: { roundNumber: number }) => {
     return roundNumber === undefined || event.roundNumber === roundNumber;
   };
-  const kills = match.kills.filter((kill) => kill.killerSteamId === player.steamId && isInRound(kill));
+  const kills = match.kills.filter((kill) => {
+    return kill.killerSteamId === player.steamId && isKillBetweenOpponents(kill) && isInRound(kill);
+  });
   const shots = match.shots.filter((shot) => shot.playerSteamId === player.steamId && isInRound(shot));
   const damages = match.damages.filter((damage) => {
     return damage.attackerSteamId === player.steamId && damage.victimSteamId !== player.steamId && isInRound(damage);
@@ -61,7 +65,7 @@ function buildWeaponsStats(match: Match, player: MatchPlayer, roundNumber: numbe
     const isKnife = weaponName === WeaponName.Knife;
     const shotCount = isKnife ? null : shots.filter((shot) => shot.weaponName === weaponName).length;
     const weaponDamages = damages.filter((damage) => damage.weaponName === weaponName);
-    const damageCount = sumBy(weaponDamages, (damage) => damage.healthDamage);
+    const damageCount = sumBy(weaponDamages.filter(isDamageBetweenOpponents), (damage) => damage.healthDamage);
     const weaponKills = kills.filter((kill) => kill.weaponName === weaponName);
     const headshotKillCount = weaponKills.filter((kill) => kill.isHeadshot).length;
     const killCount = weaponKills.length;
@@ -69,6 +73,7 @@ function buildWeaponsStats(match: Match, player: MatchPlayer, roundNumber: numbe
     let hitCount: number | null = null;
     let accuracy: number | null = null;
     if (shotCount !== null && firesBullets(weaponName)) {
+      // A shot that hits a teammate is still a hit, so unlike the damage column these include teammates.
       // A shotgun shot can hit with several pellets at once, which gives one damage event per pellet.
       // Counting the ticks instead of the damage events counts that shot once, so the accuracy can't go over 100%.
       hitCount = new Set(weaponDamages.map((damage) => damage.tick)).size;
