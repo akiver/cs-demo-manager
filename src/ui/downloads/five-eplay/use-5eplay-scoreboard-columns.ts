@@ -2,6 +2,7 @@ import { useLingui } from '@lingui/react/macro';
 import { KillDeathDiffCell } from 'csdm/ui/components/table/cells/kill-death-diff-cell';
 import { getTableRowHeight } from 'csdm/ui/components/table/get-table-row-height';
 import { roundNumber } from 'csdm/common/math/round-number';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import { FiveEPlayAvatarCell } from './5eplay-avatar-cell';
 import type { Column } from 'csdm/ui/components/table/table-types';
 import { killDeathDiffSortFunction } from 'csdm/ui/components/table/kill-death-diff-sort-function';
@@ -9,6 +10,7 @@ import type { FiveEPlayPlayer } from 'csdm/common/types/5eplay-match';
 
 export function use5EPlayScoreboardColumns() {
   const { t } = useLingui();
+  const formatNumber = useFormatNumber();
 
   const columns: readonly Column<FiveEPlayPlayer>[] = [
     {
@@ -115,7 +117,7 @@ export function use5EPlayScoreboardColumns() {
       width: 50,
       maxWidth: 100,
       formatter: (value: number) => {
-        return roundNumber(value, 1);
+        return formatNumber(roundNumber(value, 1));
       },
       textAlign: 'right',
     },
@@ -149,7 +151,7 @@ export function use5EPlayScoreboardColumns() {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value: number) => {
-        return roundNumber(value, 1);
+        return formatNumber(roundNumber(value, 1));
       },
     },
     {
@@ -167,7 +169,7 @@ export function use5EPlayScoreboardColumns() {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value: number) => {
-        return roundNumber(value, 1);
+        return formatNumber(roundNumber(value, 1));
       },
     },
     {
@@ -189,7 +191,7 @@ export function use5EPlayScoreboardColumns() {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value: number) => {
-        return roundNumber(value, 1);
+        return formatNumber(roundNumber(value, 1));
       },
     },
     {

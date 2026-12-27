@@ -9,6 +9,7 @@ import { roundNumberPercentage } from 'csdm/common/math/round-number-percentage'
 import { sumBy } from 'csdm/common/math/sum-by';
 import { isDamageBetweenOpponents } from 'csdm/ui/match/is-damage-between-opponents';
 import { isKillBetweenOpponents } from 'csdm/ui/match/is-kill-between-opponents';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import { EMPTY_VALUE } from 'csdm/ui/shared/empty-value';
 
 function HeaderCell({ children }: { children: ReactNode }) {
@@ -16,9 +17,11 @@ function HeaderCell({ children }: { children: ReactNode }) {
 }
 
 function Value({ children }: { children: ReactNode }) {
+  const formatNumber = useFormatNumber();
   const isEmpty = children === EMPTY_VALUE || children === 0 || children === '0%';
+  const value = typeof children === 'number' ? formatNumber(children) : children;
 
-  return <td className={clsx('selectable ps-16 text-end', isEmpty && 'text-gray-700')}>{children}</td>;
+  return <td className={clsx('selectable ps-16 text-end', isEmpty && 'text-gray-700')}>{value}</td>;
 }
 
 type WeaponStats = {
@@ -105,6 +108,7 @@ type TotalRowProps = {
 };
 
 function TotalRow({ stats, player }: TotalRowProps) {
+  const formatNumber = useFormatNumber();
   let killCount = 0;
   let damageCount = 0;
   let shotCount = 0;
@@ -126,7 +130,7 @@ function TotalRow({ stats, player }: TotalRowProps) {
         <Trans context="Table row header">Total</Trans>
       </th>
       <Value>{killCount}</Value>
-      <Value>{killCount === 0 ? EMPTY_VALUE : `${roundNumber(player.headshotPercentage, 1)}%`}</Value>
+      <Value>{killCount === 0 ? EMPTY_VALUE : `${formatNumber(roundNumber(player.headshotPercentage, 1))}%`}</Value>
       <Value>{damageCount}</Value>
       <Value>{shotCount}</Value>
       <Value>{hitCount}</Value>

@@ -8,6 +8,7 @@ import type { PlayerTable } from 'csdm/common/types/player-table';
 import type { Column } from 'csdm/ui/components/table/table-types';
 import { dateSortFunction } from 'csdm/ui/components/table/date-sort-function';
 import { useFormatDate } from 'csdm/ui/hooks/use-format-date';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import { BansCell } from './bans-cell';
 import { CommentCell } from 'csdm/ui/components/table/cells/comment-cell';
 import { TagsCell } from 'csdm/ui/components/table/cells/tags-cell';
@@ -17,6 +18,7 @@ import { useFormatTimeToDamage } from 'csdm/ui/hooks/use-format-time-to-damage';
 
 export function usePlayersColumns() {
   const formatDate = useFormatDate();
+  const formatNumber = useFormatNumber();
   const { t } = useLingui();
   const formatTimeToDamage = useFormatTimeToDamage({ showUnit: false });
 
@@ -137,6 +139,7 @@ export function usePlayersColumns() {
       width: 50,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'kill-count',
@@ -153,9 +156,10 @@ export function usePlayersColumns() {
         context: 'Dropdown column visibility',
         message: 'Kills',
       }),
-      width: 50,
+      width: 60,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'assist-count',
@@ -172,9 +176,10 @@ export function usePlayersColumns() {
         context: 'Dropdown column visibility',
         message: 'Assists',
       }),
-      width: 50,
+      width: 60,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'death-count',
@@ -191,9 +196,10 @@ export function usePlayersColumns() {
         context: 'Dropdown column visibility',
         message: 'Deaths',
       }),
-      width: 50,
+      width: 60,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'kill-death-diff',
@@ -206,7 +212,7 @@ export function usePlayersColumns() {
         context: 'Table header tooltip',
         message: 'Kill/Death difference',
       }),
-      width: 50,
+      width: 60,
       maxWidth: 100,
       textAlign: 'right',
       Cell: KillDeathDiffCell,
@@ -227,7 +233,7 @@ export function usePlayersColumns() {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value: number) => {
-        return roundNumber(value, 2);
+        return formatNumber(roundNumber(value, 2));
       },
     },
     {
@@ -245,7 +251,7 @@ export function usePlayersColumns() {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value: number) => {
-        return roundNumber(value, 2);
+        return formatNumber(roundNumber(value, 2));
       },
     },
     {
@@ -263,7 +269,7 @@ export function usePlayersColumns() {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value: number) => {
-        return roundNumber(value, 2);
+        return formatNumber(roundNumber(value, 2));
       },
     },
     {
@@ -281,9 +287,10 @@ export function usePlayersColumns() {
         context: 'Dropdown column visibility',
         message: 'Headshot',
       }),
-      width: 50,
+      width: 60,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'headshot-percent',
@@ -322,7 +329,7 @@ export function usePlayersColumns() {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value) => {
-        return roundNumber(value, 1);
+        return formatNumber(roundNumber(value, 1));
       },
     },
     {
@@ -339,6 +346,7 @@ export function usePlayersColumns() {
       width: 50,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'fourKill',
@@ -354,6 +362,7 @@ export function usePlayersColumns() {
       width: 50,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'fiveKill',
@@ -369,6 +378,7 @@ export function usePlayersColumns() {
       width: 50,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'udr',
@@ -389,7 +399,7 @@ export function usePlayersColumns() {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value) => {
-        return roundNumber(value, 1);
+        return formatNumber(roundNumber(value, 1));
       },
     },
     {
@@ -455,7 +465,7 @@ export function usePlayersColumns() {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value) => {
-        return roundNumber(value, 1);
+        return formatNumber(roundNumber(value, 1));
       },
     },
     {
@@ -472,6 +482,7 @@ export function usePlayersColumns() {
       width: 60,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'last-match-ban',

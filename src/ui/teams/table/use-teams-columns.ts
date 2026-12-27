@@ -4,11 +4,13 @@ import { roundNumber } from 'csdm/common/math/round-number';
 import type { Column } from 'csdm/ui/components/table/table-types';
 import { dateSortFunction } from 'csdm/ui/components/table/date-sort-function';
 import { useFormatDate } from 'csdm/ui/hooks/use-format-date';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import type { TeamTable } from 'csdm/common/types/team-table';
 import { killDeathDiffSortFunction } from 'csdm/ui/components/table/kill-death-diff-sort-function';
 
 export function useTeamsColumns() {
   const formatDate = useFormatDate();
+  const formatNumber = useFormatNumber();
   const { t } = useLingui();
 
   const columns: readonly Column<TeamTable>[] = [
@@ -40,6 +42,7 @@ export function useTeamsColumns() {
       width: 50,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'kill-count',
@@ -56,9 +59,10 @@ export function useTeamsColumns() {
         context: 'Dropdown column visibility',
         message: 'Kills',
       }),
-      width: 50,
+      width: 60,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'assist-count',
@@ -75,9 +79,10 @@ export function useTeamsColumns() {
         context: 'Dropdown column visibility',
         message: 'Assists',
       }),
-      width: 50,
+      width: 60,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'death-count',
@@ -94,9 +99,10 @@ export function useTeamsColumns() {
         context: 'Dropdown column visibility',
         message: 'Deaths',
       }),
-      width: 50,
+      width: 60,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'kill-death-diff',
@@ -109,7 +115,7 @@ export function useTeamsColumns() {
         context: 'Table header tooltip',
         message: 'Kill/Death difference',
       }),
-      width: 50,
+      width: 60,
       maxWidth: 100,
       textAlign: 'right',
       Cell: KillDeathDiffCell,
@@ -130,7 +136,7 @@ export function useTeamsColumns() {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value: number) => {
-        return roundNumber(value, 2);
+        return formatNumber(roundNumber(value, 2));
       },
     },
     {
@@ -148,7 +154,7 @@ export function useTeamsColumns() {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value: number) => {
-        return roundNumber(value, 2);
+        return formatNumber(roundNumber(value, 2));
       },
     },
     {
@@ -166,7 +172,7 @@ export function useTeamsColumns() {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value: number) => {
-        return roundNumber(value, 2);
+        return formatNumber(roundNumber(value, 2));
       },
     },
     {
@@ -184,9 +190,10 @@ export function useTeamsColumns() {
         context: 'Dropdown column visibility',
         message: 'Headshot',
       }),
-      width: 50,
+      width: 60,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'headshot-percent',
@@ -225,7 +232,7 @@ export function useTeamsColumns() {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value) => {
-        return roundNumber(value, 1);
+        return formatNumber(roundNumber(value, 1));
       },
     },
     {
@@ -242,6 +249,7 @@ export function useTeamsColumns() {
       width: 50,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'fourKill',
@@ -257,6 +265,7 @@ export function useTeamsColumns() {
       width: 50,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'fiveKill',
@@ -272,6 +281,7 @@ export function useTeamsColumns() {
       width: 50,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'adr',
@@ -292,7 +302,7 @@ export function useTeamsColumns() {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value) => {
-        return roundNumber(value, 1);
+        return formatNumber(roundNumber(value, 1));
       },
     },
     {

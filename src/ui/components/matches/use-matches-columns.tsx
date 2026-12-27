@@ -10,6 +10,7 @@ import type { Column } from 'csdm/ui/components/table/table-types';
 import type { MatchTable } from 'csdm/common/types/match-table';
 import { dateSortFunction } from 'csdm/ui/components/table/date-sort-function';
 import { useFormatDate } from 'csdm/ui/hooks/use-format-date';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import { BansCell } from 'csdm/ui/components/matches/bans-cell';
 import { useGetGameModeTranslation } from 'csdm/ui/hooks/use-get-game-mode-translation';
 import { type GameMode } from 'csdm/common/types/counter-strike';
@@ -74,6 +75,7 @@ function useFocusTooltips(focus: MatchesFocus) {
 export function useMatchesColumns(focus: MatchesFocus) {
   const secondsToFormattedMinutes = useSecondsToFormattedMinutes();
   const formatDate = useFormatDate();
+  const formatNumber = useFormatNumber();
   const getGameModeTranslation = useGetGameModeTranslation();
   const { t } = useLingui();
   const focusTooltips = useFocusTooltips(focus);
@@ -431,6 +433,7 @@ export function useMatchesColumns(focus: MatchesFocus) {
       width: 60,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'date',
@@ -517,6 +520,7 @@ export function useMatchesColumns(focus: MatchesFocus) {
       width: 80,
       maxWidth: 120,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'tickrate',

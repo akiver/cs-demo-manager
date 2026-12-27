@@ -21,6 +21,7 @@ import { useChartColors } from 'csdm/ui/hooks/use-charts-colors';
 import { getTeamColor } from 'csdm/ui/styles/get-team-color';
 import { BombIcon } from 'csdm/ui/icons/weapons/bomb-icon';
 import { useFormatMoney } from 'csdm/ui/hooks/use-format-money';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 
 type EconomyChartData = {
   value: number;
@@ -37,6 +38,7 @@ export function TeamsEconomyBreakdownChart() {
   const match = useCurrentMatch();
   const { translateEconomyType } = useTranslateEconomyType();
   const formatMoney = useFormatMoney();
+  const formatNumber = useFormatNumber();
   const { t } = useLingui();
   const teamAData: EconomyChartData[] = match.rounds.map((round) => {
     return {
@@ -66,7 +68,7 @@ export function TeamsEconomyBreakdownChart() {
     axisLabel: {
       color: colors.axisColor,
       formatter: (equipmentValue: number) => {
-        const money = equipmentValue / 1000;
+        const money = formatNumber(equipmentValue / 1000);
         return t({
           context: 'Chart axis label money value',
           message: `${money}K`,

@@ -17,6 +17,7 @@ import type { Match } from 'csdm/common/types/match';
 import { sumBy } from 'csdm/common/math/sum-by';
 import { WEAPONS_ICONS } from 'csdm/ui/components/weapons-icons';
 import { Section } from 'csdm/ui/components/section';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 
 type HitGroupData = {
   killCount: number;
@@ -212,6 +213,8 @@ type BodyPartProps = {
 };
 
 function HitGroupStats({ text, value }: BodyPartProps) {
+  const formatNumber = useFormatNumber();
+
   return (
     <div className="grid grid-cols-[minmax(auto,100px)_repeat(3,auto)] items-center gap-12">
       <div className="flex">
@@ -221,19 +224,19 @@ function HitGroupStats({ text, value }: BodyPartProps) {
         <p className="selectable">
           <Trans>Damage</Trans>
         </p>
-        <p className="selectable text-subtitle">{value.damageCount}</p>
+        <p className="selectable text-subtitle">{formatNumber(value.damageCount)}</p>
       </div>
       <div className="flex flex-col">
         <p className="selectable">
           <Trans>Hits</Trans>
         </p>
-        <p className="selectable text-subtitle">{value.hitCount}</p>
+        <p className="selectable text-subtitle">{formatNumber(value.hitCount)}</p>
       </div>
       <div className="flex flex-col">
         <p className="selectable">
           <Trans>Kills</Trans>
         </p>
-        <p className="selectable text-subtitle">{value.killCount}</p>
+        <p className="selectable text-subtitle">{formatNumber(value.killCount)}</p>
       </div>
     </div>
   );
@@ -244,7 +247,10 @@ type CellProps = {
 };
 
 function Cell({ children }: CellProps) {
-  return <div className="selectable px-8">{children}</div>;
+  const formatNumber = useFormatNumber();
+  const value = typeof children === 'number' ? formatNumber(children) : children;
+
+  return <div className="selectable px-8">{value}</div>;
 }
 
 type HeaderCellProps = {

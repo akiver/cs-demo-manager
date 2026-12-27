@@ -21,19 +21,19 @@ export function RoundsPanel({ roundCount, roundCountAsCt, roundCountAsT }: Props
         <p>
           <Trans context="Panel label">Total</Trans>
         </p>
-        <PanelValue>{roundCount.toLocaleString()}</PanelValue>
+        <PanelValue>{roundCount}</PanelValue>
       </PanelRow>
       <PanelRow>
         <p>
           <Trans context="Panel label">CT</Trans>
         </p>
-        <PanelValue>{roundCountAsCt.toLocaleString()}</PanelValue>
+        <PanelValue>{roundCountAsCt}</PanelValue>
       </PanelRow>
       <PanelRow>
         <p>
           <Trans context="Panel label">T</Trans>
         </p>
-        <PanelValue>{roundCountAsT.toLocaleString()}</PanelValue>
+        <PanelValue>{roundCountAsT}</PanelValue>
       </PanelRow>
     </Panel>
   );

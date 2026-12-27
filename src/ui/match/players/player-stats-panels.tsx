@@ -9,7 +9,7 @@ import {
   PanelValue,
   type PanelComparisonProps,
 } from 'csdm/ui/components/panel';
-import { useLocale } from 'csdm/ui/settings/ui/use-locale';
+import { useFormatDecimal } from 'csdm/ui/hooks/use-format-decimal';
 import { TermTooltip } from 'csdm/ui/components/term-tooltip';
 import { roundNumber } from 'csdm/common/math/round-number';
 import { roundNumberPercentage } from 'csdm/common/math/round-number-percentage';
@@ -33,19 +33,6 @@ function Row({ label, tooltip, children }: RowProps) {
 type Props = {
   player: MatchPlayer;
 };
-
-function useFormatAverage(fractionDigits: number) {
-  const locale = useLocale();
-  // Keep the trailing zeros so that 0.96, which is rounded to 1.0, doesn't read as an integer.
-  const formatter = new Intl.NumberFormat(locale, {
-    minimumFractionDigits: fractionDigits,
-    maximumFractionDigits: fractionDigits,
-  });
-
-  return (average: number) => {
-    return formatter.format(average);
-  };
-}
 
 type ComparedProps = Props & {
   comparison: PanelComparisonProps | undefined;
@@ -192,8 +179,8 @@ export function TradesPanel({ player }: Props) {
 }
 
 export function UtilityDamagePanel({ player, comparison }: ComparedProps) {
-  const formatAverage = useFormatAverage(1);
-  const roundedAverage = formatAverage(player.averageUtilityDamagePerRound);
+  const formatDecimal = useFormatDecimal();
+  const roundedAverage = formatDecimal(player.averageUtilityDamagePerRound, 1);
 
   return (
     <Panel

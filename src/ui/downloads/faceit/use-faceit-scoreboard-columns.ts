@@ -2,6 +2,7 @@ import { useLingui } from '@lingui/react/macro';
 import { KillDeathDiffCell } from 'csdm/ui/components/table/cells/kill-death-diff-cell';
 import { getTableRowHeight } from 'csdm/ui/components/table/get-table-row-height';
 import { roundNumber } from 'csdm/common/math/round-number';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import { FaceitAvatarCell } from './avatar-cell';
 import type { Column } from 'csdm/ui/components/table/table-types';
 import type { FaceitPlayer } from 'csdm/common/types/faceit-match';
@@ -9,6 +10,7 @@ import { killDeathDiffSortFunction } from 'csdm/ui/components/table/kill-death-d
 
 export function useFaceitScoreboardColumns() {
   const { t } = useLingui();
+  const formatNumber = useFormatNumber();
 
   const columns: readonly Column<FaceitPlayer>[] = [
     {
@@ -115,7 +117,7 @@ export function useFaceitScoreboardColumns() {
       width: 50,
       maxWidth: 100,
       formatter: (value: number) => {
-        return roundNumber(value, 1);
+        return formatNumber(roundNumber(value, 1));
       },
       textAlign: 'right',
     },
@@ -149,7 +151,7 @@ export function useFaceitScoreboardColumns() {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value: number) => {
-        return roundNumber(value, 1);
+        return formatNumber(roundNumber(value, 1));
       },
     },
     {

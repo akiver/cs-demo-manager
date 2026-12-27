@@ -5,6 +5,7 @@ import type { TeamNumber, WeaponName } from 'csdm/common/types/counter-strike';
 import { HealthArmorState } from './health-armor-state';
 import { useViewerContext } from '../use-viewer-context';
 import { buildPlayerId } from '../build-player-id';
+import { useFormatMoney } from 'csdm/ui/hooks/use-format-money';
 
 type Props = {
   steamId: string;
@@ -34,6 +35,7 @@ export function PlayerRow({
   currentWeaponName,
 }: Props) {
   const { focusedPlayerId, updateFocusedPlayerId } = useViewerContext();
+  const formatMoney = useFormatMoney();
 
   const playerId = buildPlayerId(steamId, name);
   const isFocused = focusedPlayerId === playerId;
@@ -61,7 +63,7 @@ export function PlayerRow({
         <p className="truncate" title={name}>
           {name}
         </p>
-        <p>{`$${money}`}</p>
+        <p>{formatMoney(money)}</p>
       </div>
       <Weapons weapons={weapons} currentWeapon={currentWeaponName} playerName={name} />
       {isAlive && <CurrentWeapon weaponName={currentWeaponName} />}

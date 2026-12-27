@@ -1,13 +1,15 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import { Panel, PanelBigValue, PanelTitle } from 'csdm/ui/components/panel';
-import { roundNumber } from 'csdm/common/math/round-number';
+import { useFormatDecimal } from 'csdm/ui/hooks/use-format-decimal';
 
 type Props = {
   hltvRating2: number;
 };
 
 export function HltvRating2Panel({ hltvRating2 }: Props) {
+  const formatDecimal = useFormatDecimal();
+
   return (
     <Panel
       fitHeight={true}
@@ -16,7 +18,7 @@ export function HltvRating2Panel({ hltvRating2 }: Props) {
           <PanelTitle>
             <Trans context="Panel title">HLTV 2.0</Trans>
           </PanelTitle>
-          <PanelBigValue>{roundNumber(hltvRating2, 2)}</PanelBigValue>
+          <PanelBigValue>{formatDecimal(hltvRating2, 2)}</PanelBigValue>
         </>
       }
     />

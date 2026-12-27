@@ -13,6 +13,7 @@ import { Status } from 'csdm/common/types/status';
 import { Spinner } from 'csdm/ui/components/spinner';
 import { ErrorMessage } from 'csdm/ui/components/error-message';
 import type { FlashbangMatrixRow } from 'csdm/common/types/flashbang-matrix-row';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import { TeamIndicator } from 'csdm/ui/components/match/team-indicator';
 
 type PlayerInfo = {
@@ -25,6 +26,7 @@ type PlayerInfo = {
 export function PlayersFlashbangMatrix() {
   const client = useWebSocketClient();
   const match = useCurrentMatch();
+  const formatNumber = useFormatNumber();
   const chart = useRef<HTMLDivElement | null>(null);
   const [rows, setRows] = useState<FlashbangMatrixRow[]>([]);
   const startColor = hexToRgb(useCssVariableValue('--gray-100'));
@@ -83,7 +85,9 @@ export function PlayersFlashbangMatrix() {
                   <TeamIndicator teamNumber={flasher.teamNumber} />
                 </div>
                 <div className="ml-8 flex">
-                  {flasher.rows.map(({ flashedSteamId, flashedName, duration }) => {
+                  {flasher.rows.map(({ flashedSteamId, flashedName, duration: seconds }) => {
+                    const duration = formatNumber(seconds);
+
                     return (
                       <div key={flashedSteamId} className="flex w-[84px] flex-col">
                         <Tooltip
@@ -103,7 +107,7 @@ export function PlayersFlashbangMatrix() {
                               backgroundColor: getColorAtPercentage(
                                 startColor,
                                 endColor,
-                                (duration / maxDuration) * 100,
+                                (seconds / maxDuration) * 100,
                               ),
                             }}
                           >

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
-import { roundNumber } from 'csdm/common/math/round-number';
+import { useFormatDecimal } from 'csdm/ui/hooks/use-format-decimal';
 import { Panel, PanelBigValue, PanelTitle } from 'csdm/ui/components/panel';
 
 type Props = {
@@ -8,6 +8,8 @@ type Props = {
 };
 
 export function AverageDeathsPerRoundPanel({ averageDeathsPerRound }: Props) {
+  const formatDecimal = useFormatDecimal();
+
   return (
     <Panel
       fitHeight={true}
@@ -16,7 +18,7 @@ export function AverageDeathsPerRoundPanel({ averageDeathsPerRound }: Props) {
           <PanelTitle>
             <Trans context="Panel title">Average deaths/round</Trans>
           </PanelTitle>
-          <PanelBigValue>{roundNumber(averageDeathsPerRound, 2)}</PanelBigValue>
+          <PanelBigValue>{formatDecimal(averageDeathsPerRound, 2)}</PanelBigValue>
         </>
       }
     />

@@ -2,6 +2,7 @@ import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import { Panel, PanelBigValue, PanelTitle, type PanelComparisonProps } from 'csdm/ui/components/panel';
 import { roundNumber } from 'csdm/common/math/round-number';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 
 type Props = {
   kast: number;
@@ -9,6 +10,8 @@ type Props = {
 };
 
 export function KastPanel({ kast, comparison }: Props) {
+  const formatNumber = useFormatNumber();
+
   return (
     <Panel
       header={
@@ -22,7 +25,7 @@ export function KastPanel({ kast, comparison }: Props) {
           >
             <Trans context="Panel title">KAST</Trans>
           </PanelTitle>
-          <PanelBigValue comparison={comparison}>{`${roundNumber(kast, 1)}%`}</PanelBigValue>
+          <PanelBigValue comparison={comparison}>{`${formatNumber(roundNumber(kast, 1))}%`}</PanelBigValue>
         </>
       }
     />

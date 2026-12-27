@@ -9,11 +9,13 @@ import type { Column } from 'csdm/ui/components/table/table-types';
 import type { Demo } from 'csdm/common/types/demo';
 import { dateSortFunction } from 'csdm/ui/components/table/date-sort-function';
 import { useFormatDate } from 'csdm/ui/hooks/use-format-date';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import { useGetDemoAnalysisStatus } from 'csdm/ui/analyses/use-get-demo-analysis-status';
 import { AnalysisStatus } from 'csdm/common/types/analysis-status';
 
 export function useDemosColumns() {
   const formatDate = useFormatDate();
+  const formatNumber = useFormatNumber();
   const secondsToFormattedMinutes = useSecondsToFormattedMinutes();
   const getDemoAnalysisStatus = useGetDemoAnalysisStatus();
   const { t } = useLingui();
@@ -231,6 +233,7 @@ export function useDemosColumns() {
       width: 80,
       maxWidth: 120,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'tickrate',

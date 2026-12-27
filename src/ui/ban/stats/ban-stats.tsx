@@ -4,6 +4,7 @@ import { Message } from 'csdm/ui/components/message';
 import { Status } from 'csdm/common/types/status';
 import { RendererClientMessageName } from 'csdm/server/messages/renderer-client-message-name';
 import { BanPerCompetitiveRankChart } from './ban-per-competitive-rank-chart';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import { useWebSocketClient } from 'csdm/ui/hooks/use-web-socket-client';
 import { NoStats } from 'csdm/ui/ban/stats/no-stats';
 import { BanPerDateChart } from './ban-per-date-chart';
@@ -38,6 +39,7 @@ type State = {
 
 export function BanStats() {
   const client = useWebSocketClient();
+  const formatNumber = useFormatNumber();
   const { ignoreBanBeforeFirstSeen } = useBanSettings();
   const [status, setStatus] = useState<Status>(Status.Loading);
   const [stats, setStats] = useState<State>({
@@ -112,7 +114,7 @@ export function BanStats() {
                 <PanelTitle>
                   <Trans context="Panel title">Players</Trans>
                 </PanelTitle>
-                <PanelBigValue>{accountCount.toLocaleString()}</PanelBigValue>
+                <PanelBigValue>{formatNumber(accountCount)}</PanelBigValue>
               </>
             }
           />
@@ -122,7 +124,7 @@ export function BanStats() {
                 <PanelTitle>
                   <Trans context="Panel title">Banned players</Trans>
                 </PanelTitle>
-                <PanelBigValue>{bannedAccountCount.toLocaleString()}</PanelBigValue>
+                <PanelBigValue>{formatNumber(bannedAccountCount)}</PanelBigValue>
               </>
             }
           />
@@ -132,7 +134,7 @@ export function BanStats() {
                 <PanelTitle>
                   <Trans context="Panel title">Banned players percentage</Trans>
                 </PanelTitle>
-                <PanelBigValue>{`${bannedAccountPercentage.toLocaleString()}%`}</PanelBigValue>
+                <PanelBigValue>{`${formatNumber(bannedAccountPercentage)}%`}</PanelBigValue>
               </>
             }
           />
@@ -142,7 +144,7 @@ export function BanStats() {
                 <PanelTitle>
                   <Trans context="Panel title">AVG banned players/match</Trans>
                 </PanelTitle>
-                <PanelBigValue>{averageBannedAccountPerMatch.toLocaleString()}</PanelBigValue>
+                <PanelBigValue>{formatNumber(averageBannedAccountPerMatch)}</PanelBigValue>
               </>
             }
           />

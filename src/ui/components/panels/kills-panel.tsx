@@ -20,13 +20,13 @@ export function KillsPanel({ collateralKillCount, wallbangKillCount }: Props) {
         <p>
           <Trans context="Panel label">Wallbang kills</Trans>
         </p>
-        <PanelValue>{wallbangKillCount.toLocaleString()}</PanelValue>
+        <PanelValue>{wallbangKillCount}</PanelValue>
       </PanelRow>
       <PanelRow>
         <p>
           <Trans context="Panel label">Collateral kills</Trans>
         </p>
-        <PanelValue>{collateralKillCount.toLocaleString()}</PanelValue>
+        <PanelValue>{collateralKillCount}</PanelValue>
       </PanelRow>
     </Panel>
   );

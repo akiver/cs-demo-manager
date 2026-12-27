@@ -6,6 +6,7 @@ import { useChart } from 'csdm/ui/hooks/use-chart';
 import { CompetitiveRank } from 'csdm/common/types/counter-strike';
 import { usePlayer } from '../use-player';
 import { useChartColors } from 'csdm/ui/hooks/use-charts-colors';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import { getPremierRankTier } from 'csdm/ui/shared/get-premier-rank-tier';
 import { PremierRank } from 'csdm/ui/components/premier-rank';
 import { useGetRankTierName } from 'csdm/ui/hooks/use-get-rank-tier-name';
@@ -14,6 +15,7 @@ import { getCssVariableValue } from 'csdm/ui/shared/get-css-variable-value';
 export function PremierRankRepartitionChart() {
   const { enemyCountPerRank } = usePlayer();
   const colors = useChartColors();
+  const formatNumber = useFormatNumber();
   const getTierName = useGetRankTierName();
   const { t } = useLingui();
 
@@ -65,7 +67,7 @@ export function PremierRankRepartitionChart() {
             <p>{getTierName(tier)}</p>
             <div className="flex gap-x-4">
               <p className="text-body-strong">{data.value}</p>
-              <p>({percent}%)</p>
+              <p>({formatNumber(percent)}%)</p>
             </div>
           </div>,
         );
@@ -99,7 +101,7 @@ export function PremierRankRepartitionChart() {
             };
             const name = getTierName(data.tier);
 
-            return `${name}: ${parameters.percent}%`;
+            return `${name}: ${formatNumber(parameters.percent ?? 0)}%`;
           },
         },
         data,

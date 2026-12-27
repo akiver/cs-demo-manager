@@ -4,6 +4,7 @@ import { RankCell } from 'csdm/ui/components/table/cells/rank-cell';
 import type { Column } from 'csdm/ui/components/table/table-types';
 import { getTableRowHeight } from 'csdm/ui/components/table/get-table-row-height';
 import { roundNumber } from 'csdm/common/math/round-number';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import type { MatchPlayer } from 'csdm/common/types/match-player';
 import { ScoreboardAvatarCell } from './scoreboard-avatar-cell';
 import { BansCell } from './bans-cell';
@@ -14,6 +15,7 @@ import { useFormatTimeToDamage } from 'csdm/ui/hooks/use-format-time-to-damage';
 
 export function useScoreboardColumns(isDefuseMap: boolean) {
   const { t } = useLingui();
+  const formatNumber = useFormatNumber();
   const formatTimeToDamage = useFormatTimeToDamage({ showUnit: false });
 
   const columns: Column<MatchPlayer>[] = [
@@ -185,6 +187,7 @@ export function useScoreboardColumns(isDefuseMap: boolean) {
       width: 50,
       maxWidth: 100,
       textAlign: 'right',
+      formatter: formatNumber,
     },
     {
       id: 'damage-health',
@@ -220,7 +223,7 @@ export function useScoreboardColumns(isDefuseMap: boolean) {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value: number) => {
-        return roundNumber(value, 1);
+        return formatNumber(roundNumber(value, 1));
       },
     },
     {
@@ -286,7 +289,7 @@ export function useScoreboardColumns(isDefuseMap: boolean) {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value: number) => {
-        return roundNumber(value, 1);
+        return formatNumber(roundNumber(value, 1));
       },
     },
     {
@@ -308,7 +311,7 @@ export function useScoreboardColumns(isDefuseMap: boolean) {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value: number) => {
-        return roundNumber(value, 1);
+        return formatNumber(roundNumber(value, 1));
       },
     },
     {
@@ -382,7 +385,7 @@ export function useScoreboardColumns(isDefuseMap: boolean) {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value: number) => {
-        return roundNumber(value, 2);
+        return formatNumber(roundNumber(value, 2));
       },
     },
     {
@@ -400,7 +403,7 @@ export function useScoreboardColumns(isDefuseMap: boolean) {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value: number) => {
-        return roundNumber(value, 2);
+        return formatNumber(roundNumber(value, 2));
       },
     },
     {

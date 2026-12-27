@@ -2,6 +2,7 @@ import React, { type ReactNode } from 'react';
 import clsx from 'clsx';
 import { Trans } from '@lingui/react/macro';
 import { PanelValue } from 'csdm/ui/components/panel';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import { EMPTY_VALUE } from 'csdm/ui/shared/empty-value';
 
 type Props = {
@@ -11,11 +12,13 @@ type Props = {
 };
 
 export function WinRate({ title, value, color = 'gray' }: Props) {
+  const formatNumber = useFormatNumber();
+
   return (
     <div className="w-full">
       <div className="flex justify-between">
         <p>{title ?? <Trans>Win rate</Trans>}</p>
-        <PanelValue>{value === null ? EMPTY_VALUE : `${value}%`}</PanelValue>
+        <PanelValue>{value === null ? EMPTY_VALUE : `${formatNumber(value)}%`}</PanelValue>
       </div>
       <div className="h-4 w-full rounded-full bg-gray-200">
         <div

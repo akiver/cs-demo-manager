@@ -18,6 +18,7 @@ import { AddVideoToQueueErrorDialog } from './add-video-to-queue-error-dialog';
 import { getPlaybackErrorMessageFromErrorCode } from '../../shared/get-playback-error-from-error-code';
 import { RoutePath } from 'csdm/ui/routes-paths';
 import { roundNumber } from 'csdm/common/math/round-number';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 
 export function AddVideoToQueueButton() {
   const match = useCurrentMatch();
@@ -28,6 +29,7 @@ export function AddVideoToQueueButton() {
   const requiredBytes = useSequencesRequiredDiskSpace();
   const client = useWebSocketClient();
   const navigate = useNavigate();
+  const formatNumber = useFormatNumber();
 
   const addVideoToQueue = async () => {
     try {
@@ -59,8 +61,9 @@ export function AddVideoToQueueButton() {
       setIsAddingVideoToQueue(false);
     };
 
-    const requiredGigaBytes = roundNumber(requiredBytes / (1024 * 1024 * 1024), 2);
-    if (requiredGigaBytes > 40) {
+    const gigabytes = roundNumber(requiredBytes / (1024 * 1024 * 1024), 2);
+    if (gigabytes > 40) {
+      const requiredGigaBytes = formatNumber(gigabytes);
       showDialog(
         <ConfirmDialog title={<Trans>Disk space warning</Trans>} onConfirm={tryAddingVideoToQueue}>
           <p>

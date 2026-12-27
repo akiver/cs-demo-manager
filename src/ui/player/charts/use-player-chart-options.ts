@@ -1,8 +1,10 @@
 import { useLingui } from '@lingui/react/macro';
+import { roundNumber } from 'csdm/common/math/round-number';
 import type { ChartOption } from 'csdm/ui/hooks/use-chart';
 import { useUnixTimestampToHumanizedDate } from 'csdm/ui/hooks/use-unix-timestamp-to-humanized-date';
 import type { Axis } from './x-axis';
 import { useChartColors } from 'csdm/ui/hooks/use-charts-colors';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import { assertNever } from 'csdm/common/assert-never';
 
 function useGetTimeAxisTitle() {
@@ -78,6 +80,7 @@ export function usePlayerChartOptions({
   yLineParallelToXAxisValue,
 }: Options) {
   const colors = useChartColors();
+  const formatNumber = useFormatNumber();
   const { getTimeAxisTitle } = useGetTimeAxisTitle();
   const { getTimeAxisLabel } = useGetTimeAxisLabel();
   const xAxisTitle = getTimeAxisTitle(axis);
@@ -104,6 +107,7 @@ export function usePlayerChartOptions({
       textStyle: {
         color: colors.tooltipTextColor,
       },
+      valueFormatter: (value) => formatNumber(Number(value)),
     },
     xAxis: {
       name: xAxisTitle,
@@ -148,6 +152,7 @@ export function usePlayerChartOptions({
       },
       axisLabel: {
         color: colors.axisColor,
+        formatter: formatNumber,
       },
       axisLine: {
         lineStyle: {
@@ -167,7 +172,11 @@ export function usePlayerChartOptions({
         name,
         type: 'line',
         symbolSize: [6, 6],
-        label: { show: true, color: colors.labelTextColor },
+        label: {
+          show: true,
+          color: colors.labelTextColor,
+          formatter: ({ value }) => formatNumber((value as [string, number])[1]),
+        },
         markLine: {
           silent: true,
           symbol: 'none',
@@ -179,6 +188,7 @@ export function usePlayerChartOptions({
               yAxis: yLineParallelToXAxisValue,
               label: {
                 color: colors.labelTextColor,
+                formatter: ({ value }) => formatNumber(roundNumber(Number(value), 2)),
               },
               symbolOffset: 0,
             },

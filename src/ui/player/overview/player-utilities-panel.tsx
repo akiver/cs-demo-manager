@@ -2,6 +2,7 @@ import React, { type ReactElement, type ReactNode } from 'react';
 import { Trans } from '@lingui/react/macro';
 import { Panel, PanelRow, PanelTitle, PanelValue } from 'csdm/ui/components/panel';
 import { Tooltip } from 'csdm/ui/components/tooltip';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 
 type RowProps = {
   title: ReactNode;
@@ -30,11 +31,14 @@ type Props = {
 };
 
 export function PlayerUtilitiesPanel({
-  averageBlindTime,
+  averageBlindTime: averageBlindTimeSeconds,
   averageEnemiesFlashed,
   averageHeGrenadeDamage,
   averageSmokesThrownPerMatch,
 }: Props) {
+  const formatNumber = useFormatNumber();
+  const averageBlindTime = formatNumber(averageBlindTimeSeconds);
+
   return (
     <Panel
       header={

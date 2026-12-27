@@ -1,13 +1,15 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import { Panel, PanelBigValue, PanelTitle } from 'csdm/ui/components/panel';
-import { roundNumber } from 'csdm/common/math/round-number';
+import { useFormatDecimal } from 'csdm/ui/hooks/use-format-decimal';
 
 type Props = {
   killDeathRatio: number;
 };
 
 export function KillDeathRatioPanel({ killDeathRatio }: Props) {
+  const formatDecimal = useFormatDecimal();
+
   return (
     <Panel
       fitHeight={true}
@@ -16,7 +18,7 @@ export function KillDeathRatioPanel({ killDeathRatio }: Props) {
           <PanelTitle>
             <Trans context="Panel title">K/D</Trans>
           </PanelTitle>
-          <PanelBigValue>{roundNumber(killDeathRatio, 2)}</PanelBigValue>
+          <PanelBigValue>{formatDecimal(killDeathRatio, 2)}</PanelBigValue>
         </>
       }
     />

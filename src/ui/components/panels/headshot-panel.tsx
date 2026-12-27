@@ -1,6 +1,7 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import { roundNumber } from 'csdm/common/math/round-number';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import { Panel, PanelBigValue, PanelRow, PanelTitle, PanelValue } from 'csdm/ui/components/panel';
 
 type Props = {
@@ -12,6 +13,8 @@ type Props = {
 };
 
 export function HeadshotPanel({ headshotPercentage, headshotCount, killCount, deathCount, assistCount }: Props) {
+  const formatNumber = useFormatNumber();
+
   return (
     <Panel
       header={
@@ -19,7 +22,7 @@ export function HeadshotPanel({ headshotPercentage, headshotCount, killCount, de
           <PanelTitle>
             <Trans context="Panel title">HS%</Trans>
           </PanelTitle>
-          <PanelBigValue>{`${roundNumber(headshotPercentage, 1)}%`}</PanelBigValue>
+          <PanelBigValue>{`${formatNumber(roundNumber(headshotPercentage, 1))}%`}</PanelBigValue>
         </>
       }
     >
@@ -33,13 +36,13 @@ export function HeadshotPanel({ headshotPercentage, headshotCount, killCount, de
         <p>
           <Trans context="Panel label">Deaths</Trans>
         </p>
-        <PanelValue>{deathCount.toLocaleString()}</PanelValue>
+        <PanelValue>{deathCount}</PanelValue>
       </PanelRow>
       <PanelRow>
         <p>
           <Trans context="Panel label">Assists</Trans>
         </p>
-        <PanelValue>{assistCount.toLocaleString()}</PanelValue>
+        <PanelValue>{assistCount}</PanelValue>
       </PanelRow>
       <PanelRow>
         <p>

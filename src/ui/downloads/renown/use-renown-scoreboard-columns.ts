@@ -2,6 +2,7 @@ import { useLingui } from '@lingui/react/macro';
 import { KillDeathDiffCell } from 'csdm/ui/components/table/cells/kill-death-diff-cell';
 import { getTableRowHeight } from 'csdm/ui/components/table/get-table-row-height';
 import { roundNumber } from 'csdm/common/math/round-number';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import type { Column } from 'csdm/ui/components/table/table-types';
 import { killDeathDiffSortFunction } from 'csdm/ui/components/table/kill-death-diff-sort-function';
 import type { RenownPlayer } from 'csdm/common/types/renown-match';
@@ -10,6 +11,7 @@ import { LeetifyRatingDiffCell } from 'csdm/ui/components/table/cells/leetify-ra
 
 export function useRenownScoreboardColumns() {
   const { t } = useLingui();
+  const formatNumber = useFormatNumber();
 
   const columns: readonly Column<RenownPlayer>[] = [
     {
@@ -75,7 +77,7 @@ export function useRenownScoreboardColumns() {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value: number) => {
-        return roundNumber(value, 1);
+        return formatNumber(roundNumber(value, 1));
       },
     },
     {
@@ -154,7 +156,7 @@ export function useRenownScoreboardColumns() {
       width: 50,
       maxWidth: 100,
       formatter: (value: number) => {
-        return roundNumber(value, 1);
+        return formatNumber(roundNumber(value, 1));
       },
       textAlign: 'right',
     },
@@ -188,7 +190,7 @@ export function useRenownScoreboardColumns() {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value: number) => {
-        return roundNumber(value, 1);
+        return formatNumber(roundNumber(value, 1));
       },
     },
     {
@@ -270,7 +272,7 @@ export function useRenownScoreboardColumns() {
       maxWidth: 100,
       textAlign: 'right',
       formatter: (value: number) => {
-        return roundNumber(value, 1);
+        return formatNumber(roundNumber(value, 1));
       },
     },
     {

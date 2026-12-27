@@ -3,6 +3,7 @@ import React, { useState, useLayoutEffect } from 'react';
 import type { ReactElement, ReactNode, Ref } from 'react';
 import { Trans } from '@lingui/react/macro';
 import { useFloating, computePosition, offset } from '@floating-ui/react';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import type { HumanBodyData } from './weapons-accuracy';
 
 type Props = {
@@ -100,6 +101,7 @@ function BodyTooltip({ children, content }: BodyTooltipProps) {
 }
 
 export function Body({ width, data }: Props) {
+  const formatNumber = useFormatNumber();
   let maxAccuracy = 1;
   Object.values(data).map((value) => {
     if (value.accuracy > maxAccuracy) {
@@ -107,20 +109,20 @@ export function Body({ width, data }: Props) {
     }
   });
 
-  const headPercentage = data.head.accuracy;
-  const headOpacity = headPercentage / maxAccuracy;
-  const chestPercentage = data.chest.accuracy;
-  const chestOpacity = chestPercentage / maxAccuracy;
-  const stomachPercentage = data.stomach.accuracy;
-  const stomachOpacity = stomachPercentage / maxAccuracy;
-  const rightArmPercentage = data.rightArm.accuracy;
-  const rightArmOpacity = rightArmPercentage / maxAccuracy;
-  const leftArmPercentage = data.leftArm.accuracy;
-  const leftArmOpacity = leftArmPercentage / maxAccuracy;
-  const rightLegPercentage = data.rightLeg.accuracy;
-  const rightLegOpacity = rightLegPercentage / maxAccuracy;
-  const leftLegPercentage = data.leftLeg.accuracy;
-  const leftLegOpacity = leftLegPercentage / maxAccuracy;
+  const headPercentage = formatNumber(data.head.accuracy);
+  const headOpacity = data.head.accuracy / maxAccuracy;
+  const chestPercentage = formatNumber(data.chest.accuracy);
+  const chestOpacity = data.chest.accuracy / maxAccuracy;
+  const stomachPercentage = formatNumber(data.stomach.accuracy);
+  const stomachOpacity = data.stomach.accuracy / maxAccuracy;
+  const rightArmPercentage = formatNumber(data.rightArm.accuracy);
+  const rightArmOpacity = data.rightArm.accuracy / maxAccuracy;
+  const leftArmPercentage = formatNumber(data.leftArm.accuracy);
+  const leftArmOpacity = data.leftArm.accuracy / maxAccuracy;
+  const rightLegPercentage = formatNumber(data.rightLeg.accuracy);
+  const rightLegOpacity = data.rightLeg.accuracy / maxAccuracy;
+  const leftLegPercentage = formatNumber(data.leftLeg.accuracy);
+  const leftLegOpacity = data.leftLeg.accuracy / maxAccuracy;
 
   return (
     <svg

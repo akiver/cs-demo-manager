@@ -1,15 +1,17 @@
 import React from 'react';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import type { CellProps } from '../table-types';
 
 type Props = CellProps<{ leetifyRating: number | null }>;
 
 export function LeetifyRatingDiffCell({ data }: Props) {
+  const formatNumber = useFormatNumber();
   const diff = data.leetifyRating;
   if (diff === null) {
     return null;
   }
 
-  const text = diff > 0 ? `+${diff}` : diff.toString();
+  const text = diff > 0 ? `+${formatNumber(diff)}` : formatNumber(diff);
 
   const getColor = () => {
     if (diff > 5) {

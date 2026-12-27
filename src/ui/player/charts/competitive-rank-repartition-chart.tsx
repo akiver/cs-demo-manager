@@ -6,12 +6,14 @@ import { useChart } from 'csdm/ui/hooks/use-chart';
 import { CompetitiveRank } from 'csdm/common/types/counter-strike';
 import { usePlayer } from '../use-player';
 import { useChartColors } from 'csdm/ui/hooks/use-charts-colors';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import { useGetRankName } from 'csdm/ui/hooks/use-get-rank-name';
 
 export function CompetitiveRankRepartitionChart() {
   const { enemyCountPerRank } = usePlayer();
   const getRankName = useGetRankName();
   const colors = useChartColors();
+  const formatNumber = useFormatNumber();
   const { t } = useLingui();
 
   const rankColors: Record<CompetitiveRank, string> = {
@@ -77,7 +79,7 @@ export function CompetitiveRankRepartitionChart() {
             <p>{getRankName(rankNumber)}</p>
             <div className="flex gap-x-4">
               <p className="text-body-strong">{value}</p>
-              <p>({percent}%)</p>
+              <p>({formatNumber(percent)}%)</p>
             </div>
           </div>,
         );
@@ -110,7 +112,7 @@ export function CompetitiveRankRepartitionChart() {
               data: { rankNumber: number };
             };
             const name = getRankName(Number(data.rankNumber));
-            return `${name}: ${parameters.percent}%`;
+            return `${name}: ${formatNumber(parameters.percent ?? 0)}%`;
           },
         },
         data,
