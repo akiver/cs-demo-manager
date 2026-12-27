@@ -133,11 +133,11 @@ export class GeneralSheet extends SinglePlayerExportSheet<Player> {
       },
       {
         name: 'opening_duels_won_percentage',
-        cellFormatter: (row) => row.openingDuelsStats.successPercentage,
+        cellFormatter: (row) => row.openingDuelsStats.successPercentage ?? 0,
       },
       {
         name: 'opening_duels_trade_percentage',
-        cellFormatter: (row) => row.openingDuelsStats.tradePercentage,
+        cellFormatter: (row) => row.openingDuelsStats.tradePercentage ?? 0,
       },
       {
         name: '1k',

@@ -15,6 +15,7 @@ import type { DuelMatrixRow } from 'csdm/common/types/duel-matrix-row';
 import { Content } from 'csdm/ui/components/content';
 import { TeamIndicator } from 'csdm/ui/components/match/team-indicator';
 import { Message } from 'csdm/ui/components/message';
+import { EMPTY_VALUE } from 'csdm/ui/shared/empty-value';
 
 type CellTooltipProps = {
   killerName: string;
@@ -177,7 +178,7 @@ export function PlayersDuelsMatrix() {
                             </div>
                           </div>
                         ) : (
-                          <span className="flex h-full items-center justify-center text-subtitle">-</span>
+                          <span className="flex h-full items-center justify-center text-subtitle">{EMPTY_VALUE}</span>
                         )}
                       </div>
                     );

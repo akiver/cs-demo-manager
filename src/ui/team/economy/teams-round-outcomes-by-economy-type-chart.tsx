@@ -7,6 +7,7 @@ import type { TeamEconomyStats } from 'csdm/common/types/team-economy-stats';
 import { Tooltip } from 'csdm/ui/components/tooltip';
 import { roundNumberPercentage } from 'csdm/common/math/round-number-percentage';
 import { Section } from 'csdm/ui/components/section';
+import { EMPTY_VALUE } from 'csdm/ui/shared/empty-value';
 
 function LegendItem({ className, label }: { className: string; label: ReactNode }) {
   return (
@@ -42,7 +43,7 @@ function Bar({ max, value, colorClassName, tooltip }: BarProps) {
             '-rotate-90': value.toString().length > 3,
           })}
         >
-          {max === 0 ? '-' : value}{' '}
+          {max === 0 ? EMPTY_VALUE : value}{' '}
         </span>
       </div>
     </Tooltip>
@@ -62,7 +63,7 @@ function Bars({ total, won, lost, label }: BarsProps) {
   return (
     <div className="mt-8 flex flex-col gap-y-4 rounded-4 border border-gray-300 bg-gray-100 p-4">
       <Tooltip content={<Trans>Won percentage</Trans>} delay={0}>
-        <p className="text-center text-subtitle">{total === 0 ? '-' : `${wonPercentage}%`}</p>
+        <p className="text-center text-subtitle">{total === 0 ? EMPTY_VALUE : `${wonPercentage}%`}</p>
       </Tooltip>
       <div className="mt-auto flex h-[200px] items-end">
         <Bar colorClassName="bg-blue-700" max={total} value={total} tooltip={<Trans>Total: {total}</Trans>} />

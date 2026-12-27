@@ -9,8 +9,7 @@ import { roundNumberPercentage } from 'csdm/common/math/round-number-percentage'
 import { sumBy } from 'csdm/common/math/sum-by';
 import { isDamageBetweenOpponents } from 'csdm/ui/match/is-damage-between-opponents';
 import { isKillBetweenOpponents } from 'csdm/ui/match/is-kill-between-opponents';
-
-const EMPTY_VALUE = '-';
+import { EMPTY_VALUE } from 'csdm/ui/shared/empty-value';
 
 function HeaderCell({ children }: { children: ReactNode }) {
   return <th className="ps-16 text-end font-normal whitespace-nowrap">{children}</th>;

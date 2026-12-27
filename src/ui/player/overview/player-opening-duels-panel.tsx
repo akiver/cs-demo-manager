@@ -5,6 +5,7 @@ import { usePlayer } from '../use-player';
 import { WEAPONS_ICONS } from 'csdm/ui/components/weapons-icons';
 import { Tooltip } from 'csdm/ui/components/tooltip';
 import { WeaponName } from 'csdm/common/types/counter-strike';
+import { EMPTY_VALUE } from 'csdm/ui/shared/empty-value';
 
 export function PlayerOpeningDuelsStats() {
   const player = usePlayer();
@@ -21,18 +22,20 @@ export function PlayerOpeningDuelsStats() {
     >
       <PanelRow>
         <p>{<Trans context="Panel label">Win rate</Trans>}</p>
-        <PanelValue>{`${successPercentage}%`}</PanelValue>
+        <PanelValue>{successPercentage === null ? EMPTY_VALUE : `${successPercentage}%`}</PanelValue>
       </PanelRow>
       <PanelRow>
         <p>{<Trans context="Panel label">Traded</Trans>}</p>
-        <PanelValue>{`${tradePercentage}%`}</PanelValue>
+        <PanelValue>{tradePercentage === null ? EMPTY_VALUE : `${tradePercentage}%`}</PanelValue>
       </PanelRow>
       {WeaponIcon && (
         <PanelRow>
           <p>{<Trans context="Panel label">Best weapon</Trans>}</p>
           <Tooltip content={bestWeapon}>
             <div>
-              <PanelValue>{bestWeapon === WeaponName.Unknown ? '-' : <WeaponIcon className="h-20" />}</PanelValue>
+              <PanelValue>
+                {bestWeapon === WeaponName.Unknown ? EMPTY_VALUE : <WeaponIcon className="h-20" />}
+              </PanelValue>
             </div>
           </Tooltip>
         </PanelRow>

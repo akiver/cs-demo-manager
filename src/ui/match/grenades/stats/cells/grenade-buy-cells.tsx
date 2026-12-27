@@ -5,6 +5,7 @@ import { getGrenadeOptionNames, type GrenadeOption } from 'csdm/ui/match/grenade
 import { getGrenadeBuyStats } from 'csdm/ui/match/grenades/stats/get-grenade-buy-stats';
 import { Cell } from 'csdm/ui/match/grenades/stats/cells/cell';
 import { CellText } from 'csdm/ui/match/grenades/stats/cells/cell-text';
+import { EMPTY_VALUE } from 'csdm/ui/shared/empty-value';
 
 type Props = {
   playerSteamId: string;
@@ -31,7 +32,7 @@ export function GrenadeBuyCells({ playerSteamId, grenade }: Props) {
         <CellText>{boughtCount}</CellText>
       </Cell>
       <Cell>
-        <CellText>{boughtCount > 0 ? `${roundNumberPercentage(usedCount / boughtCount)}%` : '-'}</CellText>
+        <CellText>{boughtCount > 0 ? `${roundNumberPercentage(usedCount / boughtCount)}%` : EMPTY_VALUE}</CellText>
       </Cell>
     </>
   );

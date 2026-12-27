@@ -4,8 +4,8 @@ import { applyMatchFilters, type MatchFilters } from '../match/apply-match-filte
 import { TeamNumber, WeaponName } from 'csdm/common/types/counter-strike';
 
 export type PlayerOpeningDuelsStats = {
-  successPercentage: number;
-  tradePercentage: number;
+  successPercentage: number | null;
+  tradePercentage: number | null;
   bestWeapon: WeaponName;
 };
 
@@ -109,8 +109,8 @@ export async function fetchPlayerOpeningDuelsStats(
     const row = rows.find((row) => row.player_side === team);
 
     return {
-      successPercentage: row?.success_percentage ?? 0,
-      tradePercentage: row?.trade_percentage ?? 0,
+      successPercentage: row?.success_percentage ?? null,
+      tradePercentage: row?.trade_percentage ?? null,
       bestWeapon: (row?.best_weapon ?? WeaponName.Unknown) as WeaponName,
     };
   };

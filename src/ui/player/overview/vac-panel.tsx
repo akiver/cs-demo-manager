@@ -7,6 +7,7 @@ import { ShieldIcon } from 'csdm/ui/icons/shield-icon';
 import { useFormatDate } from 'csdm/ui/hooks/use-format-date';
 import { useBooleanHuman } from 'csdm/ui/hooks/use-boolean-to-human';
 import { Tooltip } from 'csdm/ui/components/tooltip';
+import { EMPTY_VALUE } from 'csdm/ui/shared/empty-value';
 
 export function VacPanel() {
   const { vacBanCount, gameBanCount, lastBanDate, economyBan, hasPrivateProfile, isCommunityBanned } = usePlayer();
@@ -43,7 +44,9 @@ export function VacPanel() {
         <p>
           <Trans context="Panel label">Last ban date</Trans>
         </p>
-        {lastBanDate && (
+        {lastBanDate === null ? (
+          <PanelValue>{EMPTY_VALUE}</PanelValue>
+        ) : (
           <PanelValue>
             <Tooltip content={formatDate(lastBanDate, { timeZone: 'UTC' })}>
               <p>

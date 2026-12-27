@@ -3,6 +3,7 @@ import React from 'react';
 import clsx from 'clsx';
 import { TermTooltip } from 'csdm/ui/components/term-tooltip';
 import { Tooltip } from 'csdm/ui/components/tooltip';
+import { EMPTY_VALUE } from 'csdm/ui/shared/empty-value';
 
 type TitleProps = {
   children: ReactNode;
@@ -26,9 +27,9 @@ type PanelValueProps = {
 };
 
 export function PanelValue({ children }: PanelValueProps) {
-  const isEmpty = children === '-' || children === 0;
+  const isDimmed = children === EMPTY_VALUE || children === 0;
 
-  return <p className={clsx('selectable', isEmpty ? 'text-gray-700' : 'text-gray-900')}>{children}</p>;
+  return <p className={clsx('selectable', isDimmed ? 'text-gray-700' : 'text-gray-900')}>{children}</p>;
 }
 
 type ComparisonBarProps = {
@@ -104,7 +105,7 @@ export function PanelBigValue({ children, caption, comparison }: PanelBigValuePr
   return (
     <>
       <div className="flex items-baseline justify-between gap-x-8">
-        <p className={clsx('selectable text-title', children === '-' ? 'text-gray-700' : 'text-gray-900')}>
+        <p className={clsx('selectable text-title', children === EMPTY_VALUE ? 'text-gray-700' : 'text-gray-900')}>
           {children}
         </p>
         {caption !== undefined && <div className="selectable text-caption text-gray-700">{caption}</div>}

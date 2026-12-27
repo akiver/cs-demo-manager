@@ -40,17 +40,11 @@ function MapEntry({ mapStats }: EntryProps) {
         <div className="flex flex-col gap-y-4">
           <div className="flex items-center gap-x-4">
             <CounterTerroristIcon width={32} />
-            <WinRate
-              value={roundNumber((mapStats.roundWinCountAsCt / mapStats.roundCountAsCt) * 100, 1)}
-              barClassName="bg-ct"
-            />
+            <WinRate value={roundNumber((mapStats.roundWinCountAsCt / mapStats.roundCountAsCt) * 100, 1)} color="ct" />
           </div>
           <div className="flex items-center gap-x-4">
             <TerroristIcon width={32} />
-            <WinRate
-              value={roundNumber((mapStats.roundWinCountAsT / mapStats.roundCountAsT) * 100, 1)}
-              barClassName="bg-terro"
-            />
+            <WinRate value={roundNumber((mapStats.roundWinCountAsT / mapStats.roundCountAsT) * 100, 1)} color="terro" />
           </div>
         </div>
       </Panel>

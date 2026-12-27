@@ -13,6 +13,7 @@ import { useLocale } from 'csdm/ui/settings/ui/use-locale';
 import { TermTooltip } from 'csdm/ui/components/term-tooltip';
 import { roundNumber } from 'csdm/common/math/round-number';
 import { roundNumberPercentage } from 'csdm/common/math/round-number-percentage';
+import { EMPTY_VALUE } from 'csdm/ui/shared/empty-value';
 
 type RowProps = {
   label: ReactNode;
@@ -147,7 +148,7 @@ export function OpeningDuelsPanel({ player }: Props) {
       <Row label={<Trans context="Panel label">First kills</Trans>}>{firstKillCount}</Row>
       <Row label={<Trans context="Panel label">First deaths</Trans>}>{firstDeathCount}</Row>
       <Row label={<Trans context="Panel label">Win rate</Trans>}>
-        {duelCount === 0 ? '-' : `${roundNumberPercentage(firstKillCount / duelCount)}%`}
+        {duelCount === 0 ? EMPTY_VALUE : `${roundNumberPercentage(firstKillCount / duelCount)}%`}
       </Row>
     </Panel>
   );

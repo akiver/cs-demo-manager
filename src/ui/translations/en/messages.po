@@ -2335,8 +2335,8 @@ msgid "Won"
 msgstr "Won"
 
 #: src/ui/components/panels/clutches.tsx
-msgid "Avg kill"
-msgstr "Avg kill"
+msgid "Avg kills"
+msgstr "Avg kills"
 
 #: src/ui/components/panels/clutches.tsx
 msgid "Save rate"
