@@ -1,4 +1,5 @@
 import { sql } from 'kysely';
+import { TeamNumber } from 'csdm/common/types/counter-strike';
 import { db } from 'csdm/node/database/database';
 import { applyMatchFilters, type MatchFilters } from '../match/apply-match-filters';
 import type { PlayerMapsStats } from 'csdm/common/types/map-stats';
@@ -80,8 +81,14 @@ function buildRoundsQuery(steamIds: string[], filters?: MatchFilters) {
       sql<number>`COUNT(rounds.id) FILTER (WHERE rounds.winner_name = players.team_name AND rounds.winner_side = 2)`.as(
         'roundWinCountAsT',
       ),
-      sql<number>`COUNT(rounds.id) FILTER (WHERE rounds.winner_side = 2)`.as('roundCountAsT'),
-      sql<number>`COUNT(rounds.id) FILTER (WHERE rounds.winner_side = 3)`.as('roundCountAsCt'),
+      sql<number>`COUNT(rounds.id) FILTER (
+        WHERE (rounds.team_a_name = players.team_name AND rounds.team_a_side = ${TeamNumber.T})
+        OR (rounds.team_b_name = players.team_name AND rounds.team_b_side = ${TeamNumber.T})
+      )`.as('roundCountAsT'),
+      sql<number>`COUNT(rounds.id) FILTER (
+        WHERE (rounds.team_a_name = players.team_name AND rounds.team_a_side = ${TeamNumber.CT})
+        OR (rounds.team_b_name = players.team_name AND rounds.team_b_side = ${TeamNumber.CT})
+      )`.as('roundCountAsCt'),
       count<number>('rounds.id').as('roundCount'),
     ])
     .where('players.steam_id', 'in', steamIds)
