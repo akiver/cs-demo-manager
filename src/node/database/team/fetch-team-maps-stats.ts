@@ -48,7 +48,9 @@ function buildMatchStatsQuery({ name, ...filters }: TeamFilters) {
       sql<number>`COUNT(CASE WHEN matches.winner_name IS NULL THEN 1 END)`.as('tiedCount'),
     ])
     .where('teams.name', '=', name)
-    .groupBy('mapName');
+    .groupBy('mapName')
+    .orderBy('matchCount', 'desc')
+    .orderBy('mapName');
 
   query = applyMatchFilters(query, filters);
 
