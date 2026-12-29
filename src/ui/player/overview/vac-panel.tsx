@@ -48,13 +48,12 @@ export function VacPanel() {
           <PanelValue>{EMPTY_VALUE}</PanelValue>
         ) : (
           <PanelValue>
-            <Tooltip content={formatDate(lastBanDate, { timeZone: 'UTC' })}>
+            <Tooltip content={formatDate(lastBanDate)}>
               <p>
                 {formatDate(lastBanDate, {
                   hour: undefined,
                   minute: undefined,
                   second: undefined,
-                  timeZone: 'UTC',
                 })}
               </p>
             </Tooltip>

@@ -499,7 +499,7 @@ export function usePlayersColumns() {
       maxWidth: 250,
       sortFunction: dateSortFunction<PlayerTable>,
       formatter: (date: string) => {
-        return formatDate(date, { timeZone: 'UTC' });
+        return formatDate(date);
       },
     },
     {
@@ -520,7 +520,7 @@ export function usePlayersColumns() {
         if (date === null) {
           return null;
         }
-        return formatDate(date, { timeZone: 'UTC' });
+        return formatDate(date);
       },
     },
   ];

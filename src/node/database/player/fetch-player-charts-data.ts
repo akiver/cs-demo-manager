@@ -2,6 +2,7 @@ import { sql } from 'kysely';
 import type { PlayerChartsData } from 'csdm/common/types/charts/player-charts-data';
 import { db } from 'csdm/node/database/database';
 import { applyMatchFilters, type MatchFilters } from '../match/apply-match-filters';
+import { toIsoDate } from 'csdm/node/database/to-iso-date';
 
 export async function fetchPlayerChartsData(steamId: string, filters: MatchFilters): Promise<PlayerChartsData[]> {
   let query = db
@@ -20,7 +21,7 @@ export async function fetchPlayerChartsData(steamId: string, filters: MatchFilte
     ])
     .innerJoin('matches', 'matches.checksum', 'players.match_checksum')
     .innerJoin('demos', 'demos.checksum', 'matches.checksum')
-    .select(sql<string>`to_char(demos.date, 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')`.as('matchDate'))
+    .select((eb) => toIsoDate(eb.ref('demos.date')).as('matchDate'))
     .leftJoin('clutches', function (qb) {
       return qb
         .onRef('clutches.match_checksum', '=', 'players.match_checksum')

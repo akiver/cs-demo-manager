@@ -4,6 +4,7 @@ import { TeamLetter } from 'csdm/common/types/counter-strike';
 import type { LastMatch } from 'csdm/common/types/last-match';
 import { applyMatchFilters } from '../match/apply-match-filters';
 import type { TeamFilters } from './team-filters';
+import { toIsoDate } from 'csdm/node/database/to-iso-date';
 
 export async function fetchTeamLastMatches({ name, ...filters }: TeamFilters): Promise<LastMatch[]> {
   let query = db
@@ -25,7 +26,7 @@ export async function fetchTeamLastMatches({ name, ...filters }: TeamFilters): P
       'matches.checksum',
       'demos.game',
       'demos.map_name as mapName',
-      sql<string>`to_char(demos.date, 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')`.as('date'),
+      (eb) => toIsoDate(eb.ref('demos.date')).as('date'),
       'teamA.name as teamAName',
       'teamB.name as teamBName',
       'teamA.score as teamAScore',

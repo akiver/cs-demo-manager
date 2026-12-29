@@ -59,7 +59,6 @@ export function MatchDate({ date }: { date: string }) {
         hour: undefined,
         minute: undefined,
         second: undefined,
-        timeZone: 'UTC',
       })}
     </p>
   );

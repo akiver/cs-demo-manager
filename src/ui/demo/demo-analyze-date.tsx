@@ -20,7 +20,6 @@ export function DemoAnalyzeDate({ date }: Props) {
         day: 'numeric',
         hour: 'numeric',
         minute: 'numeric',
-        timeZone: 'UTC',
       })}
     />
   );

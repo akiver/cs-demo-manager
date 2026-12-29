@@ -3,6 +3,7 @@ import { db } from 'csdm/node/database/database';
 import type { TeamsTableFilter } from './teams-table-filter';
 import type { TeamTable } from 'csdm/common/types/team-table';
 import { isDemoInPeriod } from 'csdm/node/database/match/is-demo-in-period';
+import { toIsoDate } from 'csdm/node/database/to-iso-date';
 
 export async function fetchTeamsTable(filter: TeamsTableFilter): Promise<TeamTable[]> {
   const { count, sum, avg, max } = db.fn;
@@ -26,7 +27,7 @@ export async function fetchTeamsTable(filter: TeamsTableFilter): Promise<TeamTab
       avg<number>('average_damage_per_round').as('averageDamagePerRound'),
     ])
     .innerJoin('demos', 'demos.checksum', 'teams.match_checksum')
-    .select([max(sql<string>`to_char(demos.date, 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')`).as('lastMatchDate')])
+    .select((eb) => max(toIsoDate(eb.ref('demos.date'))).as('lastMatchDate'))
     .leftJoin('players', (join) => {
       return join
         .onRef('players.match_checksum', '=', 'teams.match_checksum')

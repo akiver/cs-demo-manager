@@ -10,13 +10,12 @@ export function MatchDate({ date }: Props) {
   const formatDate = useFormatDate();
 
   return (
-    <Tooltip content={formatDate(date, { timeZone: 'UTC' })}>
+    <Tooltip content={formatDate(date)}>
       <p>
         {formatDate(date, {
           hour: undefined,
           minute: undefined,
           second: undefined,
-          timeZone: 'UTC',
         })}
       </p>
     </Tooltip>

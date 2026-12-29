@@ -1,8 +1,8 @@
-import { sql } from 'kysely';
 import { TeamLetter } from 'csdm/common/types/counter-strike';
 import type { LastMatch } from 'csdm/common/types/last-match';
 import { db } from 'csdm/node/database/database';
 import { applyMatchFilters, type MatchFilters } from '../match/apply-match-filters';
+import { toIsoDate } from 'csdm/node/database/to-iso-date';
 
 export async function fetchPlayerLastMatches(steamId: string, filters: MatchFilters): Promise<LastMatch[]> {
   let query = db
@@ -22,7 +22,7 @@ export async function fetchPlayerLastMatches(steamId: string, filters: MatchFilt
       'matches.checksum',
       'demos.game',
       'demos.map_name as mapName',
-      sql<string>`to_char(demos.date, 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')`.as('date'),
+      (eb) => toIsoDate(eb.ref('demos.date')).as('date'),
       'players.team_name as focusTeamName',
       'teamA.name as teamAName',
       'teamB.name as teamBName',
