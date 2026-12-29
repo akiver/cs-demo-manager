@@ -15,6 +15,7 @@ export function useFetchTeam() {
     useTeamProfileSettings();
 
   return async (filters?: Partial<TeamFilters>) => {
+    const requestId = window.crypto.randomUUID();
     try {
       const payload: TeamFilters = {
         name: teamName,
@@ -28,7 +29,7 @@ export function useFetchTeam() {
         maxRounds,
         ...filters,
       };
-      dispatch(fetchTeamStart());
+      dispatch(fetchTeamStart({ requestId }));
       await updateSettings({
         demoSources: filters?.demoSources ?? demoSources,
         games: filters?.games ?? games,
@@ -44,9 +45,9 @@ export function useFetchTeam() {
         name: RendererClientMessageName.FetchTeam,
         payload,
       });
-      dispatch(fetchTeamSuccess(team));
+      dispatch(fetchTeamSuccess({ requestId, team }));
     } catch (error) {
-      dispatch(fetchTeamError({ errorCode: error as ErrorCode }));
+      dispatch(fetchTeamError({ requestId, errorCode: error as ErrorCode }));
     }
   };
 }

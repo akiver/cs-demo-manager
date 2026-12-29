@@ -27,6 +27,7 @@ type HeatmapState = {
 
 type TeamState = {
   status: Status;
+  lastRequestId: string | undefined;
   errorCode: ErrorCode;
   team: TeamProfile | undefined;
   selectedMatchChecksums: string[];
@@ -36,6 +37,7 @@ type TeamState = {
 const initialState: TeamState = {
   team: undefined,
   status: Status.Idle,
+  lastRequestId: undefined,
   errorCode: ErrorCode.UnknownError,
   selectedMatchChecksums: [],
   heatmap: {
@@ -52,24 +54,35 @@ const initialState: TeamState = {
 
 export const teamReducer = createReducer(initialState, (builder) => {
   builder
-    .addCase(fetchTeamStart, (state) => {
+    .addCase(fetchTeamStart, (state, action) => {
       state.status = Status.Loading;
+      state.lastRequestId = action.payload.requestId;
     })
     .addCase(fetchTeamSuccess, (state, action) => {
+      const { requestId, team } = action.payload;
+      if (requestId !== state.lastRequestId) {
+        return;
+      }
+
       state.status = Status.Success;
-      state.team = action.payload;
-      if (action.payload.mapsStats.length > 0) {
-        const firstDefuseMap = action.payload.mapsStats.find((map) => isDefuseMapFromName(map.mapName));
+      state.team = team;
+      if (team.mapsStats.length > 0) {
+        const firstDefuseMap = team.mapsStats.find((map) => isDefuseMapFromName(map.mapName));
         if (firstDefuseMap) {
           state.heatmap.mapName = firstDefuseMap.mapName;
         } else {
-          state.heatmap.mapName = action.payload.mapsStats[0].mapName;
+          state.heatmap.mapName = team.mapsStats[0].mapName;
         }
       }
     })
     .addCase(fetchTeamError, (state, action) => {
+      const { requestId, errorCode } = action.payload;
+      if (requestId !== state.lastRequestId) {
+        return;
+      }
+
       state.status = Status.Error;
-      state.errorCode = action.payload.errorCode;
+      state.errorCode = errorCode;
     })
     .addCase(deleteMatchesSuccess, (state, action) => {
       if (state.team) {

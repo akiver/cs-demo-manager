@@ -27,6 +27,7 @@ export function useFetchPlayer() {
   } = usePlayerProfileSettings();
 
   return async (filters?: Partial<PlayerProfileSettings>) => {
+    const requestId = window.crypto.randomUUID();
     try {
       const payload: FetchPlayerPayload = {
         steamId,
@@ -42,7 +43,7 @@ export function useFetchPlayer() {
         comparisonPeriod,
         ...filters,
       };
-      dispatch(fetchPlayerStart());
+      dispatch(fetchPlayerStart({ requestId }));
       await updateSettings({
         demoSources: filters?.demoSources ?? demoSources,
         games: filters?.games ?? games,
@@ -60,9 +61,9 @@ export function useFetchPlayer() {
         name: RendererClientMessageName.FetchPlayerStats,
         payload,
       });
-      dispatch(fetchPlayerSuccess(player));
+      dispatch(fetchPlayerSuccess({ requestId, player }));
     } catch (error) {
-      dispatch(fetchPlayerError({ errorCode: error as ErrorCode }));
+      dispatch(fetchPlayerError({ requestId, errorCode: error as ErrorCode }));
     }
   };
 }

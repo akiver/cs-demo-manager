@@ -31,6 +31,7 @@ type HeatmapState = {
 
 type PlayerState = {
   status: Status;
+  lastRequestId: string | undefined;
   errorCode: ErrorCode;
   player: PlayerProfile | undefined;
   selectedMatchChecksums: string[];
@@ -40,6 +41,7 @@ type PlayerState = {
 const initialState: PlayerState = {
   player: undefined,
   status: Status.Idle,
+  lastRequestId: undefined,
   errorCode: ErrorCode.UnknownError,
   selectedMatchChecksums: [],
   heatmap: {
@@ -55,24 +57,35 @@ const initialState: PlayerState = {
 
 export const playerReducer = createReducer(initialState, (builder) => {
   builder
-    .addCase(fetchPlayerStart, (state) => {
+    .addCase(fetchPlayerStart, (state, action) => {
       state.status = Status.Loading;
+      state.lastRequestId = action.payload.requestId;
     })
     .addCase(fetchPlayerSuccess, (state, action) => {
+      const { requestId, player } = action.payload;
+      if (requestId !== state.lastRequestId) {
+        return;
+      }
+
       state.status = Status.Success;
-      state.player = action.payload;
-      if (action.payload.mapsStats.length > 0) {
-        const firstDefuseMap = action.payload.mapsStats.find((map) => isDefuseMapFromName(map.mapName));
+      state.player = player;
+      if (player.mapsStats.length > 0) {
+        const firstDefuseMap = player.mapsStats.find((map) => isDefuseMapFromName(map.mapName));
         if (firstDefuseMap) {
           state.heatmap.mapName = firstDefuseMap.mapName;
         } else {
-          state.heatmap.mapName = action.payload.mapsStats[0].mapName;
+          state.heatmap.mapName = player.mapsStats[0].mapName;
         }
       }
     })
     .addCase(fetchPlayerError, (state, action) => {
+      const { requestId, errorCode } = action.payload;
+      if (requestId !== state.lastRequestId) {
+        return;
+      }
+
       state.status = Status.Error;
-      state.errorCode = action.payload.errorCode;
+      state.errorCode = errorCode;
     })
     .addCase(deleteMatchesSuccess, (state, action) => {
       if (state.player) {
