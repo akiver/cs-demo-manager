@@ -7157,6 +7157,10 @@ msgid "Competitive rank"
 msgstr "Competitive rank"
 
 #: src/ui/player/overview/player-opening-duels-panel.tsx
+msgid "Percentage of the lost opening duels avenged by a teammate within 5 seconds"
+msgstr "Percentage of the lost opening duels avenged by a teammate within 5 seconds"
+
+#: src/ui/player/overview/player-opening-duels-panel.tsx
 msgctxt "Panel label"
 msgid "Traded"
 msgstr "Traded"

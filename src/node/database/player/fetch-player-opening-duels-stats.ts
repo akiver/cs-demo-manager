@@ -55,7 +55,9 @@ export async function fetchPlayerOpeningDuelsStats(
           'id',
           'weapon_name',
           sql<number>`CASE WHEN killer_steam_id = ${steamId} THEN 1 ELSE 0 END`.as('is_success'),
-          sql<number>`CASE WHEN is_trade_death = true THEN 1 ELSE 0 END`.as('is_traded'),
+          sql<number>`CASE WHEN victim_steam_id = ${steamId} AND is_trade_death = true THEN 1 ELSE 0 END`.as(
+            'is_traded',
+          ),
           sql<number>`CASE WHEN killer_steam_id = ${steamId} THEN killer_side ELSE victim_side END`.as('player_side'),
         ])
         .where(({ eb, or }) => {
@@ -80,7 +82,9 @@ export async function fetchPlayerOpeningDuelsStats(
     .select([
       'opening_duels.player_side',
       sql<number>`ROUND(SUM(is_success)::numeric / COUNT(*) * 100)`.as('success_percentage'),
-      sql<number>`ROUND(SUM(is_traded)::numeric / COUNT(*) * 100)`.as('trade_percentage'),
+      sql<number | null>`ROUND(SUM(is_traded)::numeric / NULLIF(COUNT(*) - SUM(is_success), 0) * 100)`.as(
+        'trade_percentage',
+      ),
     ])
     .leftJoin('weapon_stats', 'weapon_stats.player_side', 'opening_duels.player_side')
     .select([sql`MAX(CASE WHEN weapon_stats.rn = 1 THEN weapon_stats.weapon_name END)`.as('best_weapon')])
@@ -91,7 +95,9 @@ export async function fetchPlayerOpeningDuelsStats(
         .select([
           sql<number>`0`.as('player_side'),
           sql<number>`ROUND(SUM(is_success)::numeric / COUNT(*) * 100)`.as('success_percentage'),
-          sql<number>`ROUND(SUM(is_traded)::numeric / COUNT(*) * 100)`.as('trade_percentage'),
+          sql<number | null>`ROUND(SUM(is_traded)::numeric / NULLIF(COUNT(*) - SUM(is_success), 0) * 100)`.as(
+            'trade_percentage',
+          ),
           eb
             .selectFrom('opening_duels')
             .select('weapon_name')
