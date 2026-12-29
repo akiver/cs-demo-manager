@@ -3,11 +3,11 @@ import { Trans } from '@lingui/react/macro';
 import { DemoSource, Game } from 'csdm/common/types/counter-strike';
 import { CenteredContent } from 'csdm/ui/components/content';
 import { useCurrentMatch } from '../use-current-match';
-import { useFormatDate } from 'csdm/ui/hooks/use-format-date';
+import { useFormatDay } from 'csdm/ui/hooks/use-format-day';
 
 export function EmptyChatMessages() {
   const match = useCurrentMatch();
-  const formatDate = useFormatDate();
+  const formatDay = useFormatDay();
 
   const renderValveNotice = () => {
     if (match.game === Game.CSGO) {
@@ -21,11 +21,7 @@ export function EmptyChatMessages() {
       );
     }
 
-    const updateDate = formatDate('2024-05-29', {
-      hour: undefined,
-      minute: undefined,
-      second: undefined,
-    });
+    const updateDate = formatDay('2024-05-29');
 
     return (
       <p>

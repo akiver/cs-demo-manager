@@ -5,30 +5,24 @@ import { Select } from 'csdm/ui/components/inputs/select';
 import { SettingsEntry } from 'csdm/ui/settings/settings-entry';
 import { CS2PluginVersion as PluginVersion } from 'csdm/common/types/cs2-plugin-version';
 import { ExclamationTriangleIcon } from 'csdm/ui/icons/exclamation-triangle-icon';
-import { useFormatDate } from 'csdm/ui/hooks/use-format-date';
+import { useFormatDay } from 'csdm/ui/hooks/use-format-day';
 import { ExternalLink } from 'csdm/ui/components/external-link';
 import { usePlaybackSettings } from './use-playback-settings';
 
 export function Cs2PluginSelect() {
   const { cs2PluginVersion } = usePlaybackSettings();
   const { updateSettings } = usePlaybackSettings();
-  const formatDate = useFormatDate();
+  const formatDay = useFormatDay();
   const version = cs2PluginVersion ?? PluginVersion.latest;
 
-  const dateOptions: Intl.DateTimeFormatOptions = {
-    hour: undefined,
-    minute: undefined,
-    second: undefined,
-    timeZone: 'UTC',
-  };
-  const armoryUpdateDate = formatDate('2024-10-03', dateOptions);
-  const animationUpdateDate = formatDate('2025-07-28', dateOptions);
-  const update14095 = formatDate('2025-08-14', dateOptions);
-  const update14104 = formatDate('2025-09-17', dateOptions);
-  const update14112 = formatDate('2025-10-07', dateOptions);
-  const animgraph2UpdateDate = formatDate('2026-04-21', dateOptions);
-  const update14168 = formatDate('2026-07-09', dateOptions);
-  const update14196 = formatDate('2026-11-11', dateOptions);
+  const armoryUpdateDate = formatDay('2024-10-03');
+  const animationUpdateDate = formatDay('2025-07-28');
+  const update14095 = formatDay('2025-08-14');
+  const update14104 = formatDay('2025-09-17');
+  const update14112 = formatDay('2025-10-07');
+  const animgraph2UpdateDate = formatDay('2026-04-21');
+  const update14168 = formatDay('2026-07-09');
+  const update14196 = formatDay('2026-11-11');
 
   const options: SelectOption<PluginVersion>[] = Object.values(PluginVersion).map((version) => ({
     value: version,
