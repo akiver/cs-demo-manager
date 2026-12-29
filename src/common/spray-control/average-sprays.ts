@@ -2,9 +2,12 @@ import { Game, type WeaponName } from 'csdm/common/types/counter-strike';
 import { summarizeSprays, type Spray, type SprayPoint, type SpraysSummary } from './analyze-sprays';
 import { createSprayRecoilTracker, getSprayWeapon } from './spray-weapons';
 
-// With fewer sprays, the average says more about these sprays than about the player. The limit also applies to each
-// bullet, because a few long sprays would make the end of the line noisy.
+// With fewer sprays, the average says more about these sprays than about the player.
 const MIN_SPRAY_COUNT = 3;
+
+// The line of the player stops at the first bullet reached by a smaller share of the sprays, because a few long sprays
+// would make its end noisy.
+const MIN_BULLET_SPRAY_SHARE = 0.25;
 
 // Sprays below this many degrees of vertical recoil are ignored, because the first bullets have almost no recoil and
 // the aim movements of the player are much bigger than what the weapon needs.
@@ -69,6 +72,7 @@ function hasEnoughRecoil(spray: Spray) {
 
 // It uses the median because a few sprays where the player flicked to another target would drag a mean away.
 function getPlayerAverage(sprays: Spray[]): SprayPoint[] {
+  const minSprayCount = Math.max(MIN_SPRAY_COUNT, sprays.length * MIN_BULLET_SPRAY_SHARE);
   const points: SprayPoint[] = [];
   for (let index = 0; ; index++) {
     const xs: number[] = [];
@@ -81,7 +85,7 @@ function getPlayerAverage(sprays: Spray[]): SprayPoint[] {
       }
     }
 
-    if (xs.length < MIN_SPRAY_COUNT) {
+    if (xs.length < minSprayCount) {
       return points;
     }
 

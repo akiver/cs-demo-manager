@@ -85,6 +85,18 @@ describe('averageSprays', () => {
     expect(average.player[5]).toEqual({ x: 15, y: -15 });
   });
 
+  it('should stop the player line at the bullets that less than a quarter of the sprays reached', () => {
+    const [average] = averageSprays([
+      ...buildSprays(12, { bulletCount: 5, step: 1 }),
+      buildSpray({ bulletCount: 7, step: 1 }),
+      ...buildSprays(3, { bulletCount: 10, step: 1 }),
+    ]);
+
+    expect(average.sprayCount).toBe(16);
+    expect(average.player).toHaveLength(7);
+    expect(average.weapon).toHaveLength(10);
+  });
+
   it('should ignore sprays without enough recoil to tell how the player controls it', () => {
     // The recoil of a bullet is its index in degrees, 2 degrees need 3 bullets.
     const averages = averageSprays([
