@@ -6974,6 +6974,15 @@ msgid "Ideal"
 msgstr "Ideal"
 
 #: src/ui/player/aim/weapon-spray-card.tsx
+msgid "Not enough previous sprays to compare"
+msgstr "Not enough previous sprays to compare"
+
+#: src/ui/player/aim/weapon-spray-card.tsx
+msgctxt "Column header of the previous period"
+msgid "Previous"
+msgstr "Previous"
+
+#: src/ui/player/aim/weapon-spray-card.tsx
 msgid "Pull down"
 msgstr "Pull down"
 

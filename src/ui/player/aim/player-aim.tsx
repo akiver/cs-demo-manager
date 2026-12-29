@@ -8,7 +8,9 @@ import { Message } from 'csdm/ui/components/message';
 import { useWebSocketClient } from 'csdm/ui/hooks/use-web-socket-client';
 import { usePlayerProfileSettings } from 'csdm/ui/settings/use-player-profile-settings';
 import { getGameName } from 'csdm/ui/shared/get-game-name';
+import { ComparisonCaption } from '../comparison-caption';
 import { useCurrentPlayerSteamId } from '../use-current-player-steam-id';
+import { usePlayer } from '../use-player';
 import { WeaponSprayCard } from './weapon-spray-card';
 
 export function PlayerAim() {
@@ -18,26 +20,39 @@ export function PlayerAim() {
     usePlayerProfileSettings();
   const [status, setStatus] = useState<Status>(Status.Loading);
   const [averages, setAverages] = useState<WeaponAverageSpray[]>([]);
+  const [previousAverages, setPreviousAverages] = useState<WeaponAverageSpray[]>([]);
+  const { previousPeriod } = usePlayer();
+  const isCompared = previousPeriod?.player !== undefined;
 
   useEffect(() => {
+    const fetchPeriodSprays = (startDate: string | undefined, endDate: string | undefined) => {
+      return client.send({
+        name: RendererClientMessageName.FetchPlayerSprays,
+        payload: {
+          steamId,
+          demoSources,
+          games,
+          demoTypes,
+          ranking,
+          gameModes,
+          tagIds,
+          maxRounds,
+          startDate,
+          endDate,
+        },
+      });
+    };
+
     const fetchSprays = async () => {
       try {
-        const averages = await client.send({
-          name: RendererClientMessageName.FetchPlayerSprays,
-          payload: {
-            steamId,
-            demoSources,
-            games,
-            demoTypes,
-            ranking,
-            gameModes,
-            tagIds,
-            maxRounds,
-            startDate,
-            endDate,
-          },
-        });
+        const [averages, previousAverages] = await Promise.all([
+          fetchPeriodSprays(startDate, endDate),
+          previousPeriod?.player === undefined
+            ? []
+            : fetchPeriodSprays(previousPeriod.startDate, previousPeriod.endDate),
+        ]);
         setAverages(averages);
+        setPreviousAverages(previousAverages);
         setStatus(Status.Success);
       } catch (error) {
         setStatus(Status.Error);
@@ -45,7 +60,20 @@ export function PlayerAim() {
     };
 
     void fetchSprays();
-  }, [client, steamId, demoSources, games, demoTypes, ranking, gameModes, tagIds, maxRounds, startDate, endDate]);
+  }, [
+    client,
+    steamId,
+    demoSources,
+    games,
+    demoTypes,
+    ranking,
+    gameModes,
+    tagIds,
+    maxRounds,
+    startDate,
+    endDate,
+    previousPeriod,
+  ]);
 
   if (status === Status.Loading) {
     return <Message message={<Trans>Loading sprays…</Trans>} />;
@@ -64,6 +92,7 @@ export function PlayerAim() {
   return (
     <Content>
       <div className="flex flex-col gap-y-12">
+        <ComparisonCaption />
         {sprayGames.map((game) => (
           <div key={game} className="flex flex-col gap-y-8">
             {sprayGames.length > 1 && <h2 className="text-subtitle">{getGameName(game)}</h2>}
@@ -71,7 +100,14 @@ export function PlayerAim() {
               {averages
                 .filter((average) => average.game === game)
                 .map((average) => (
-                  <WeaponSprayCard key={average.weaponName} average={average} />
+                  <WeaponSprayCard
+                    key={average.weaponName}
+                    average={average}
+                    isCompared={isCompared}
+                    previousAverage={previousAverages.find(({ game, weaponName }) => {
+                      return game === average.game && weaponName === average.weaponName;
+                    })}
+                  />
                 ))}
             </div>
           </div>

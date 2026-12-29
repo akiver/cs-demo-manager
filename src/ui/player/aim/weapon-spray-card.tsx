@@ -7,6 +7,7 @@ import type { SprayPoint } from 'csdm/common/spray-control/analyze-sprays';
 import type { WeaponAverageSpray } from 'csdm/common/spray-control/average-sprays';
 import { roundNumberPercentage } from 'csdm/common/math/round-number-percentage';
 import { WEAPONS_ICONS } from 'csdm/ui/components/weapons-icons';
+import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 
 type ViewBox = {
   x: number;
@@ -153,25 +154,32 @@ function PullDown({ ratio }: PullDownProps) {
 type StatProps = {
   label: ReactNode;
   tooltip?: ReactNode;
+  previousValue?: ReactNode;
   children: ReactNode;
 };
 
-function Stat({ label, tooltip, children }: StatProps) {
+function Stat({ label, tooltip, previousValue, children }: StatProps) {
   return (
     <div className="flex items-center justify-between gap-x-8">
       <div className="text-caption">
         {tooltip === undefined ? <p>{label}</p> : <TermTooltip content={tooltip}>{label}</TermTooltip>}
       </div>
-      <p className="selectable">{children}</p>
+      <div className="flex items-baseline gap-x-8">
+        {previousValue !== undefined && <p className="selectable text-caption text-gray-700">{previousValue}</p>}
+        <p className="min-w-40 selectable text-end">{children}</p>
+      </div>
     </div>
   );
 }
 
 type Props = {
   average: WeaponAverageSpray;
+  isCompared?: boolean;
+  previousAverage?: WeaponAverageSpray;
 };
 
-export function WeaponSprayCard({ average }: Props) {
+export function WeaponSprayCard({ average, isCompared = false, previousAverage }: Props) {
+  const formatNumber = useFormatNumber();
   const viewBox = getViewBox(average);
   const radius = viewBox.width * 0.01;
   const WeaponIcon = WEAPONS_ICONS[average.weaponName];
@@ -237,7 +245,25 @@ export function WeaponSprayCard({ average }: Props) {
         </LegendItem>
       </div>
       <div className="flex flex-col gap-y-4">
-        <Stat label={<Trans>Sprays</Trans>}>{average.sprayCount}</Stat>
+        {isCompared && (
+          <div className="flex justify-end gap-x-8 text-caption text-gray-700">
+            {previousAverage === undefined ? (
+              <p>
+                <Trans>Not enough previous sprays to compare</Trans>
+              </p>
+            ) : (
+              <>
+                <p>
+                  <Trans context="Column header of the previous period">Previous</Trans>
+                </p>
+                <div className="min-w-40" />
+              </>
+            )}
+          </div>
+        )}
+        <Stat label={<Trans>Sprays</Trans>} previousValue={previousAverage && formatNumber(previousAverage.sprayCount)}>
+          {formatNumber(average.sprayCount)}
+        </Stat>
         <Stat
           label={<Trans>Pull down</Trans>}
           tooltip={
@@ -253,6 +279,7 @@ export function WeaponSprayCard({ average }: Props) {
               </p>
             </>
           }
+          previousValue={previousAverage && `${roundNumberPercentage(previousAverage.pullDownRatio)}%`}
         >
           <PullDown ratio={average.pullDownRatio} />
         </Stat>
@@ -268,6 +295,7 @@ export function WeaponSprayCard({ average }: Props) {
               </p>
             </>
           }
+          previousValue={previousAverage && `${roundNumberPercentage(previousAverage.verticalControl)}%`}
         >
           {roundNumberPercentage(average.verticalControl)}%
         </Stat>
