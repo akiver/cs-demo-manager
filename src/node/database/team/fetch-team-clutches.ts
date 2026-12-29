@@ -7,11 +7,15 @@ import { applyMatchFilters } from '../match/apply-match-filters';
 export async function fetchTeamClutches({ name, ...filters }: TeamFilters): Promise<Clutch[]> {
   let query = db
     .selectFrom('clutches')
-    .selectAll()
+    .selectAll('clutches')
     .innerJoin('matches', 'matches.checksum', 'clutches.match_checksum')
     .innerJoin('demos', 'demos.checksum', 'matches.checksum')
-    .innerJoin('teams', 'teams.match_checksum', 'clutches.match_checksum')
-    .where('teams.name', '=', name);
+    .innerJoin('players', (join) => {
+      return join
+        .onRef('players.match_checksum', '=', 'clutches.match_checksum')
+        .onRef('players.steam_id', '=', 'clutches.clutcher_steam_id');
+    })
+    .where('players.team_name', '=', name);
 
   query = applyMatchFilters(query, filters);
 
