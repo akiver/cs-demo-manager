@@ -3,14 +3,14 @@ import { Trans } from '@lingui/react/macro';
 import { Panel, PanelBigValue, PanelTitle, type PanelComparisonProps } from 'csdm/ui/components/panel';
 import { roundNumber } from 'csdm/common/math/round-number';
 import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
-import { usePlayer } from '../use-player';
 
 type Props = {
-  comparison: PanelComparisonProps | undefined;
+  averageUtilityDamagePerRound: number;
+  utilityDamage: number;
+  comparison?: PanelComparisonProps;
 };
 
-export function PlayerUtilityDamagePanel({ comparison }: Props) {
-  const { averageUtilityDamagePerRound, utilityDamage } = usePlayer();
+export function UtilityDamagePanel({ averageUtilityDamagePerRound, utilityDamage, comparison }: Props) {
   const formatNumber = useFormatNumber();
   const totalDamage = formatNumber(utilityDamage);
 

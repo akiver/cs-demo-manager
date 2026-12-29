@@ -23,7 +23,7 @@ import { AverageKillsPerRoundPanel } from 'csdm/ui/components/panels/average-kil
 import { AverageDeathsPerRoundPanel } from 'csdm/ui/components/panels/average-deaths-per-round-panel';
 import { PlayerClutches } from 'csdm/ui/player/overview/player-clutches';
 import { PlayerCommentInput } from './player-comment-input';
-import { PlayerUtilityDamagePanel } from './player-utility-damage-panel';
+import { UtilityDamagePanel } from 'csdm/ui/components/panels/utility-damage-panel';
 import { PlayerUtilitiesPanel } from './player-utilities-panel';
 import { PlayerOpeningDuelsStats } from './player-opening-duels-panel';
 import { PlayerWeaponInspections } from './player-weapon-inspections';
@@ -43,6 +43,8 @@ export function PlayerOverview() {
     averageKillsPerRound,
     averageDeathsPerRound,
     averageDamagePerRound,
+    averageUtilityDamagePerRound,
+    utilityDamage,
     roundCount,
     roundCountAsCt,
     roundCountAsT,
@@ -81,7 +83,11 @@ export function PlayerOverview() {
               averageDamagePerRound={averageDamagePerRound}
               comparison={comparisons.averageDamagePerRound}
             />
-            <PlayerUtilityDamagePanel comparison={comparisons.averageUtilityDamagePerRound} />
+            <UtilityDamagePanel
+              averageUtilityDamagePerRound={averageUtilityDamagePerRound}
+              utilityDamage={utilityDamage}
+              comparison={comparisons.averageUtilityDamagePerRound}
+            />
             <HeadshotPanel
               headshotPercentage={headshotPercentage}
               headshotCount={headshotCount}

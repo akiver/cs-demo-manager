@@ -1,5 +1,7 @@
 import React from 'react';
+import { Trans } from '@lingui/react/macro';
 import { Content } from 'csdm/ui/components/content';
+import { Section } from 'csdm/ui/components/section';
 import { TeamWinRatePanel } from 'csdm/ui/team/overview/team-win-rate-panel';
 import { KillsPanel } from 'csdm/ui/components/panels/kills-panel';
 import { useTeam } from '../use-team';
@@ -11,7 +13,7 @@ import { RoundsPanel } from 'csdm/ui/components/panels/rounds-panel';
 import { KillDeathRatioPanel } from 'csdm/ui/components/panels/kill-death-ratio-panel';
 import { AverageKillsPerRoundPanel } from 'csdm/ui/components/panels/average-kills-per-round-panel';
 import { AverageDeathsPerRoundPanel } from 'csdm/ui/components/panels/average-deaths-per-round-panel';
-import { HltvRatingPanel } from 'csdm/ui/components/panels/hltv-rating-panel';
+import { UtilityDamagePanel } from 'csdm/ui/components/panels/utility-damage-panel';
 import { TeamLastMatches } from './team-last-matches';
 import { TeamClutches } from './team-clutches';
 import { TeamMultiKillsPanel } from './team-multi-kills-panel';
@@ -26,13 +28,14 @@ export function TeamOverview() {
     wallbangKillCount,
     collateralKillCount,
     kast,
-    hltvRating,
     hltvRating2,
     headshotCount,
     headshotPercentage,
     averageKillsPerRound,
     averageDeathsPerRound,
     averageDamagePerRound,
+    averageUtilityDamagePerRound,
+    utilityDamage,
     roundCount,
     roundCountAsCt,
     roundCountAsT,
@@ -40,41 +43,44 @@ export function TeamOverview() {
 
   return (
     <Content>
-      <div className="flex flex-col gap-y-12">
-        <div className="flex flex-wrap gap-8">
-          <TeamWinRatePanel />
-          <div className="flex flex-col gap-y-8">
-            <HltvRatingPanel hltvRating={hltvRating} />
-            <HltvRating2Panel hltvRating2={hltvRating2} />
-          </div>
-          <div className="flex flex-col gap-y-8">
-            <KastPanel kast={kast} />
-          </div>
-          <div className="flex flex-col gap-y-8">
+      <div className="@container flex flex-col gap-y-16">
+        <Section title={<Trans context="Stats group">Performance</Trans>}>
+          <div className="grid grid-cols-2 gap-8 @[900px]:grid-cols-4">
             <KillDeathRatioPanel
               killDeathRatio={killDeathRatio}
               killCount={killCount}
               deathCount={deathCount}
               assistCount={assistCount}
             />
-            <AverageDamagesPerRoundPanel averageDamagePerRound={averageDamagePerRound} />
-          </div>
-          <div className="flex flex-col gap-y-8">
             <AverageKillsPerRoundPanel averageKillsPerRound={averageKillsPerRound} />
             <AverageDeathsPerRoundPanel averageDeathsPerRound={averageDeathsPerRound} />
+            <HeadshotPanel headshotPercentage={headshotPercentage} headshotCount={headshotCount} />
+            <HltvRating2Panel hltvRating2={hltvRating2} />
+            <KastPanel kast={kast} />
+            <AverageDamagesPerRoundPanel averageDamagePerRound={averageDamagePerRound} />
+            <UtilityDamagePanel
+              averageUtilityDamagePerRound={averageUtilityDamagePerRound}
+              utilityDamage={utilityDamage}
+            />
           </div>
-          <HeadshotPanel headshotPercentage={headshotPercentage} headshotCount={headshotCount} />
-          <KillsPanel collateralKillCount={collateralKillCount} wallbangKillCount={wallbangKillCount} />
-          <RoundsPanel roundCount={roundCount} roundCountAsCt={roundCountAsCt} roundCountAsT={roundCountAsT} />
-          <TeamMultiKillsPanel />
-          <TeamObjectivesPanel />
-        </div>
-        <div>
-          <TeamClutches />
-        </div>
-        <div>
-          <TeamLastMatches />
-        </div>
+        </Section>
+        <Section title={<Trans context="Stats group">Matches</Trans>}>
+          <div className="flex flex-wrap gap-8">
+            <TeamWinRatePanel />
+            <RoundsPanel roundCount={roundCount} roundCountAsCt={roundCountAsCt} roundCountAsT={roundCountAsT} />
+            <div className="grid min-w-0 flex-1 basis-[500px]">
+              <TeamLastMatches />
+            </div>
+          </div>
+        </Section>
+        <Section title={<Trans context="Stats group">Kills and objectives</Trans>}>
+          <div className="flex flex-wrap gap-8 *:grow">
+            <TeamMultiKillsPanel />
+            <KillsPanel collateralKillCount={collateralKillCount} wallbangKillCount={wallbangKillCount} />
+            <TeamObjectivesPanel />
+          </div>
+        </Section>
+        <TeamClutches />
       </div>
     </Content>
   );

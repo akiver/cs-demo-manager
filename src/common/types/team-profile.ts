@@ -12,6 +12,7 @@ export type TeamProfile = {
   averageDamagePerRound: number;
   averageDeathsPerRound: number;
   averageKillsPerRound: number;
+  averageUtilityDamagePerRound: number;
   bombDefusedCount: number;
   bombPlantedCount: number;
   deathCount: number;
@@ -21,7 +22,6 @@ export type TeamProfile = {
   headshotPercentage: number;
   hostageRescuedCount: number;
   kast: number;
-  hltvRating: number;
   hltvRating2: number;
   killCount: number;
   collateralKillCount: number;
@@ -36,6 +36,7 @@ export type TeamProfile = {
   threeKillCount: number;
   tiedMatchCount: number;
   twoKillCount: number;
+  utilityDamage: number;
   wonMatchCount: number;
   clutches: Clutch[];
   mapsStats: MapStats[];

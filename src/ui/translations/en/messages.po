@@ -2405,11 +2405,6 @@ msgctxt "Panel title"
 msgid "HLTV 2.0"
 msgstr "HLTV 2.0"
 
-#: src/ui/components/panels/hltv-rating-panel.tsx
-msgctxt "Panel title"
-msgid "HLTV 1.0"
-msgstr "HLTV 1.0"
-
 #: src/ui/components/panels/kast-panel.tsx
 msgid "Percentage of rounds in which the player got a kill, an assist, survived or was traded"
 msgstr "Percentage of rounds in which the player got a kill, an assist, survived or was traded"
@@ -2537,6 +2532,20 @@ msgstr "Avg time to kill"
 #: src/ui/components/panels/time-to-damage-panels.tsx
 msgid "Average time between the moment the player saw an enemy and the moment they killed them."
 msgstr "Average time between the moment the player saw an enemy and the moment they killed them."
+
+#: src/ui/components/panels/utility-damage-panel.tsx
+msgid "Average damage done to enemies with grenades per round"
+msgstr "Average damage done to enemies with grenades per round"
+
+#: src/ui/components/panels/utility-damage-panel.tsx
+msgctxt "Panel title"
+msgid "Utility damage per round"
+msgstr "Utility damage per round"
+
+#: src/ui/components/panels/utility-damage-panel.tsx
+msgctxt "Panel label"
+msgid "{totalDamage} total"
+msgstr "{totalDamage} total"
 
 #: src/ui/components/panels/weapon-inspections-panel.tsx
 msgctxt "Panel title"
@@ -7158,11 +7167,13 @@ msgid "Best weapon"
 msgstr "Best weapon"
 
 #: src/ui/player/overview/player-overview.tsx
+#: src/ui/team/overview/team-overview.tsx
 msgctxt "Stats group"
 msgid "Performance"
 msgstr "Performance"
 
 #: src/ui/player/overview/player-overview.tsx
+#: src/ui/team/overview/team-overview.tsx
 msgctxt "Stats group"
 msgid "Matches"
 msgstr "Matches"
@@ -7231,20 +7242,6 @@ msgstr "On average, how many smokes are thrown by the player in a single match. 
 msgctxt "Panel label"
 msgid "Avg smokes thrown"
 msgstr "Avg smokes thrown"
-
-#: src/ui/player/overview/player-utility-damage-panel.tsx
-msgid "Average damage done to enemies with grenades per round"
-msgstr "Average damage done to enemies with grenades per round"
-
-#: src/ui/player/overview/player-utility-damage-panel.tsx
-msgctxt "Panel title"
-msgid "Utility damage per round"
-msgstr "Utility damage per round"
-
-#: src/ui/player/overview/player-utility-damage-panel.tsx
-msgctxt "Panel label"
-msgid "{totalDamage} total"
-msgstr "{totalDamage} total"
 
 #: src/ui/player/overview/use-player-comparisons.tsx
 msgctxt "Panel label"
@@ -9149,6 +9146,11 @@ msgstr "Round outcomes by economy type"
 #: src/ui/team/load-team-error.tsx
 msgid "This team is not in any analyzed demos."
 msgstr "This team is not in any analyzed demos."
+
+#: src/ui/team/overview/team-overview.tsx
+msgctxt "Stats group"
+msgid "Kills and objectives"
+msgstr "Kills and objectives"
 
 #: src/ui/team/performance/bombs/team-bomb-plant-chart.tsx
 msgctxt "Chart tooltip"
