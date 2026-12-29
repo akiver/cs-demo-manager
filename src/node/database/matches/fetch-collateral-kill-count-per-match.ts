@@ -25,7 +25,7 @@ export async function fetchCollateralKillCountPerMatch(checksums?: string[]): Pr
   const rows: CollateralKillCountRow[] = await subQuery
     .selectFrom('collateral_kills')
     .select(['checksum', count<number>('checksum').as('collateralKillCount')])
-    .groupBy(['tick', 'checksum'])
+    .groupBy('checksum')
     .execute();
 
   const collateralKillCountPerMatch: CollateralKillPerMatch = {};

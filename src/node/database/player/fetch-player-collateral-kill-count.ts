@@ -12,7 +12,7 @@ export async function fetchPlayerCollateralKillCount(steamId: string, filters?: 
       .innerJoin('demos', 'demos.checksum', 'matches.checksum')
       .where('killer_steam_id', '=', steamId)
       .where('weapon_type', 'not in', [WeaponType.Equipment, WeaponType.Grenade, WeaponType.Unknown, WeaponType.World])
-      .groupBy(['tick', 'killer_steam_id'])
+      .groupBy(['match_checksum', 'tick', 'killer_steam_id'])
       .having(count<number>('tick'), '>', 1);
 
     if (filters) {
@@ -25,7 +25,6 @@ export async function fetchPlayerCollateralKillCount(steamId: string, filters?: 
   const result = await subQuery
     .selectFrom('collateral_kills')
     .select([count<number>('killer_steam_id').as('collateralKillCount')])
-    .groupBy(['killer_steam_id', 'tick'])
     .executeTakeFirst();
 
   return result?.collateralKillCount ?? 0;
