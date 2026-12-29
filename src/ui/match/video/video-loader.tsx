@@ -5,6 +5,7 @@ import { usePathExists } from '../../hooks/use-path-exists';
 import { MatchVideo } from './video';
 import { UpdateDemoLocation } from './update-demo-location';
 import { RendererClientMessageName } from 'csdm/server/messages/renderer-client-message-name';
+import { LoadingMessage } from 'csdm/ui/components/loading-message';
 import { Message } from 'csdm/ui/components/message';
 import { initializeVideoSuccess } from './video-actions';
 import { useWebSocketClient } from 'csdm/ui/hooks/use-web-socket-client';
@@ -63,7 +64,7 @@ export function VideoLoader() {
   }
 
   if (!isReady) {
-    return <Message message={<Trans>Loading video generator…</Trans>} />;
+    return <LoadingMessage message={<Trans>Loading video generator…</Trans>} />;
   }
 
   if (!demoExists) {

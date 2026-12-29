@@ -4,7 +4,7 @@ import type { MatchPlayer } from 'csdm/common/types/match-player';
 import { TeamScore } from 'csdm/ui/components/match/team-score';
 import type { TableInstance } from 'csdm/ui/components/table/table-types';
 import { Table } from 'csdm/ui/components/table/table';
-import { Message } from 'csdm/ui/components/message';
+import { LoadingMessage } from 'csdm/ui/components/loading-message';
 
 type Props = {
   teamName: string;
@@ -22,7 +22,7 @@ export function Scoreboard({ table, teamName, score, scoreOppositeTeam }: Props)
           <Table<MatchPlayer> table={table} />
         </div>
       ) : (
-        <Message message={<Trans>Loading…</Trans>} />
+        <LoadingMessage message={<Trans>Loading…</Trans>} />
       )}
     </>
   );

@@ -4,6 +4,7 @@ import { Trans } from '@lingui/react/macro';
 import { useDispatch } from 'csdm/ui/store/use-dispatch';
 import { useSelector } from 'csdm/ui/store/use-selector';
 import { Status } from 'csdm/common/types/status';
+import { LoadingMessage } from 'csdm/ui/components/loading-message';
 import { Message } from 'csdm/ui/components/message';
 import { fetchMatchError, fetchMatchStart, fetchMatchSuccess } from 'csdm/ui/match/match-actions';
 import { RendererClientMessageName } from 'csdm/server/messages/renderer-client-message-name';
@@ -54,7 +55,7 @@ export function MatchLoader() {
   }
 
   if (status === Status.Loading) {
-    return <Message message={<Trans>Fetching match…</Trans>} />;
+    return <LoadingMessage message={<Trans>Fetching match…</Trans>} />;
   }
 
   if (status === Status.Error) {

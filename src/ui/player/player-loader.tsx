@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Outlet } from 'react-router';
 import { Trans } from '@lingui/react/macro';
 import { Status } from 'csdm/common/types/status';
-import { Message } from 'csdm/ui/components/message';
+import { LoadingMessage } from 'csdm/ui/components/loading-message';
 import { usePlayerState } from './use-player-state';
 import { useFetchPlayer } from './use-fetch-player';
 import { LoadPlayerError } from './load-player-error';
@@ -20,7 +20,7 @@ export function PlayerLoader() {
   });
 
   if (status === Status.Idle || status === Status.Loading) {
-    return <Message message={<Trans>Loading player…</Trans>} />;
+    return <LoadingMessage message={<Trans>Loading player…</Trans>} />;
   }
 
   if (status === Status.Error) {

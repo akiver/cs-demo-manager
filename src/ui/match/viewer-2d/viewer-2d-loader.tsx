@@ -4,6 +4,7 @@ import { Status } from 'csdm/common/types/status';
 import { Viewer2D } from './viewer-2d';
 import { UnsupportedMap } from '../../components/unsupported-map';
 import { RendererClientMessageName } from 'csdm/server/messages/renderer-client-message-name';
+import { LoadingMessage } from 'csdm/ui/components/loading-message';
 import { Message } from 'csdm/ui/components/message';
 import type { Kill } from 'csdm/common/types/kill';
 import type { PlayerTimeline } from 'csdm/common/types/player-timeline';
@@ -265,7 +266,7 @@ export function Viewer2DLoader() {
   }, [state.audio]);
 
   if (state.status === Status.Loading) {
-    return <Message message={<Trans>Loading round number {roundNumber}…</Trans>} />;
+    return <LoadingMessage message={<Trans>Loading round number {roundNumber}…</Trans>} />;
   }
 
   if (state.status === Status.Error) {

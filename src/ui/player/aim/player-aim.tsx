@@ -4,6 +4,7 @@ import { Status } from 'csdm/common/types/status';
 import type { WeaponAverageSpray } from 'csdm/common/spray-control/average-sprays';
 import { RendererClientMessageName } from 'csdm/server/messages/renderer-client-message-name';
 import { Content } from 'csdm/ui/components/content';
+import { LoadingMessage } from 'csdm/ui/components/loading-message';
 import { Message } from 'csdm/ui/components/message';
 import { useWebSocketClient } from 'csdm/ui/hooks/use-web-socket-client';
 import { usePlayerProfileSettings } from 'csdm/ui/settings/use-player-profile-settings';
@@ -79,7 +80,7 @@ export function PlayerAim() {
   ]);
 
   if (status === Status.Loading) {
-    return <Message message={<Trans>Loading sprays…</Trans>} />;
+    return <LoadingMessage message={<Trans>Loading sprays…</Trans>} />;
   }
 
   if (status === Status.Error) {

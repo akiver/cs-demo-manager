@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Trans } from '@lingui/react/macro';
 import { Status } from 'csdm/common/types/status';
+import { LoadingMessage } from 'csdm/ui/components/loading-message';
 import { Message } from 'csdm/ui/components/message';
 import { DownloadsFolderRequired } from '../downloads-folder-required';
 import { useDownloadFolderPath } from '../../settings/downloads/use-download-folder-path';
@@ -33,7 +34,7 @@ export function FiveEPlayLastMatchesLoader() {
   }
 
   if (status === Status.Loading) {
-    return <Message message={<Trans>Fetching last matches…</Trans>} />;
+    return <LoadingMessage message={<Trans>Fetching last matches…</Trans>} />;
   }
 
   if (status === Status.Error) {

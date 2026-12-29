@@ -121,6 +121,8 @@
   --transition-duration-850: 850ms;
 
   --animate-grow-height: grow-height 0.3s ease-in;
+  /* Waits a bit before showing a loading message, so that it doesn't flash on pages that load quickly. */
+  --animate-delayed-fade-in: fade-in 0.15s ease-out 0.3s backwards;
 
   --z-index-menu-item: 10;
   --z-index-select: 10;
@@ -131,6 +133,15 @@
     }
     100% {
       max-height: 100%;
+    }
+  }
+
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
     }
   }
 }

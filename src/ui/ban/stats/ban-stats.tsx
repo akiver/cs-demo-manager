@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Plural, Trans } from '@lingui/react/macro';
+import { LoadingMessage } from 'csdm/ui/components/loading-message';
 import { Message } from 'csdm/ui/components/message';
 import { Status } from 'csdm/common/types/status';
 import { RendererClientMessageName } from 'csdm/server/messages/renderer-client-message-name';
@@ -83,7 +84,7 @@ export function BanStats() {
   }, [client, ignoreBanBeforeFirstSeen]);
 
   if (status === Status.Loading) {
-    return <Message message={<Trans>Loading ban stats…</Trans>} />;
+    return <LoadingMessage message={<Trans>Loading ban stats…</Trans>} />;
   }
 
   if (status === Status.Error) {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
-import { Message } from 'csdm/ui/components/message';
+import { LoadingMessage } from 'csdm/ui/components/loading-message';
 import { LoadDemosStep, type LoadDemosProgress } from 'csdm/common/types/load-demos-progress';
 
 type Props = {
@@ -12,7 +12,7 @@ export function LoadingDemosMessage({ progress }: Props) {
 
   if (step === LoadDemosStep.ScanningArchives && total > 0) {
     return (
-      <Message
+      <LoadingMessage
         message={
           <Trans>
             Scanning archive {current} of {total}…
@@ -24,7 +24,7 @@ export function LoadingDemosMessage({ progress }: Props) {
 
   if (step === LoadDemosStep.ExtractingArchives && total > 0) {
     return (
-      <Message
+      <LoadingMessage
         message={
           <Trans>
             Extracting demo {current} of {total} from archives…
@@ -35,11 +35,11 @@ export function LoadingDemosMessage({ progress }: Props) {
   }
 
   if (current === 0 || total === 0) {
-    return <Message message={<Trans>Loading demos…</Trans>} />;
+    return <LoadingMessage message={<Trans>Loading demos…</Trans>} />;
   }
 
   return (
-    <Message
+    <LoadingMessage
       message={
         <Trans>
           Loading {current} of {total} demos…

@@ -4,6 +4,7 @@ import { Trans } from '@lingui/react/macro';
 import { useDispatch } from 'csdm/ui/store/use-dispatch';
 import { Demo } from 'csdm/ui/demo/demo';
 import { Status } from 'csdm/common/types/status';
+import { LoadingMessage } from 'csdm/ui/components/loading-message';
 import { Message } from 'csdm/ui/components/message';
 import { RendererClientMessageName } from 'csdm/server/messages/renderer-client-message-name';
 import { ErrorCode } from 'csdm/common/error-code';
@@ -53,7 +54,7 @@ export function DemoLoader() {
   }, [client, dispatch, demoPath, isCurrentDemo]);
 
   if (status === Status.Loading) {
-    return <Message message={<Trans>Loading demo…</Trans>} />;
+    return <LoadingMessage message={<Trans>Loading demo…</Trans>} />;
   }
 
   if (status === Status.Error) {

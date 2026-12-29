@@ -2,6 +2,7 @@ import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import { useSearchState } from './use-search-state';
 import { Status } from 'csdm/common/types/status';
+import { LoadingMessage } from 'csdm/ui/components/loading-message';
 import { Message } from 'csdm/ui/components/message';
 import { SearchEvent } from 'csdm/common/types/search/search-event';
 import { MultiKillsResults } from './results/multi-kills-results';
@@ -30,7 +31,7 @@ export function SearchResults() {
   }
 
   if (status === Status.Loading) {
-    return <Message message={<Trans>Searching…</Trans>} />;
+    return <LoadingMessage message={<Trans>Searching…</Trans>} />;
   }
 
   if (status === Status.Error) {

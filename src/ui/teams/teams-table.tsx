@@ -1,5 +1,6 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
+import { LoadingMessage } from 'csdm/ui/components/loading-message';
 import { Message } from 'csdm/ui/components/message';
 import { Table } from 'csdm/ui/components/table/table';
 import { Status } from 'csdm/common/types/status';
@@ -14,7 +15,7 @@ export function TeamsTable() {
   const table = useTeamsTable();
 
   if (status === Status.Loading || !table.isReady()) {
-    return <Message message={<Trans>Loading teams…</Trans>} />;
+    return <LoadingMessage message={<Trans>Loading teams…</Trans>} />;
   }
 
   if (status === Status.Error) {

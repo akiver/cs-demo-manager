@@ -1,7 +1,7 @@
 import React from 'react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Status } from 'csdm/common/types/status';
-import { Message } from 'csdm/ui/components/message';
+import { LoadingMessage } from 'csdm/ui/components/loading-message';
 import { FetchMatchesConfirmation } from 'csdm/ui/downloads/valve/fetch-matches-confirmation';
 import { useMatches } from './use-matches';
 import { useStatus } from './use-status';
@@ -39,7 +39,7 @@ export function LastMatchesLoader() {
   }
 
   if (status === Status.Loading) {
-    return <Message message={<Trans>Fetching last matches…</Trans>} />;
+    return <LoadingMessage message={<Trans>Fetching last matches…</Trans>} />;
   }
 
   if (status === Status.Error) {

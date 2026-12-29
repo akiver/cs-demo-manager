@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Outlet } from 'react-router';
 import { Trans } from '@lingui/react/macro';
 import { Status } from 'csdm/common/types/status';
-import { Message } from 'csdm/ui/components/message';
+import { LoadingMessage } from 'csdm/ui/components/loading-message';
 import { useTeamState } from './use-team-state';
 import { useFetchTeam } from './use-fetch-team';
 import { LoadTeamError } from './load-team-error';
@@ -20,7 +20,7 @@ export function TeamLoader() {
   });
 
   if (status === Status.Idle || status === Status.Loading) {
-    return <Message message={<Trans>Loading team…</Trans>} />;
+    return <LoadingMessage message={<Trans>Loading team…</Trans>} />;
   }
 
   if (status === Status.Error) {
