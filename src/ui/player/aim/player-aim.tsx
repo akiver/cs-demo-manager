@@ -13,6 +13,9 @@ import { useCurrentPlayerSteamId } from '../use-current-player-steam-id';
 import { usePlayer } from '../use-player';
 import { WeaponSprayCard } from './weapon-spray-card';
 
+// With fewer sprays, the pull down changes so much by chance that its color could be the wrong one.
+const MIN_SPRAY_COUNT_FOR_COLOR = 20;
+
 export function PlayerAim() {
   const client = useWebSocketClient();
   const steamId = useCurrentPlayerSteamId();
@@ -103,6 +106,7 @@ export function PlayerAim() {
                   <WeaponSprayCard
                     key={average.weaponName}
                     average={average}
+                    isPullDownNeutral={average.sprayCount < MIN_SPRAY_COUNT_FOR_COLOR}
                     isCompared={isCompared}
                     previousAverage={previousAverages.find(({ game, weaponName }) => {
                       return game === average.game && weaponName === average.weaponName;

@@ -136,16 +136,19 @@ function LegendItem({ line, children }: { line: Line; children: ReactNode }) {
 
 type PullDownProps = {
   ratio: number;
+  isNeutral: boolean;
 };
 
-function PullDown({ ratio }: PullDownProps) {
+function PullDown({ ratio, isNeutral }: PullDownProps) {
   const deviation = Math.abs(ratio - 1);
   const isGood = deviation <= PULL_DOWN_GOOD_TOLERANCE;
   const isOff = !isGood && deviation <= PULL_DOWN_OFF_TOLERANCE;
   const isBad = !isGood && !isOff;
 
   return (
-    <span className={clsx(isGood && 'text-green-700', isOff && 'text-orange-700', isBad && 'text-red-600')}>
+    <span
+      className={clsx(!isNeutral && [isGood && 'text-green-700', isOff && 'text-orange-700', isBad && 'text-red-600'])}
+    >
       {roundNumberPercentage(ratio)}%
     </span>
   );
@@ -174,11 +177,12 @@ function Stat({ label, tooltip, previousValue, children }: StatProps) {
 
 type Props = {
   average: WeaponAverageSpray;
+  isPullDownNeutral?: boolean;
   isCompared?: boolean;
   previousAverage?: WeaponAverageSpray;
 };
 
-export function WeaponSprayCard({ average, isCompared = false, previousAverage }: Props) {
+export function WeaponSprayCard({ average, isPullDownNeutral = false, isCompared = false, previousAverage }: Props) {
   const formatNumber = useFormatNumber();
   const viewBox = getViewBox(average);
   const radius = viewBox.width * 0.01;
@@ -281,7 +285,7 @@ export function WeaponSprayCard({ average, isCompared = false, previousAverage }
           }
           previousValue={previousAverage && `${roundNumberPercentage(previousAverage.pullDownRatio)}%`}
         >
-          <PullDown ratio={average.pullDownRatio} />
+          <PullDown ratio={average.pullDownRatio} isNeutral={isPullDownNeutral} />
         </Stat>
         <Stat
           label={<Trans>Recoil controlled</Trans>}
