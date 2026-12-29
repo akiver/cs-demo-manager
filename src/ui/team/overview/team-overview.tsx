@@ -14,6 +14,7 @@ import { KillDeathRatioPanel } from 'csdm/ui/components/panels/kill-death-ratio-
 import { AverageKillsPerRoundPanel } from 'csdm/ui/components/panels/average-kills-per-round-panel';
 import { AverageDeathsPerRoundPanel } from 'csdm/ui/components/panels/average-deaths-per-round-panel';
 import { UtilityDamagePanel } from 'csdm/ui/components/panels/utility-damage-panel';
+import { OpeningDuelsPanel } from 'csdm/ui/components/panels/opening-duels-panel';
 import { TeamLastMatches } from './team-last-matches';
 import { TeamClutches } from './team-clutches';
 import { TeamMultiKillsPanel } from './team-multi-kills-panel';
@@ -36,6 +37,7 @@ export function TeamOverview() {
     averageDamagePerRound,
     averageUtilityDamagePerRound,
     utilityDamage,
+    openingDuelsStats,
     roundCount,
     roundCountAsCt,
     roundCountAsT,
@@ -75,6 +77,7 @@ export function TeamOverview() {
         </Section>
         <Section title={<Trans context="Stats group">Kills and objectives</Trans>}>
           <div className="flex flex-wrap gap-8 *:grow">
+            <OpeningDuelsPanel stats={openingDuelsStats} />
             <TeamMultiKillsPanel />
             <KillsPanel collateralKillCount={collateralKillCount} wallbangKillCount={wallbangKillCount} />
             <TeamObjectivesPanel />

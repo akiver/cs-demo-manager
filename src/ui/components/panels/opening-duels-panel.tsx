@@ -1,16 +1,19 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import { Panel, PanelRow, PanelTitle, PanelValue } from 'csdm/ui/components/panel';
-import { usePlayer } from '../use-player';
 import { WEAPONS_ICONS } from 'csdm/ui/components/weapons-icons';
 import { TermTooltip } from 'csdm/ui/components/term-tooltip';
 import { Tooltip } from 'csdm/ui/components/tooltip';
 import { WeaponName } from 'csdm/common/types/counter-strike';
+import type { OpeningDuelsStats } from 'csdm/common/types/opening-duels-stats';
 import { EMPTY_VALUE } from 'csdm/ui/shared/empty-value';
 
-export function PlayerOpeningDuelsStats() {
-  const player = usePlayer();
-  const { successPercentage, tradePercentage, bestWeapon } = player.openingDuelsStats;
+type Props = {
+  stats: OpeningDuelsStats;
+};
+
+export function OpeningDuelsPanel({ stats }: Props) {
+  const { successPercentage, tradePercentage, bestWeapon } = stats;
   const WeaponIcon = WEAPONS_ICONS[bestWeapon];
 
   return (

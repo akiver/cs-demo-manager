@@ -2491,6 +2491,32 @@ msgctxt "Panel label"
 msgid "Hostage rescued"
 msgstr "Hostage rescued"
 
+#: src/ui/components/panels/opening-duels-panel.tsx
+#: src/ui/match/players/player-stats-panels.tsx
+msgctxt "Panel title"
+msgid "Opening duels"
+msgstr "Opening duels"
+
+#: src/ui/components/panels/opening-duels-panel.tsx
+#: src/ui/match/players/player-stats-panels.tsx
+msgctxt "Panel label"
+msgid "Win rate"
+msgstr "Win rate"
+
+#: src/ui/components/panels/opening-duels-panel.tsx
+msgid "Percentage of the lost opening duels avenged by a teammate within 5 seconds"
+msgstr "Percentage of the lost opening duels avenged by a teammate within 5 seconds"
+
+#: src/ui/components/panels/opening-duels-panel.tsx
+msgctxt "Panel label"
+msgid "Traded"
+msgstr "Traded"
+
+#: src/ui/components/panels/opening-duels-panel.tsx
+msgctxt "Panel label"
+msgid "Best weapon"
+msgstr "Best weapon"
+
 #: src/ui/components/panels/rounds-panel.tsx
 msgctxt "Panel label"
 msgid "Total"
@@ -5096,12 +5122,6 @@ msgid "Press Shift+← or Shift+→ to select the previous or next round."
 msgstr "Press Shift+← or Shift+→ to select the previous or next round."
 
 #: src/ui/match/players/player-stats-panels.tsx
-#: src/ui/player/overview/player-opening-duels-panel.tsx
-msgctxt "Panel title"
-msgid "Opening duels"
-msgstr "Opening duels"
-
-#: src/ui/match/players/player-stats-panels.tsx
 msgctxt "Panel label"
 msgid "First kills"
 msgstr "First kills"
@@ -5110,12 +5130,6 @@ msgstr "First kills"
 msgctxt "Panel label"
 msgid "First deaths"
 msgstr "First deaths"
-
-#: src/ui/match/players/player-stats-panels.tsx
-#: src/ui/player/overview/player-opening-duels-panel.tsx
-msgctxt "Panel label"
-msgid "Win rate"
-msgstr "Win rate"
 
 #: src/ui/match/players/player-stats-panels.tsx
 msgctxt "Panel title"
@@ -7155,20 +7169,6 @@ msgstr "Premier rank"
 msgctxt "Panel label"
 msgid "Competitive rank"
 msgstr "Competitive rank"
-
-#: src/ui/player/overview/player-opening-duels-panel.tsx
-msgid "Percentage of the lost opening duels avenged by a teammate within 5 seconds"
-msgstr "Percentage of the lost opening duels avenged by a teammate within 5 seconds"
-
-#: src/ui/player/overview/player-opening-duels-panel.tsx
-msgctxt "Panel label"
-msgid "Traded"
-msgstr "Traded"
-
-#: src/ui/player/overview/player-opening-duels-panel.tsx
-msgctxt "Panel label"
-msgid "Best weapon"
-msgstr "Best weapon"
 
 #: src/ui/player/overview/player-overview.tsx
 #: src/ui/team/overview/team-overview.tsx

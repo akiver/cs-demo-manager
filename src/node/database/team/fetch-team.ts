@@ -15,6 +15,7 @@ import { fetchTeamEconomyStats } from './fetch-team-economy-stats';
 import { applyMatchFilters } from '../match/apply-match-filters';
 import { fetchTeamMatchSideStats } from './fetch-team-match-side-stats';
 import { fetchTeamBombsStats } from './fetch-team-bombs-stats';
+import { fetchOpeningDuelsStats } from '../opening-duels/fetch-opening-duels-stats';
 
 function buildQuery({ name, ...filters }: TeamFilters) {
   const { count, avg, sum } = db.fn;
@@ -78,6 +79,7 @@ function buildQuery({ name, ...filters }: TeamFilters) {
 }
 
 export async function fetchTeam(filters: TeamFilters): Promise<TeamProfile> {
+  const { name, ...matchFilters } = filters;
   const query = buildQuery(filters);
   const row = await query.executeTakeFirst();
 
@@ -96,6 +98,7 @@ export async function fetchTeam(filters: TeamFilters): Promise<TeamProfile> {
     economyStats,
     sideStats,
     bombsStats,
+    openingDuelsStats,
   ] = await Promise.all([
     fetchTeamMatchCountStats(filters),
     fetchTeamLastMatches(filters),
@@ -110,6 +113,7 @@ export async function fetchTeam(filters: TeamFilters): Promise<TeamProfile> {
     fetchTeamEconomyStats(filters),
     fetchTeamMatchSideStats(filters),
     fetchTeamBombsStats(filters),
+    fetchOpeningDuelsStats('team_name', name, matchFilters),
   ]);
   const team: TeamProfile = {
     ...row,
@@ -125,6 +129,7 @@ export async function fetchTeam(filters: TeamFilters): Promise<TeamProfile> {
     economyStats,
     sideStats,
     bombsStats,
+    openingDuelsStats,
   };
 
   return team;

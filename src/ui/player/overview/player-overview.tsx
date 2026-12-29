@@ -25,7 +25,7 @@ import { PlayerClutches } from 'csdm/ui/player/overview/player-clutches';
 import { PlayerCommentInput } from './player-comment-input';
 import { UtilityDamagePanel } from 'csdm/ui/components/panels/utility-damage-panel';
 import { PlayerUtilitiesPanel } from './player-utilities-panel';
-import { PlayerOpeningDuelsStats } from './player-opening-duels-panel';
+import { OpeningDuelsPanel } from 'csdm/ui/components/panels/opening-duels-panel';
 import { PlayerWeaponInspections } from './player-weapon-inspections';
 
 export function PlayerOverview() {
@@ -45,6 +45,7 @@ export function PlayerOverview() {
     averageDamagePerRound,
     averageUtilityDamagePerRound,
     utilityDamage,
+    openingDuelsStats,
     roundCount,
     roundCountAsCt,
     roundCountAsT,
@@ -109,7 +110,7 @@ export function PlayerOverview() {
         <div className="flex flex-wrap gap-x-24 gap-y-16 *:grow">
           <Section title={<Trans context="Stats group">Kills and duels</Trans>}>
             <div className="flex grow flex-wrap gap-8 *:grow">
-              <PlayerOpeningDuelsStats />
+              <OpeningDuelsPanel stats={openingDuelsStats} />
               <PlayerMultiKillsPanel />
               <div className="flex flex-col gap-y-8 *:grow">
                 <KillsPanel collateralKillCount={collateralKillCount} wallbangKillCount={wallbangKillCount} />

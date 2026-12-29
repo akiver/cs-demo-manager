@@ -1,7 +1,7 @@
 import type { CompetitiveRank, PremierRank } from './counter-strike';
 import type { EconomyBan } from 'csdm/node/steam-web-api/steam-constants';
 import type { PlayerUtilityStats } from 'csdm/node/database/players/fetch-players-utility-stats';
-import type { PlayerOpeningDuelsStats } from 'csdm/node/database/player/fetch-player-opening-duels-stats';
+import type { OpeningDuelsStats } from './opening-duels-stats';
 
 export type Player = {
   steamId: string;
@@ -62,5 +62,5 @@ export type Player = {
   averageTimeToDamage: number | null;
   averageTimeToKill: number | null;
   deathWhileInspectingWeaponCount: number;
-  openingDuelsStats: PlayerOpeningDuelsStats;
+  openingDuelsStats: OpeningDuelsStats;
 } & PlayerUtilityStats;

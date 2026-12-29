@@ -2,6 +2,7 @@ import type { MatchTable } from 'csdm/common/types/match-table';
 import type { Clutch } from './clutch';
 import type { LastMatch } from './last-match';
 import type { MapStats } from './map-stats';
+import type { OpeningDuelsStats } from './opening-duels-stats';
 import type { TeamEconomyStats } from './team-economy-stats';
 import type { TeamMatchSideStats } from './team-match-side-stats';
 import type { TeamBombsStats } from './team-bombs-stats';
@@ -40,6 +41,7 @@ export type TeamProfile = {
   wonMatchCount: number;
   clutches: Clutch[];
   mapsStats: MapStats[];
+  openingDuelsStats: OpeningDuelsStats;
   lastMatches: LastMatch[];
   matches: MatchTable[];
   economyStats: TeamEconomyStats;

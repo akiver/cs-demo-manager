@@ -7,7 +7,7 @@ import { fetchLastPlayerData } from './fetch-last-player-data';
 import { applyMatchFilters, type MatchFilters } from '../match/apply-match-filters';
 import { fetchPlayerCollateralKillCount } from './fetch-player-collateral-kill-count';
 import { fetchPlayerUtilityStats } from './fetch-player-utility-stats';
-import { fetchPlayerOpeningDuelsStats } from './fetch-player-opening-duels-stats';
+import { fetchOpeningDuelsStats } from '../opening-duels/fetch-opening-duels-stats';
 import { EconomyBan } from 'csdm/node/steam-web-api/steam-constants';
 import type { Player } from 'csdm/common/types/player';
 import { fetchPlayersAverageTimesToDamage } from '../players/fetch-players-average-times-to-damage';
@@ -135,7 +135,7 @@ export async function fetchPlayer(steamId: string, filters?: MatchFilters): Prom
     fetchPlayerRoundCountStats(steamId, filters),
     fetchPlayerCollateralKillCount(steamId, filters),
     fetchPlayerUtilityStats(steamId, filters),
-    fetchPlayerOpeningDuelsStats(steamId, filters),
+    fetchOpeningDuelsStats('steam_id', steamId, filters),
     fetchPlayersAverageTimesToDamage({ steamIds: [steamId], filters }),
   ]);
 
@@ -154,7 +154,7 @@ export async function fetchPlayer(steamId: string, filters?: MatchFilters): Prom
     hasPrivateProfile: playerRow.hasPrivateProfile ?? false,
     isCommunityBanned: playerRow.isCommunityBanned ?? false,
     lastBanDate: playerRow.lastBanDate?.toISOString() ?? null,
-    openingDuelsStats: openingDuelsStats.all,
+    openingDuelsStats,
     inspectWeaponCount: playerRow.inspectWeaponCount ?? 0,
     deathWhileInspectingWeaponCount: playerRow.deathWhileInspectingWeaponCount ?? 0,
     averageTimeToDamage: averageTimesToDamage.get(steamId)?.averageTimeToDamage ?? null,

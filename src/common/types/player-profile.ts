@@ -9,7 +9,7 @@ import type { LastMatch } from './last-match';
 import type { MapStats } from './map-stats';
 import type { Player } from './player';
 import type { PlayerUtilityStats } from 'csdm/node/database/players/fetch-players-utility-stats';
-import type { PlayerOpeningDuelsStats } from 'csdm/node/database/player/fetch-player-opening-duels-stats';
+import type { OpeningDuelsStats } from './opening-duels-stats';
 
 export type PlayerPreviousPeriod = Period & {
   player: Player | undefined; // undefined when the player has no matches in the period.
@@ -18,7 +18,7 @@ export type PlayerPreviousPeriod = Period & {
 
 export type PlayerProfile = Player &
   PlayerUtilityStats & {
-    openingDuelsStats: PlayerOpeningDuelsStats;
+    openingDuelsStats: OpeningDuelsStats;
     clutches: Clutch[];
     enemyCountPerRank: Record<Rank, number>;
     competitiveRankHistory: CompetitiveRankHistory[];
