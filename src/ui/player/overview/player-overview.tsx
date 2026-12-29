@@ -11,7 +11,7 @@ import { VacPanel } from './vac-panel';
 import { KillsPanel } from 'csdm/ui/components/panels/kills-panel';
 import { usePlayer } from '../use-player';
 import { usePlayerComparisons } from './use-player-comparisons';
-import { ComparisonCaption } from './comparison-caption';
+import { ComparisonCaption } from '../comparison-caption';
 import { KastPanel } from 'csdm/ui/components/panels/kast-panel';
 import { AverageTimeToDamagePanel, AverageTimeToKillPanel } from 'csdm/ui/components/panels/time-to-damage-panels';
 import { HltvRating2Panel } from 'csdm/ui/components/panels/hltv-rating-2-panel';

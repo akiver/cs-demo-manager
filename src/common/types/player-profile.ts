@@ -13,6 +13,7 @@ import type { PlayerOpeningDuelsStats } from 'csdm/node/database/player/fetch-pl
 
 export type PlayerPreviousPeriod = Period & {
   player: Player | undefined; // undefined when the player has no matches in the period.
+  mapsStats: MapStats[];
 };
 
 export type PlayerProfile = Player &

@@ -4,6 +4,7 @@ import type { PlayerPreviousPeriod } from 'csdm/common/types/player-profile';
 import { PlayerNotFound } from 'csdm/node/errors/player-not-found';
 import type { MatchFilters } from '../match/apply-match-filters';
 import { fetchPlayer } from './fetch-player';
+import { fetchPlayerMapsStats } from './fetch-player-maps-stats';
 
 export async function fetchPlayerPreviousPeriod(
   steamId: string,
@@ -18,13 +19,17 @@ export async function fetchPlayerPreviousPeriod(
   const period = comparisonPeriod ?? getPreviousPeriod({ startDate, endDate });
 
   try {
-    const player = await fetchPlayer(steamId, { ...filters, ...period });
+    const periodFilters = { ...filters, ...period };
+    const [player, mapsStats] = await Promise.all([
+      fetchPlayer(steamId, periodFilters),
+      fetchPlayerMapsStats(steamId, periodFilters),
+    ]);
 
-    return { ...period, player };
+    return { ...period, player, mapsStats };
   } catch (error) {
     // The player has no matches in the period.
     if (error instanceof PlayerNotFound) {
-      return { ...period, player: undefined };
+      return { ...period, player: undefined, mapsStats: [] };
     }
 
     throw error;

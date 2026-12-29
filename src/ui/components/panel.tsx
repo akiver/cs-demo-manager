@@ -72,7 +72,7 @@ function ComparisonBar({ value, reference, best, tooltip }: ComparisonBarProps) 
   );
 }
 
-function Delta({ text, trend }: PanelDeltaProps) {
+export function PanelDelta({ text, trend }: PanelDeltaProps) {
   return (
     <p
       className={clsx(
@@ -94,7 +94,7 @@ function Comparison({ label, bar, delta }: PanelComparisonProps) {
       {bar !== undefined && bar !== 'placeholder' && <ComparisonBar {...bar} />}
       <div className="flex flex-wrap items-baseline justify-between gap-x-8">
         <p className="selectable text-caption text-gray-700">{label}</p>
-        {delta !== undefined && <Delta {...delta} />}
+        {delta !== undefined && <PanelDelta {...delta} />}
       </div>
     </div>
   );
@@ -125,14 +125,20 @@ export function PanelBigValue({ children, caption, comparison }: PanelBigValuePr
 
 type PanelStatRowProps = {
   title: ReactNode;
-  value: number;
+  value: number | string;
+  delta?: PanelDeltaProps;
 };
 
-export function PanelStatRow({ title, value }: PanelStatRowProps) {
+export function PanelStatRow({ title, value, delta }: PanelStatRowProps) {
   return (
     <PanelRow>
       <p>{title}</p>
-      <PanelValue>{value}</PanelValue>
+      <div className="flex items-baseline gap-x-8">
+        {delta !== undefined && <PanelDelta {...delta} />}
+        <div className="min-w-40 text-end">
+          <PanelValue>{value}</PanelValue>
+        </div>
+      </div>
     </PanelRow>
   );
 }

@@ -1703,6 +1703,14 @@ msgid "See round"
 msgstr "See round"
 
 #: src/ui/components/maps-stats.tsx
+msgid "{matchCount, plural, =0 {No previous matches} one {# previous match} other {# previous matches}}"
+msgstr "{matchCount, plural, =0 {No previous matches} one {# previous match} other {# previous matches}}"
+
+#: src/ui/components/maps-stats.tsx
+msgid "Not enough matches to compare"
+msgstr "Not enough matches to compare"
+
+#: src/ui/components/maps-stats.tsx
 msgctxt "Panel title"
 msgid "Matches"
 msgstr "Matches"
@@ -7082,6 +7090,14 @@ msgctxt "Input label"
 msgid "X Axis"
 msgstr "X Axis"
 
+#: src/ui/player/comparison-caption.tsx
+msgid "No matches to compare with in {period}"
+msgstr "No matches to compare with in {period}"
+
+#: src/ui/player/comparison-caption.tsx
+msgid "Compared with {period} ({matchCount, plural, one {# match} other {# matches}})"
+msgstr "Compared with {period} ({matchCount, plural, one {# match} other {# matches}})"
+
 #: src/ui/player/comparison-period-filter.tsx
 msgid "Compare with"
 msgstr "Compare with"
@@ -7106,14 +7122,6 @@ msgstr "This player is not in any analyzed demos."
 #: src/ui/player/match-day-button.tsx
 msgid "{day}, with matches"
 msgstr "{day}, with matches"
-
-#: src/ui/player/overview/comparison-caption.tsx
-msgid "No matches to compare with in {period}"
-msgstr "No matches to compare with in {period}"
-
-#: src/ui/player/overview/comparison-caption.tsx
-msgid "Compared with {period} ({matchCount, plural, one {# match} other {# matches}})"
-msgstr "Compared with {period} ({matchCount, plural, one {# match} other {# matches}})"
 
 #: src/ui/player/overview/matchmaking-panel.tsx
 msgctxt "Panel title"

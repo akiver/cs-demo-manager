@@ -1,6 +1,6 @@
 import React from 'react';
 import { Plural, Trans } from '@lingui/react/macro';
-import { usePlayer } from '../use-player';
+import { usePlayer } from './use-player';
 import { useFormatPeriod } from 'csdm/ui/hooks/use-format-period';
 
 export function ComparisonCaption() {
