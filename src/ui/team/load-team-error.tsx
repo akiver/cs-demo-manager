@@ -10,12 +10,12 @@ type Props = {
 };
 
 export function LoadTeamError({ errorCode }: Props) {
-  const { hasActiveFilter } = useActiveTeamFilters();
+  const { hasActiveFilter, hasActivePeriodFilter } = useActiveTeamFilters();
 
   let errorMessage: ReactNode;
   switch (errorCode) {
     case ErrorCode.TeamNotFound: {
-      if (hasActiveFilter) {
+      if (hasActiveFilter || hasActivePeriodFilter) {
         errorMessage = <Trans>No data was found with active filters.</Trans>;
         break;
       }

@@ -4,8 +4,8 @@ import { getPreviousPeriod } from 'csdm/common/date/get-previous-period';
 import type { Period } from 'csdm/common/types/period';
 import { FilterGroup } from 'csdm/ui/components/dropdown-filter/filter-group';
 import { FilterValue } from 'csdm/ui/components/dropdown-filter/filter-value';
-import { PeriodCalendar } from './period-calendar';
-import { PeriodSummary } from './period-summary';
+import { PeriodCalendar } from 'csdm/ui/components/dropdown-filter/period-calendar';
+import { PeriodSummary } from 'csdm/ui/components/dropdown-filter/period-summary';
 
 type Props = {
   selectedPeriod: Period | undefined;

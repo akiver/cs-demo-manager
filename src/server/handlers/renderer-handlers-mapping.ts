@@ -178,6 +178,7 @@ import type { TeamsTableFilter } from 'csdm/node/database/teams/teams-table-filt
 import type { TeamTable } from 'csdm/common/types/team-table';
 import { fetchTeamsTableHandler } from './renderer-process/team/fetch-teams-table-handler';
 import { fetchTeamHandler } from './renderer-process/team/fetch-team-handler';
+import { fetchTeamMatchDatesHandler } from './renderer-process/team/fetch-team-match-dates-handler';
 import type { TeamFilters } from 'csdm/node/database/team/team-filters';
 import type { TeamProfile } from 'csdm/common/types/team-profile';
 import { fetchTeamHeatmapPointsHandler } from './renderer-process/team/fetch-team-heatmap-points-handler';
@@ -265,6 +266,7 @@ export interface RendererMessageHandlers {
   [RendererClientMessageName.FetchPlayersTable]: Handler<PlayersTableFilter, PlayerTable[]>;
   [RendererClientMessageName.FetchTeamsTable]: Handler<TeamsTableFilter, TeamTable[]>;
   [RendererClientMessageName.FetchTeam]: Handler<TeamFilters, TeamProfile>;
+  [RendererClientMessageName.FetchTeamMatchDates]: Handler<TeamFilters, string[]>;
   [RendererClientMessageName.AddDemosToAnalyses]: Handler<Demo[]>;
   [RendererClientMessageName.RemoveDemosFromAnalyses]: Handler<string[]>;
   [RendererClientMessageName.GenerateMatchPositions]: Handler<GenerateMatchPositionsPayload>;
@@ -398,6 +400,7 @@ export const rendererHandlers: RendererMessageHandlers = {
   [RendererClientMessageName.FetchPlayersTable]: fetchPlayersHandler,
   [RendererClientMessageName.FetchTeamsTable]: fetchTeamsTableHandler,
   [RendererClientMessageName.FetchTeam]: fetchTeamHandler,
+  [RendererClientMessageName.FetchTeamMatchDates]: fetchTeamMatchDatesHandler,
   [RendererClientMessageName.AddDemosToAnalyses]: addDemosToAnalysesHandler,
   [RendererClientMessageName.RemoveDemosFromAnalyses]: removeDemosFromAnalysesHandler,
   [RendererClientMessageName.GenerateMatchPositions]: generateMatchPositionsHandler,

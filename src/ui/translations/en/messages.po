@@ -1264,6 +1264,10 @@ msgctxt "Game modes filter label"
 msgid "Modes"
 msgstr "Modes"
 
+#: src/ui/components/dropdown-filter/match-day-button.tsx
+msgid "{day}, with matches"
+msgstr "{day}, with matches"
+
 #: src/ui/components/dropdown-filter/match-length-filter.tsx
 msgctxt "Match length"
 msgid "MR 8"
@@ -1284,8 +1288,12 @@ msgctxt "Match length filter label"
 msgid "Length"
 msgstr "Length"
 
+#: src/ui/components/dropdown-filter/period-calendar-filter.tsx
+msgid "Period"
+msgstr "Period"
+
 #: src/ui/components/dropdown-filter/period-filter.tsx
-#: src/ui/player/period-summary.tsx
+#: src/ui/components/dropdown-filter/period-summary.tsx
 msgctxt "Period filter preset"
 msgid "All time"
 msgstr "All time"
@@ -1324,6 +1332,11 @@ msgstr "Last 2 years"
 msgctxt "Period filter preset"
 msgid "Last 5 years"
 msgstr "Last 5 years"
+
+#: src/ui/components/dropdown-filter/period-summary.tsx
+#: src/ui/matches/table/match-count.tsx
+msgid "{matchCount, plural, one {# match} other {# matches}}"
+msgstr "{matchCount, plural, one {# match} other {# matches}}"
 
 #: src/ui/components/dropdown-filter/ranking-select.tsx
 msgctxt "Option label for ranking filter"
@@ -6936,11 +6949,6 @@ msgctxt "Context menu"
 msgid "Update team names"
 msgstr "Update team names"
 
-#: src/ui/matches/table/match-count.tsx
-#: src/ui/player/period-summary.tsx
-msgid "{matchCount, plural, one {# match} other {# matches}}"
-msgstr "{matchCount, plural, one {# match} other {# matches}}"
-
 #: src/ui/matches/table/match-with-cheater-indicator.tsx
 msgid "{matchWithCheaterCount, plural, one {# match with a cheater} other {# matches with a cheater}}"
 msgstr "{matchWithCheaterCount, plural, one {# match with a cheater} other {# matches with a cheater}}"
@@ -7151,10 +7159,6 @@ msgstr "No data was found with active filters."
 msgid "This player is not in any analyzed demos."
 msgstr "This player is not in any analyzed demos."
 
-#: src/ui/player/match-day-button.tsx
-msgid "{day}, with matches"
-msgstr "{day}, with matches"
-
 #: src/ui/player/overview/matchmaking-panel.tsx
 msgctxt "Panel title"
 msgid "Matchmaking"
@@ -7311,10 +7315,6 @@ msgstr "You can pin a player from scoreboards or the players list."
 #: src/ui/player/player-loader.tsx
 msgid "Loading player…"
 msgstr "Loading player…"
-
-#: src/ui/player/player-period-dropdown.tsx
-msgid "Period"
-msgstr "Period"
 
 #: src/ui/player/player-period-dropdown.tsx
 msgid "vs previous period"

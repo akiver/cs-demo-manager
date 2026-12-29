@@ -20,11 +20,11 @@ export function useActiveTeamFilters() {
     hasActiveGameModesFilter ||
     hasActiveDemoTypesFilter ||
     hasActiveTagsFilter ||
-    hasActiveGameLengthFilter ||
-    hasActivePeriodFilter;
+    hasActiveGameLengthFilter;
 
   return {
     hasActiveFilter,
+    hasActivePeriodFilter,
     hasActiveSourcesFilter,
     hasActiveGamesFilter,
     hasActiveDemoTypesFilter,

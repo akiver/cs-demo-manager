@@ -30,6 +30,7 @@ export const RendererClientMessageName = {
   FetchPlayerMatchDates: 'fetch-player-match-dates',
   FetchTeamsTable: 'fetch-teams-table',
   FetchTeam: 'fetch-team',
+  FetchTeamMatchDates: 'fetch-team-match-dates',
   FetchTeamHeatmapPoints: 'fetch-team-heatmap-points',
   FetchPlayerHeatmapPoints: 'fetch-player-heatmap-points',
   FetchPlayerSprays: 'fetch-player-sprays',
