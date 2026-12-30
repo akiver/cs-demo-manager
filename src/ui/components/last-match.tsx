@@ -4,6 +4,8 @@ import { Link } from 'react-router';
 import type { LastMatch as Match } from 'csdm/common/types/last-match';
 import { buildMatchPath } from 'csdm/ui/routes-paths';
 import { useFormatDate } from 'csdm/ui/hooks/use-format-date';
+import { useFormatFullDate } from 'csdm/ui/hooks/use-format-full-date';
+import { Tooltip } from 'csdm/ui/components/tooltip';
 import { useGetMapThumbnailSrc } from 'csdm/ui/maps/use-get-map-thumbnail-src';
 import { getTeamScores } from 'csdm/ui/components/matches/matches-focus';
 import { MatchResult } from 'csdm/ui/components/matches/match-result';
@@ -15,6 +17,7 @@ type Props = {
 
 export function LastMatch({ match }: Props) {
   const formatDate = useFormatDate();
+  const formatFullDate = useFormatFullDate();
   const getMapThumbnailSrc = useGetMapThumbnailSrc();
   const focusScores = getTeamScores(match, match.focusTeamName);
   const { score, opponentScore } = focusScores ?? { score: match.teamAScore, opponentScore: match.teamBScore };
@@ -43,13 +46,15 @@ export function LastMatch({ match }: Props) {
           {match.mapName}
         </p>
       </div>
-      <p className="whitespace-nowrap text-gray-800">
-        {formatDate(match.date, {
-          hour: undefined,
-          minute: undefined,
-          second: undefined,
-        })}
-      </p>
+      <Tooltip content={formatFullDate(match.date)}>
+        <p className="w-fit whitespace-nowrap text-gray-800">
+          {formatDate(match.date, {
+            hour: undefined,
+            minute: undefined,
+            second: undefined,
+          })}
+        </p>
+      </Tooltip>
     </Link>
   );
 }
