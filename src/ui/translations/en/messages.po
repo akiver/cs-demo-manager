@@ -551,10 +551,12 @@ msgstr "File not found"
 #: src/ui/components/buttons/reveal-file-in-explorer-button.tsx
 #: src/ui/components/buttons/reveal-folder-in-explorer-button.tsx
 #: src/ui/components/context-menu/items/reveal-file-in-explorer-item.tsx
+#: src/ui/demos/reveal-current-folder-button.tsx
 msgid "{0, select, darwin {Reveal in Finder} win32 {Reveal in Explorer} other {Reveal in files explorer}}"
 msgstr "{0, select, darwin {Reveal in Finder} win32 {Reveal in Explorer} other {Reveal in files explorer}}"
 
 #: src/ui/components/buttons/reveal-folder-in-explorer-button.tsx
+#: src/ui/demos/reveal-current-folder-button.tsx
 msgid "Folder not found"
 msgstr "Folder not found"
 

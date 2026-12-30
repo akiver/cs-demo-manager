@@ -5,9 +5,9 @@ import { Checkbox } from 'csdm/ui/components/inputs/checkbox';
 import { useDemosSettings } from 'csdm/ui/settings/folders/use-demos-settings';
 import { useUpdateSettings } from 'csdm/ui/settings/use-update-settings';
 import { useFolders } from 'csdm/ui/settings/folders/use-folders';
-import { FolderIcon } from 'csdm/ui/icons/folder-icon';
 import { useDemosLoaded } from 'csdm/ui/demos/use-demos-loaded';
 import { useFetchDemos } from 'csdm/ui/demos/use-fetch-demos';
+import { RevealCurrentFolderButton } from 'csdm/ui/demos/reveal-current-folder-button';
 import { useToggleFolderSubFoldersInclusion } from 'csdm/ui/settings/folders/use-toggle-folder-sub-folders-inclusion';
 
 export function CurrentFolderSelect() {
@@ -22,27 +22,29 @@ export function CurrentFolderSelect() {
 
   return (
     <div className="flex items-center gap-12 p-8">
-      <FolderIcon height={24} />
-      <div className="flex w-full flex-col">
-        <Select
-          isDisabled={!demosLoaded || showAllFolders || folders.length === 0}
-          onChange={async (selectedFolderPath) => {
-            await updateSettings({
-              demos: {
-                currentFolderPath: selectedFolderPath,
-              },
-            });
+      <div className="flex w-full items-center gap-x-8">
+        <RevealCurrentFolderButton folderPath={currentFolderPath} isDisabled={showAllFolders || folder === undefined} />
+        <div className="flex w-full flex-col">
+          <Select
+            isDisabled={!demosLoaded || showAllFolders || folders.length === 0}
+            onChange={async (selectedFolderPath) => {
+              await updateSettings({
+                demos: {
+                  currentFolderPath: selectedFolderPath,
+                },
+              });
 
-            await fetchDemos();
-          }}
-          value={currentFolderPath}
-          options={folders.map((folder) => {
-            return {
-              value: folder.path,
-              label: folder.path,
-            };
-          })}
-        />
+              await fetchDemos();
+            }}
+            value={currentFolderPath}
+            options={folders.map((folder) => {
+              return {
+                value: folder.path,
+                label: folder.path,
+              };
+            })}
+          />
+        </div>
       </div>
       {folder && (
         <Checkbox
