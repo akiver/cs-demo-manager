@@ -1,5 +1,5 @@
 import { format } from 'date-fns';
-import { TZDate } from '@date-fns/tz';
+import { toTimezoneDate } from 'csdm/common/date/to-timezone-date';
 import { useLocale } from 'csdm/ui/settings/ui/use-locale';
 import { useUiSettings } from 'csdm/ui/settings/ui/use-ui-settings';
 
@@ -19,7 +19,7 @@ export function useFormatDate() {
     const finalDate = typeof date === 'string' ? new Date(date) : date;
     if (typeof dateFormat === 'string') {
       try {
-        return format(dateTimezone ? new TZDate(finalDate, dateTimezone) : finalDate, dateFormat);
+        return format(toTimezoneDate(finalDate, dateTimezone), dateFormat);
       } catch (error) {
         // fallback to default formatting if the custom format is invalid
         logger.error('Invalid date format in settings');

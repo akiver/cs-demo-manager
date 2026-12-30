@@ -4,6 +4,7 @@ import type { Axis } from './x-axis';
 import { usePlayerChartOptions } from './use-player-chart-options';
 import { buildAveragePlayerChartData } from './build-average-player-chart-data';
 import { useChart } from 'csdm/ui/hooks/use-chart';
+import { useUiSettings } from 'csdm/ui/settings/ui/use-ui-settings';
 import { usePlayer } from '../use-player';
 
 type Props = {
@@ -12,11 +13,13 @@ type Props = {
 
 export function ClutchWonPercentageChart({ axis }: Props) {
   const { chartsData } = usePlayer();
+  const { dateTimezone } = useUiSettings();
   const { t } = useLingui();
   const data: [string, number][] = buildAveragePlayerChartData({
     field: 'clutchWonPercentage',
     chartsData,
     axis,
+    timezone: dateTimezone,
   });
   const firstValue = data.length > 0 ? data[0][1] : 0;
   let maxValue = firstValue;

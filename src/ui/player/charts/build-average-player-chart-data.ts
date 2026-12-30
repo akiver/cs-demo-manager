@@ -1,10 +1,6 @@
-import { assertNever } from 'csdm/common/assert-never';
-import { dateToUnixTimestamp } from 'csdm/common/date/date-to-unix-timestamp';
-import { getDateFirstDay } from 'csdm/common/date/get-date-first-day';
-import { getDateFirstMonth } from 'csdm/common/date/get-date-first-month';
-import { getDateTimestampAtMidnight } from 'csdm/common/date/get-date-timestamp-at-midnight';
 import { roundNumber } from 'csdm/common/math/round-number';
 import type { PlayerChartDataField, PlayerChartsData } from 'csdm/common/types/charts/player-charts-data';
+import { getAxisTimestamp } from './get-axis-timestamp';
 import type { Axis } from './x-axis';
 
 type ValuePerTimestamp = {
@@ -19,6 +15,7 @@ type BuilderOptions = {
   field: PlayerChartDataField;
   chartsData: PlayerChartsData[];
   axis: Axis;
+  timezone: string | undefined;
 };
 
 /**
@@ -35,34 +32,11 @@ type BuilderOptions = {
  *
  * Values are rounded to 1 decimal.
  * */
-export function buildAveragePlayerChartData({ field, chartsData, axis }: BuilderOptions) {
+export function buildAveragePlayerChartData({ field, chartsData, axis, timezone }: BuilderOptions) {
   const valuePerTimestamp: ValuePerTimestamp = {};
   for (let i = 0; i < chartsData.length; i++) {
     const chartData = chartsData[i];
-    const matchDate = new Date(chartData.matchDate);
-
-    let timestamp: number;
-    switch (axis) {
-      case 'match':
-        timestamp = dateToUnixTimestamp(matchDate);
-        break;
-      case 'day':
-        timestamp = getDateTimestampAtMidnight(matchDate);
-        break;
-      case 'month': {
-        const firstDay = getDateFirstDay(matchDate);
-        timestamp = dateToUnixTimestamp(firstDay);
-        break;
-      }
-      case 'year': {
-        const firstMonth = getDateFirstMonth(matchDate);
-        timestamp = dateToUnixTimestamp(firstMonth);
-        break;
-      }
-      default:
-        assertNever(axis, `Unsupported axis: ${axis as string}`);
-    }
-
+    const timestamp = getAxisTimestamp(chartData.matchDate, axis, timezone);
     const value = chartData[field];
     if (Object.keys(valuePerTimestamp).length === 0 || axis === 'match') {
       valuePerTimestamp[timestamp] = roundNumber(value, 1);
@@ -70,23 +44,7 @@ export function buildAveragePlayerChartData({ field, chartsData, axis }: Builder
     }
 
     const previousChartData: PlayerChartsData = chartsData[i - 1];
-    const previousMatchDate = new Date(previousChartData.matchDate);
-    let previousMatchTimestamp: number;
-    switch (axis) {
-      case 'day':
-        previousMatchTimestamp = getDateTimestampAtMidnight(previousMatchDate);
-        break;
-      case 'month': {
-        const previousMatchFirstDay = getDateFirstDay(previousMatchDate);
-        previousMatchTimestamp = dateToUnixTimestamp(previousMatchFirstDay);
-        break;
-      }
-      case 'year': {
-        const firstMonth = getDateFirstMonth(previousMatchDate);
-        previousMatchTimestamp = dateToUnixTimestamp(firstMonth);
-        break;
-      }
-    }
+    const previousMatchTimestamp = getAxisTimestamp(previousChartData.matchDate, axis, timezone);
 
     valuePerTimestamp[timestamp] =
       previousMatchTimestamp === timestamp

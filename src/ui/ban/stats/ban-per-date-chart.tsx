@@ -2,7 +2,9 @@ import React from 'react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { ChartOption } from 'csdm/ui/hooks/use-chart';
 import { useChart } from 'csdm/ui/hooks/use-chart';
-import { getDateFirstDay } from 'csdm/common/date/get-date-first-day';
+import { startOfMonth } from 'date-fns';
+import { toTimezoneDate } from 'csdm/common/date/to-timezone-date';
+import { useUiSettings } from 'csdm/ui/settings/ui/use-ui-settings';
 import { dateToUnixTimestamp } from 'csdm/common/date/date-to-unix-timestamp';
 import { useUnixTimestampToHumanizedDate } from 'csdm/ui/hooks/use-unix-timestamp-to-humanized-date';
 import { NoBanMessage } from './no-ban-message';
@@ -37,12 +39,12 @@ export function BanPerDateChart({ bannedAccounts }: Props) {
   const colors = useChartColors();
   const { getTimeAxisLabel } = useGetTimeAxisLabel();
   const { t } = useLingui();
+  const { dateTimezone } = useUiSettings();
 
   const banPerMonth: BanPerMonth = {};
   for (const account of bannedAccounts) {
-    const banDate = new Date(account.lastBanDate);
-    const firstDayOfMonth = getDateFirstDay(banDate);
-    const monthTimestamp = dateToUnixTimestamp(firstDayOfMonth);
+    const banDate = toTimezoneDate(new Date(account.lastBanDate), dateTimezone);
+    const monthTimestamp = dateToUnixTimestamp(startOfMonth(banDate));
     if (banPerMonth[monthTimestamp] === undefined) {
       banPerMonth[monthTimestamp] = 1;
     } else {

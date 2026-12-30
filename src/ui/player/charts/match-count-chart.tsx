@@ -1,15 +1,12 @@
 import React from 'react';
 import { useLingui } from '@lingui/react/macro';
-import { dateToUnixTimestamp } from 'csdm/common/date/date-to-unix-timestamp';
-import { getDateFirstDay } from 'csdm/common/date/get-date-first-day';
-import { getDateFirstMonth } from 'csdm/common/date/get-date-first-month';
-import { getDateTimestampAtMidnight } from 'csdm/common/date/get-date-timestamp-at-midnight';
 import type { PlayerChartsData } from 'csdm/common/types/charts/player-charts-data';
 import type { Axis } from './x-axis';
+import { getAxisTimestamp } from './get-axis-timestamp';
 import { usePlayerChartOptions } from './use-player-chart-options';
 import { useChart } from 'csdm/ui/hooks/use-chart';
+import { useUiSettings } from 'csdm/ui/settings/ui/use-ui-settings';
 import { usePlayer } from '../use-player';
-import { assertNever } from 'csdm/common/assert-never';
 
 type Props = {
   axis: Axis;
@@ -19,33 +16,16 @@ type ValuePerTimestamp = {
   [timestamp: string]: number;
 };
 
-function buildChartData({ chartsData, axis }: { chartsData: PlayerChartsData[]; axis: Axis }) {
+type BuilderOptions = {
+  chartsData: PlayerChartsData[];
+  axis: Axis;
+  timezone: string | undefined;
+};
+
+function buildChartData({ chartsData, axis, timezone }: BuilderOptions) {
   const valuePerTimestamp: ValuePerTimestamp = {};
   for (const chartData of chartsData) {
-    const matchDate = new Date(chartData.matchDate);
-
-    let timestamp: number;
-    switch (axis) {
-      case 'match':
-        timestamp = dateToUnixTimestamp(matchDate);
-        break;
-      case 'day':
-        timestamp = getDateTimestampAtMidnight(matchDate);
-        break;
-      case 'month': {
-        const firstDay = getDateFirstDay(matchDate);
-        timestamp = dateToUnixTimestamp(firstDay);
-        break;
-      }
-      case 'year': {
-        const firstMonth = getDateFirstMonth(matchDate);
-        timestamp = dateToUnixTimestamp(firstMonth);
-        break;
-      }
-      default:
-        assertNever(axis, `Unsupported axis: ${axis as string}`);
-    }
-
+    const timestamp = getAxisTimestamp(chartData.matchDate, axis, timezone);
     if (valuePerTimestamp[timestamp] === undefined) {
       valuePerTimestamp[timestamp] = 1;
     } else {
@@ -60,8 +40,9 @@ function buildChartData({ chartsData, axis }: { chartsData: PlayerChartsData[]; 
 
 export function MatchCountChart({ axis }: Props) {
   const { chartsData } = usePlayer();
+  const { dateTimezone } = useUiSettings();
   const { t } = useLingui();
-  const data = buildChartData({ chartsData, axis });
+  const data = buildChartData({ chartsData, axis, timezone: dateTimezone });
 
   const firstValue = data.length > 0 ? data[0][1] : 0;
   let maxValue = firstValue;

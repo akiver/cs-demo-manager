@@ -2,6 +2,7 @@ import React from 'react';
 import { useLingui } from '@lingui/react/macro';
 import { renderToString } from 'react-dom/server';
 import { useLocale } from 'csdm/ui/settings/ui/use-locale';
+import { useUiSettings } from 'csdm/ui/settings/ui/use-ui-settings';
 import type { ChartOption, ChartTextStyle } from 'csdm/ui/hooks/use-chart';
 import { useChart } from 'csdm/ui/hooks/use-chart';
 import { type PremierRank } from 'csdm/common/types/counter-strike';
@@ -15,6 +16,13 @@ export function PlayerPremierRankHistory() {
   const { t } = useLingui();
   const colors = useChartColors();
   const locale = useLocale();
+  const { dateTimezone } = useUiSettings();
+  const dateFormatter = new Intl.DateTimeFormat(locale, {
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+    timeZone: dateTimezone,
+  });
   const getWinCountTranslation = useGetWinCountTranslation();
   const richConfig: { [tier: number]: ChartTextStyle } = {};
 
@@ -42,11 +50,7 @@ export function PlayerPremierRankHistory() {
         };
         const [matchDate, rank, winCount] = data;
 
-        const date = new Intl.DateTimeFormat(locale, {
-          year: 'numeric',
-          month: 'numeric',
-          day: 'numeric',
-        }).format(new Date(matchDate));
+        const date = dateFormatter.format(new Date(matchDate));
 
         return renderToString(
           <div className="flex flex-col gap-y-4">
@@ -87,11 +91,7 @@ export function PlayerPremierRankHistory() {
       },
       axisLabel: {
         formatter: (timestamp: number) => {
-          return new Intl.DateTimeFormat(locale, {
-            year: 'numeric',
-            month: 'numeric',
-            day: 'numeric',
-          }).format(new Date(timestamp));
+          return dateFormatter.format(new Date(timestamp));
         },
       },
     },
