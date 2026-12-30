@@ -4,6 +4,7 @@ import type { Period } from 'csdm/common/types/period';
 import { DropdownFilter } from 'csdm/ui/components/dropdown-filter/dropdown-filter';
 import { PeriodCalendarFilter } from 'csdm/ui/components/dropdown-filter/period-calendar-filter';
 import { useSelectedPeriodPreset } from 'csdm/ui/components/dropdown-filter/period-filter';
+import { CalendarIcon } from 'csdm/ui/icons/calendar-icon';
 import { useFormatPeriod } from 'csdm/ui/hooks/use-format-period';
 import { useTeamProfileSettings } from 'csdm/ui/settings/use-team-profile-settings';
 import { useFetchTeam } from './use-fetch-team';
@@ -35,7 +36,7 @@ export function TeamPeriodDropdown() {
   const period = getPeriod(startDate, endDate);
 
   return (
-    <DropdownFilter label={selectedPreset?.label ?? (period && formatPeriod(period))}>
+    <DropdownFilter Icon={CalendarIcon} label={selectedPreset?.label ?? (period && formatPeriod(period))}>
       <TeamPeriodFilter />
     </DropdownFilter>
   );

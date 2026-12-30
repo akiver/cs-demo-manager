@@ -2,6 +2,7 @@ import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import { ColumnVisibility } from 'csdm/ui/components/table/column-visibility';
 import { Dropdown } from 'csdm/ui/components/dropdown';
+import { ColumnsIcon } from 'csdm/ui/icons/columns-icon';
 import type { Data, TableInstance } from 'csdm/ui/components/table/table-types';
 
 type Props<DataType extends Data> = {
@@ -18,7 +19,15 @@ export function ColumnsVisibilityDropdown<DataType extends Data>({ isDisabled, t
   });
 
   return (
-    <Dropdown togglerContent={<Trans context="Dropdown">Columns</Trans>} isDisabled={isDisabled}>
+    <Dropdown
+      togglerContent={
+        <div className="flex items-center gap-x-8">
+          <ColumnsIcon className="size-12" />
+          <Trans context="Dropdown">Columns</Trans>
+        </div>
+      }
+      isDisabled={isDisabled}
+    >
       <div className="flex w-[424px] flex-wrap gap-8 p-8">
         {sortedColumns.map((column) => {
           return (

@@ -11,6 +11,7 @@ import { usePlayerProfileSettings } from 'csdm/ui/settings/use-player-profile-se
 import { ComparisonPeriodFilter } from './comparison-period-filter';
 import { RECENT_MATCH_COUNT } from './overview/get-recent-stats';
 import { useFetchPlayer } from './use-fetch-player';
+import { CalendarIcon } from 'csdm/ui/icons/calendar-icon';
 import { useFormatPeriod } from 'csdm/ui/hooks/use-format-period';
 import { usePlayerMatchDates } from './use-player-match-dates';
 import { useUnsafePlayer } from './use-unsafe-player';
@@ -79,6 +80,7 @@ export function PlayerPeriodDropdown() {
 
   return (
     <DropdownFilter
+      Icon={CalendarIcon}
       label={
         <span className="flex gap-x-4">
           <span>{selectedPreset?.label ?? (period && formatPeriod(period))}</span>

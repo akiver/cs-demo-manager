@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import { Trans } from '@lingui/react/macro';
 import { Button } from 'csdm/ui/components/buttons/button';
 import { ChevronDownIcon } from 'csdm/ui/icons/chevron-down-icon';
+import { FilterIcon } from 'csdm/ui/icons/filter-icon';
 import { useOutsideClick } from 'csdm/ui/hooks/use-outside-click';
 import { ActiveFilterIndicator } from 'csdm/ui/components/dropdown-filter/active-filter-indicator';
 
@@ -11,9 +12,10 @@ type Props = {
   isDisabled?: boolean;
   hasActiveFilter?: boolean;
   label?: ReactNode;
+  Icon?: ComponentType<{ className: string }>;
 };
 
-export function DropdownFilter({ children, isDisabled, hasActiveFilter = false, label }: Props) {
+export function DropdownFilter({ children, isDisabled, hasActiveFilter = false, label, Icon = FilterIcon }: Props) {
   const [isOpened, setIsOpened] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const content = useOutsideClick<HTMLDivElement>((event) => {
@@ -50,9 +52,10 @@ export function DropdownFilter({ children, isDisabled, hasActiveFilter = false, 
   return (
     <div className="relative">
       <Button ref={button} onClick={onClick} isDisabled={isDisabled} aria-expanded={isOpened}>
-        <div className="flex items-center">
+        <div className="flex items-center gap-x-8">
+          <Icon className="size-12" />
           {label ?? <Trans context="Button">Filters</Trans>}
-          <ChevronDownIcon className="ml-8 size-16" />
+          <ChevronDownIcon className="size-16" />
         </div>
         {hasActiveFilter && (
           <div className="absolute right-4 bottom-4">
