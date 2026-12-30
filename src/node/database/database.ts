@@ -45,6 +45,9 @@ export function createDatabaseConnection(settings: DatabaseConnectionSettings) {
       password: settings.password,
       database: settings.database,
       connectionTimeoutMillis: 10000,
+      // Use the timezone of the user, because the database may run in another one (it's usually UTC with Docker) and
+      // matches played around midnight would end up on the wrong day.
+      options: `-c TimeZone=${Intl.DateTimeFormat().resolvedOptions().timeZone}`,
     }),
   });
 
