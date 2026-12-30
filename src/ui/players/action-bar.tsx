@@ -17,8 +17,8 @@ export function PlayersActionBar() {
       end={
         <>
           <RefreshPlayersButton />
-          <PlayersFilterDropdown />
           <PlayersColumnsVisibility />
+          <PlayersFilterDropdown />
           <FuzzySearchTextInput />
         </>
       }

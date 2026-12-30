@@ -17,8 +17,8 @@ export function TeamsActionBar() {
       end={
         <>
           <RefreshTeamsButton />
-          <TeamsFilterDropdown />
           <TeamsColumnsVisibility />
+          <TeamsFilterDropdown />
           <FuzzySearchTextInput />
         </>
       }
