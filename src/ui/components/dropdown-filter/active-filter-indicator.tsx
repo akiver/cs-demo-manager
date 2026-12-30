@@ -1,5 +1,17 @@
 import React from 'react';
+import { useLingui } from '@lingui/react/macro';
 
 export function ActiveFilterIndicator() {
-  return <div className="z-1 size-8 rounded-full bg-orange-700" />;
+  const { t } = useLingui();
+
+  return (
+    <div
+      className="z-1 size-8 rounded-full bg-orange-700"
+      role="img"
+      aria-label={t({
+        context: 'Screen reader text of the dot displayed next to an active filter',
+        message: 'Active filter',
+      })}
+    />
+  );
 }

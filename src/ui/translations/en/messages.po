@@ -1189,6 +1189,11 @@ msgstr "It's not backed by any corporate entity and is a free and open-source so
 msgid "Your <0>donation</0> is greatly appreciated and motivates me to continue working on CS Demo Manager. Thank you!"
 msgstr "Your <0>donation</0> is greatly appreciated and motivates me to continue working on CS Demo Manager. Thank you!"
 
+#: src/ui/components/dropdown-filter/active-filter-indicator.tsx
+msgctxt "Screen reader text of the dot displayed next to an active filter"
+msgid "Active filter"
+msgstr "Active filter"
+
 #: src/ui/components/dropdown-filter/analysis-status-select.tsx
 msgctxt "Option label for demo analysis status"
 msgid "All"
