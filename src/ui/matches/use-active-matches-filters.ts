@@ -15,18 +15,20 @@ export function useActiveMatchesFilters() {
   const hasActivePeriodFilter =
     defaultSettings.matches.startDate !== startDate || defaultSettings.matches.endDate !== endDate;
 
-  const hasActiveFilter =
-    hasActiveGamesFilter ||
-    hasActiveSourcesFilter ||
-    hasActiveGameModesFilter ||
-    hasActiveDemoTypesFilter ||
-    hasActiveTagsFilter ||
-    hasActiveGameLengthFilter ||
-    hasActiveRankingFilter ||
-    hasActivePeriodFilter;
+  const activeFilterCount = [
+    hasActiveGamesFilter,
+    hasActiveSourcesFilter,
+    hasActiveGameModesFilter,
+    hasActiveDemoTypesFilter,
+    hasActiveTagsFilter,
+    hasActiveGameLengthFilter,
+    hasActiveRankingFilter,
+    hasActivePeriodFilter,
+  ].filter(Boolean).length;
 
   return {
-    hasActiveFilter,
+    activeFilterCount,
+    hasActiveFilter: activeFilterCount > 0,
     hasActiveGamesFilter,
     hasActiveSourcesFilter,
     hasActiveGameModesFilter,

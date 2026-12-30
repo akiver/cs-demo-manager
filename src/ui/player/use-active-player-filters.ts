@@ -16,17 +16,19 @@ export function useActivePlayerFilters() {
   const hasActivePeriodFilter =
     defaultSettings.playerProfile.startDate !== startDate || defaultSettings.playerProfile.endDate !== endDate;
 
-  const hasActiveFilter =
-    hasActiveSourcesFilter ||
-    hasActiveGamesFilter ||
-    hasActiveGameModesFilter ||
-    hasActiveDemoTypesFilter ||
-    hasActiveTagsFilter ||
-    hasActiveGameLengthFilter ||
-    hasActiveRankingFilter;
+  const activeFilterCount = [
+    hasActiveSourcesFilter,
+    hasActiveGamesFilter,
+    hasActiveGameModesFilter,
+    hasActiveDemoTypesFilter,
+    hasActiveTagsFilter,
+    hasActiveGameLengthFilter,
+    hasActiveRankingFilter,
+  ].filter(Boolean).length;
 
   return {
-    hasActiveFilter,
+    activeFilterCount,
+    hasActiveFilter: activeFilterCount > 0,
     hasActivePeriodFilter,
     hasActiveSourcesFilter,
     hasActiveGamesFilter,

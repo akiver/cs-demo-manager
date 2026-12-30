@@ -9,7 +9,7 @@ import { formatDate, type DateRange } from 'csdm/common/date/date-range';
 export function TeamsFilterDropdown() {
   const fetchTeams = useFetchTeams();
   const { startDate, endDate } = useTeamsSettings();
-  const { hasActiveFilter } = useActiveTeamsFilters();
+  const { activeFilterCount } = useActiveTeamsFilters();
 
   const onPeriodChange = async (range: DateRange | undefined) => {
     const startDate = formatDate(range?.from);
@@ -22,7 +22,7 @@ export function TeamsFilterDropdown() {
   };
 
   return (
-    <DropdownFilter hasActiveFilter={hasActiveFilter}>
+    <DropdownFilter activeFilterCount={activeFilterCount}>
       <div className="flex">
         <div className="flex flex-col p-8">
           <PeriodFilter startDate={startDate} endDate={endDate} onRangeChange={onPeriodChange} />

@@ -18,7 +18,7 @@ import { GameFilter } from 'csdm/ui/components/dropdown-filter/game-filter';
 export function DemosFilterDropdown() {
   const areDemosLoaded = useDemosLoaded();
   const { sources, types, games, tagIds, startDate, endDate, analysisStatus, updateSettings } = useDemosSettings();
-  const { hasActiveFilter, hasActiveSourcesFilter, hasActiveTagsFilter, hasActiveTypesFilter, hasActiveGamesFilter } =
+  const { activeFilterCount, hasActiveSourcesFilter, hasActiveTagsFilter, hasActiveTypesFilter, hasActiveGamesFilter } =
     useActiveDemosFilters();
   const fetchDemos = useFetchDemos();
 
@@ -57,7 +57,7 @@ export function DemosFilterDropdown() {
   };
 
   return (
-    <DropdownFilter isDisabled={!areDemosLoaded} hasActiveFilter={hasActiveFilter}>
+    <DropdownFilter isDisabled={!areDemosLoaded} activeFilterCount={activeFilterCount}>
       <div className="flex">
         <div className="flex flex-col p-8">
           <PeriodFilter startDate={startDate} endDate={endDate} onRangeChange={onPeriodChange} />

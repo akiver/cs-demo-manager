@@ -22,7 +22,7 @@ export function MatchesFilterDropdown() {
   const { sources, gameModes, games, ranking, tagIds, startDate, endDate, maxRounds, demoTypes } = useMatchesSettings();
   const fetchMatches = useFetchMatches();
   const {
-    hasActiveFilter,
+    activeFilterCount,
     hasActiveSourcesFilter,
     hasActiveTagsFilter,
     hasActiveGameModesFilter,
@@ -77,7 +77,7 @@ export function MatchesFilterDropdown() {
   };
 
   return (
-    <DropdownFilter isDisabled={!areMatchesLoaded} hasActiveFilter={hasActiveFilter}>
+    <DropdownFilter isDisabled={!areMatchesLoaded} activeFilterCount={activeFilterCount}>
       <div className="flex">
         <div className="flex flex-col p-8">
           <PeriodFilter startDate={startDate} endDate={endDate} onRangeChange={onPeriodChange} />

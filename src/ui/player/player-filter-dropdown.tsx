@@ -18,7 +18,7 @@ export function PlayerFilterDropdown() {
   const { demoSources, games, gameModes, ranking, tagIds, maxRounds, demoTypes } = usePlayerProfileSettings();
   const fetchPlayer = useFetchPlayer();
   const {
-    hasActiveFilter,
+    activeFilterCount,
     hasActiveGamesFilter,
     hasActiveSourcesFilter,
     hasActiveTagsFilter,
@@ -64,7 +64,7 @@ export function PlayerFilterDropdown() {
   };
 
   return (
-    <DropdownFilter hasActiveFilter={hasActiveFilter}>
+    <DropdownFilter activeFilterCount={activeFilterCount}>
       <div className="w-[424px]">
         <div className="p-8">
           <SourcesFilter

@@ -13,15 +13,18 @@ export function useActiveDemosFilters() {
     defaultSettings.demos.startDate !== startDate || defaultSettings.demos.endDate !== endDate;
   const hasActiveAnalysisStatusFilter = defaultSettings.demos.analysisStatus !== analysisStatus;
 
-  const hasActiveFilter =
-    hasActiveSourcesFilter ||
-    hasActiveTypesFilter ||
-    hasActiveTagsFilter ||
-    hasActivePeriodFilter ||
-    hasActiveAnalysisStatusFilter;
+  const activeFilterCount = [
+    hasActiveSourcesFilter,
+    hasActiveTypesFilter,
+    hasActiveGamesFilter,
+    hasActiveTagsFilter,
+    hasActivePeriodFilter,
+    hasActiveAnalysisStatusFilter,
+  ].filter(Boolean).length;
 
   return {
-    hasActiveFilter,
+    activeFilterCount,
+    hasActiveFilter: activeFilterCount > 0,
     hasActiveSourcesFilter,
     hasActiveTagsFilter,
     hasActiveTypesFilter,

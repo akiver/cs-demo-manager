@@ -16,7 +16,7 @@ export function TeamFilterDropdown() {
   const { demoSources, games, gameModes, tagIds, maxRounds, demoTypes } = useTeamProfileSettings();
   const fetchTeam = useFetchTeam();
   const {
-    hasActiveFilter,
+    activeFilterCount,
     hasActiveGamesFilter,
     hasActiveSourcesFilter,
     hasActiveTagsFilter,
@@ -57,7 +57,7 @@ export function TeamFilterDropdown() {
   };
 
   return (
-    <DropdownFilter hasActiveFilter={hasActiveFilter}>
+    <DropdownFilter activeFilterCount={activeFilterCount}>
       <div className="w-[424px]">
         <div className="p-8">
           <SourcesFilter

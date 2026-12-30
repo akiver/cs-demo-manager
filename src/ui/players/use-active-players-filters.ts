@@ -9,8 +9,11 @@ export function useActivePlayersFilters() {
   const hasActivePeriodFilter =
     defaultSettings.players.startDate !== startDate || defaultSettings.players.endDate !== endDate;
 
+  const activeFilterCount = [hasActiveBanFilters, hasActiveTagsFilter, hasActivePeriodFilter].filter(Boolean).length;
+
   return {
-    hasActiveFilter: hasActiveBanFilters || hasActivePeriodFilter,
+    activeFilterCount,
+    hasActiveFilter: activeFilterCount > 0,
     hasActiveBanFilters,
     hasActiveTagsFilter,
   };

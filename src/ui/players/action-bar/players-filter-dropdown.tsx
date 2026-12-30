@@ -12,7 +12,7 @@ import { TagsFilter } from 'csdm/ui/components/dropdown-filter/tags-filter';
 export function PlayersFilterDropdown() {
   const fetchPlayers = useFetchPlayers();
   const { bans, startDate, endDate, tagIds } = usePlayersSettings();
-  const { hasActiveFilter, hasActiveBanFilters, hasActiveTagsFilter } = useActivePlayersFilters();
+  const { activeFilterCount, hasActiveBanFilters, hasActiveTagsFilter } = useActivePlayersFilters();
 
   const onBansChange = async (bans: BanFilter[]) => {
     await fetchPlayers({
@@ -37,7 +37,7 @@ export function PlayersFilterDropdown() {
   };
 
   return (
-    <DropdownFilter hasActiveFilter={hasActiveFilter}>
+    <DropdownFilter activeFilterCount={activeFilterCount}>
       <div className="flex">
         <div className="flex flex-col p-8">
           <PeriodFilter startDate={startDate} endDate={endDate} onRangeChange={onPeriodChange} />

@@ -5,17 +5,16 @@ import { Button } from 'csdm/ui/components/buttons/button';
 import { ChevronDownIcon } from 'csdm/ui/icons/chevron-down-icon';
 import { FilterIcon } from 'csdm/ui/icons/filter-icon';
 import { useOutsideClick } from 'csdm/ui/hooks/use-outside-click';
-import { ActiveFilterIndicator } from 'csdm/ui/components/dropdown-filter/active-filter-indicator';
 
 type Props = {
   children: ReactNode;
   isDisabled?: boolean;
-  hasActiveFilter?: boolean;
+  activeFilterCount?: number;
   label?: ReactNode;
   Icon?: ComponentType<{ className: string }>;
 };
 
-export function DropdownFilter({ children, isDisabled, hasActiveFilter = false, label, Icon = FilterIcon }: Props) {
+export function DropdownFilter({ children, isDisabled, activeFilterCount = 0, label, Icon = FilterIcon }: Props) {
   const [isOpened, setIsOpened] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const content = useOutsideClick<HTMLDivElement>((event) => {
@@ -55,13 +54,13 @@ export function DropdownFilter({ children, isDisabled, hasActiveFilter = false, 
         <div className="flex items-center gap-x-8">
           <Icon className="size-12" />
           {label ?? <Trans context="Button">Filters</Trans>}
+          {activeFilterCount > 0 && (
+            <span className="flex h-16 min-w-16 items-center justify-center rounded-full bg-orange-700 px-4 text-caption font-semibold text-gray-50">
+              {activeFilterCount}
+            </span>
+          )}
           <ChevronDownIcon className="size-16" />
         </div>
-        {hasActiveFilter && (
-          <div className="absolute right-4 bottom-4">
-            <ActiveFilterIndicator />
-          </div>
-        )}
       </Button>
       <div ref={content}>
         {isOpened && (

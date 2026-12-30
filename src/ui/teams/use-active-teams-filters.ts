@@ -7,6 +7,7 @@ export function useActiveTeamsFilters() {
     defaultSettings.players.startDate !== startDate || defaultSettings.players.endDate !== endDate;
 
   return {
+    activeFilterCount: hasActivePeriodFilter ? 1 : 0,
     hasActiveFilter: hasActivePeriodFilter,
   };
 }
