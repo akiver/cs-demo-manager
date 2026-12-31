@@ -11,6 +11,7 @@ import { ActiveFilterIndicator } from './active-filter-indicator';
 type Preset = {
   name: string;
   label: string;
+  // Today is part of the range, so the last 7 days start 6 days ago.
   daysAgo: number | undefined;
 };
 
@@ -35,20 +36,20 @@ function usePeriodPresets() {
       daysAgo: 0,
     },
     {
-      name: 'last-week',
+      name: 'last-7-days',
       label: t({
         context: 'Period filter preset',
-        message: 'Last week',
+        message: 'Last 7 days',
       }),
-      daysAgo: 7,
+      daysAgo: 6,
     },
     {
-      name: 'last-month',
+      name: 'last-30-days',
       label: t({
         context: 'Period filter preset',
-        message: 'Last month',
+        message: 'Last 30 days',
       }),
-      daysAgo: 30,
+      daysAgo: 29,
     },
     {
       name: 'last-3-month',

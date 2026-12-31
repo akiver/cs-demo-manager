@@ -1322,13 +1322,13 @@ msgstr "Today"
 
 #: src/ui/components/dropdown-filter/period-filter.tsx
 msgctxt "Period filter preset"
-msgid "Last week"
-msgstr "Last week"
+msgid "Last 7 days"
+msgstr "Last 7 days"
 
 #: src/ui/components/dropdown-filter/period-filter.tsx
 msgctxt "Period filter preset"
-msgid "Last month"
-msgstr "Last month"
+msgid "Last 30 days"
+msgstr "Last 30 days"
 
 #: src/ui/components/dropdown-filter/period-filter.tsx
 msgctxt "Period filter preset"
