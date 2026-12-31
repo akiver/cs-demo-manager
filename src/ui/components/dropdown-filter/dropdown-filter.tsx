@@ -9,13 +9,21 @@ import { useOutsideClick } from 'csdm/ui/hooks/use-outside-click';
 
 type Props = {
   children: ReactNode;
+  footer?: ReactNode;
   isDisabled?: boolean;
   activeFilterCount?: number;
   label?: ReactNode;
   Icon?: ComponentType<{ className: string }>;
 };
 
-export function DropdownFilter({ children, isDisabled, activeFilterCount = 0, label, Icon = FilterIcon }: Props) {
+export function DropdownFilter({
+  children,
+  footer,
+  isDisabled,
+  activeFilterCount = 0,
+  label,
+  Icon = FilterIcon,
+}: Props) {
   const [isOpened, setIsOpened] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const content = useOutsideClick<HTMLDivElement>((event) => {
@@ -62,8 +70,9 @@ export function DropdownFilter({ children, isDisabled, activeFilterCount = 0, la
       <div ref={content}>
         {isOpened && (
           <div className="absolute right-0 z-2 mt-8">
-            <div className="flex max-h-[calc(100vh-var(--title-bar-height)-58px)] w-full flex-col overflow-auto rounded-8 bg-gray-75 shadow-[0_0_4px_0_var(--color-gray-500)]">
-              {children}
+            <div className="flex max-h-[calc(100vh-var(--title-bar-height)-58px)] w-full flex-col overflow-hidden rounded-8 bg-gray-75 shadow-[0_0_4px_0_var(--color-gray-500)]">
+              <div className="flex min-h-0 flex-col overflow-auto">{children}</div>
+              {footer}
             </div>
           </div>
         )}

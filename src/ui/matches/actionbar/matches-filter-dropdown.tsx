@@ -6,11 +6,14 @@ import { TagsFilter } from 'csdm/ui/components/dropdown-filter/tags-filter';
 import { GameModesFilter } from 'csdm/ui/components/dropdown-filter/game-modes-filter';
 import { RankingSelect } from 'csdm/ui/components/dropdown-filter/ranking-select';
 import { PeriodFilter } from 'csdm/ui/components/dropdown-filter/period-filter';
+import { FilterFooter } from 'csdm/ui/components/dropdown-filter/filter-footer';
 import { FilterSeparator } from 'csdm/ui/components/dropdown-filter/filter-separator';
 import { RankingFilter } from 'csdm/common/types/ranking-filter';
 import { useMatchesLoaded } from 'csdm/ui/matches/use-matches-loaded';
 import { useFetchMatches } from 'csdm/ui/matches/use-fetch-matches';
 import { formatDate, type DateRange } from 'csdm/common/date/date-range';
+import { defaultSettings } from 'csdm/node/settings/default-settings';
+import { MatchCount } from 'csdm/ui/matches/table/match-count';
 import { useActiveMatchesFilters } from '../use-active-matches-filters';
 import { MatchLengthFilter } from 'csdm/ui/components/dropdown-filter/match-length-filter';
 import { useMatchesSettings } from 'csdm/ui/settings/use-matches-settings';
@@ -35,6 +38,7 @@ export function MatchesFilterDropdown() {
   const fetchMatches = useFetchMatches();
   const {
     activeFilterCount,
+    hasActiveFilter,
     hasActiveSourcesFilter,
     hasActiveTagsFilter,
     hasActiveGameModesFilter,
@@ -93,11 +97,37 @@ export function MatchesFilterDropdown() {
     });
   };
 
+  const onClearClick = async () => {
+    await fetchMatches(defaultSettings.matches);
+  };
+
   return (
-    <DropdownFilter isDisabled={!areMatchesLoaded} activeFilterCount={activeFilterCount}>
+    <DropdownFilter
+      isDisabled={!areMatchesLoaded}
+      activeFilterCount={activeFilterCount}
+      footer={
+        <FilterFooter hasActiveFilter={hasActiveFilter} onClearClick={onClearClick}>
+          {areMatchesLoaded && <MatchCount />}
+        </FilterFooter>
+      }
+    >
       <div className="flex">
-        <div className="flex flex-col p-8">
-          <PeriodFilter startDate={startDate} endDate={endDate} onRangeChange={onPeriodChange} />
+        <div className="w-[286px]">
+          <div className="p-8">
+            <PeriodFilter startDate={startDate} endDate={endDate} onRangeChange={onPeriodChange} />
+          </div>
+          <FilterSeparator />
+          <div className="p-8">
+            <GameFilter selectedGames={games} onChange={onGamesChange} hasActiveFilter={hasActiveGamesFilter} />
+          </div>
+          <FilterSeparator />
+          <div className="p-8">
+            <RankingSelect selectedRanking={ranking ?? RankingFilter.All} onChange={onRankingChange} />
+          </div>
+          <FilterSeparator />
+          <div className="p-8">
+            <BannedPlayersFilter isSelected={onlyWithBannedPlayers} onChange={onBannedPlayersChange} />
+          </div>
         </div>
         <div className="w-[424px] border-l border-l-gray-300">
           <div className="p-8">
@@ -134,18 +164,6 @@ export function MatchesFilterDropdown() {
               onChange={onDemoTypesChanged}
               hasActiveFilter={hasActiveDemoTypesFilter}
             />
-          </div>
-          <FilterSeparator />
-          <div className="p-8">
-            <RankingSelect selectedRanking={ranking ?? RankingFilter.All} onChange={onRankingChange} />
-          </div>
-          <FilterSeparator />
-          <div className="p-8">
-            <GameFilter selectedGames={games} onChange={onGamesChange} hasActiveFilter={hasActiveGamesFilter} />
-          </div>
-          <FilterSeparator />
-          <div className="p-8">
-            <BannedPlayersFilter isSelected={onlyWithBannedPlayers} onChange={onBannedPlayersChange} />
           </div>
         </div>
       </div>

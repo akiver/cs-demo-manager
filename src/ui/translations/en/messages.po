@@ -1277,6 +1277,11 @@ msgctxt "Button filter"
 msgid "Select all"
 msgstr "Select all"
 
+#: src/ui/components/dropdown-filter/filter-footer.tsx
+msgctxt "Button"
+msgid "Clear all filters"
+msgstr "Clear all filters"
+
 #: src/ui/components/dropdown-filter/game-filter.tsx
 msgctxt "Games filter label"
 msgid "Games"
