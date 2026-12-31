@@ -103,6 +103,7 @@ declare global {
     getCounterStrikeLogFilePath: (game: Game) => Promise<PreloadResult<string>>;
     clearClipboard: () => Promise<void>;
     getClipboardText: () => Promise<string>;
+    copyFilesToClipboard: (filePaths: string[]) => Promise<void>;
     readImageFile: (imagePath: string) => Promise<Buffer<ArrayBuffer>>;
   }
 

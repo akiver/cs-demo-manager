@@ -17,8 +17,10 @@ import { AnalyzeItem } from 'csdm/ui/components/context-menu/items/analyze-item'
 import { CopyShareCodeItem } from 'csdm/ui/components/context-menu/items/copy-sharecode-item';
 import { Separator } from 'csdm/ui/components/context-menu/separator';
 import { RenameItem } from 'csdm/ui/components/context-menu/items/rename-item';
+import { CopyFileItem } from 'csdm/ui/components/context-menu/items/copy-file-item';
 import { CopyFilepathItem } from 'csdm/ui/components/context-menu/items/copy-filepath-item';
 import { DemosTagsDialog } from './tags-dialog';
+import { useCopyDemos } from './use-copy-demos';
 import { useDialog } from 'csdm/ui/components/dialogs/use-dialog';
 import { DeleteDemosDialog } from 'csdm/ui/components/dialogs/delete-demos-dialog';
 import { DemoNotFoundDialog } from 'csdm/ui/components/dialogs/demo-not-found-dialog';
@@ -67,6 +69,7 @@ type Props = {
 
 export function DemoContextMenu({ onCommentClick, demos, siblingDemoPaths }: Props) {
   const { showDialog } = useDialog();
+  const copyDemos = useCopyDemos();
   if (demos.length === 0) {
     return null;
   }
@@ -96,6 +99,10 @@ export function DemoContextMenu({ onCommentClick, demos, siblingDemoPaths }: Pro
     showDialog(<DemoNotFoundDialog demoPath={demoPath} />);
   };
 
+  const onCopyFileClick = () => {
+    void copyDemos(demos);
+  };
+
   return (
     <ContextMenu>
       <NavigateToDemoItem demoPath={selectedDemo.filePath} siblingDemoPaths={siblingDemoPaths} />
@@ -111,6 +118,7 @@ export function DemoContextMenu({ onCommentClick, demos, siblingDemoPaths }: Pro
       <ExportDemosItem filepaths={filepaths} />
       <Separator />
       <CopyItem>
+        <CopyFileItem onClick={onCopyFileClick} />
         <CopyShareCodeItem shareCodes={demos.map((demo) => demo.shareCode)} />
         <CopyChecksumsItem checksums={checksums} />
         <CopyFilepathItem filepaths={filepaths} />

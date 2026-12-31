@@ -38,6 +38,7 @@ export const IPCChannel = {
   ToggleAutoUpdate: 'toggle-auto-update',
   ClearClipboard: 'clear-clipboard',
   GetClipboardText: 'get-clipboard-text',
+  CopyFilesToClipboard: 'copy-files-to-clipboard',
 } as const;
 
 export type IPCChannel = (typeof IPCChannel)[keyof typeof IPCChannel];

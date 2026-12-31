@@ -25,6 +25,9 @@ import { useTableCommentWidgetVisibility } from 'csdm/ui/components/table/use-ta
 import { DemosTagsDialog } from './tags-dialog';
 import { useUiSettings } from 'csdm/ui/settings/ui/use-ui-settings';
 import { useIsDemoInDatabase } from 'csdm/ui/demo/use-is-demo-in-database';
+import { isCopyKeyboardEvent } from 'csdm/ui/keyboard/keyboard';
+import { isCellTextSelected } from 'csdm/ui/components/table/is-cell-text-selected';
+import { useCopyDemos } from './use-copy-demos';
 import { useNavigateToMatch } from 'csdm/ui/hooks/use-navigate-to-match';
 
 function getRowId(demo: Demo) {
@@ -57,6 +60,7 @@ export function DemosTableProvider({ children }: Props) {
   } = useTableCommentWidgetVisibility();
   const { showDialog } = useDialog();
   const fetchDemos = useFetchDemos();
+  const copyDemos = useCopyDemos();
 
   useEffect(() => {
     if (status === Status.Idle) {
@@ -88,6 +92,16 @@ export function DemosTableProvider({ children }: Props) {
   };
 
   const onKeyDown = (event: KeyboardEvent, table: TableInstance<Demo>) => {
+    if (isCopyKeyboardEvent(event)) {
+      if (isCellTextSelected()) {
+        return;
+      }
+
+      event.preventDefault();
+      void copyDemos(table.getSelectedRows());
+      return;
+    }
+
     switch (event.key) {
       case 'Backspace':
         showDialog(<DeleteDemosDialog demos={table.getSelectedRows()} />);

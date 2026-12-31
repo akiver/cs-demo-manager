@@ -639,6 +639,11 @@ msgctxt "Copy context menu"
 msgid "Checksum"
 msgstr "Checksum"
 
+#: src/ui/components/context-menu/items/copy-file-item.tsx
+msgctxt "Copy context menu"
+msgid "File"
+msgstr "File"
+
 #: src/ui/components/context-menu/items/copy-filepath-item.tsx
 msgctxt "Copy context menu"
 msgid "File path"

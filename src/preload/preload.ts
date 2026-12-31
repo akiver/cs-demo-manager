@@ -325,6 +325,10 @@ const api: PreloadApi = {
   getClipboardText: (): Promise<string> => {
     return ipcRenderer.invoke(IPCChannel.GetClipboardText);
   },
+
+  copyFilesToClipboard: async (filePaths: string[]) => {
+    await ipcRenderer.invoke(IPCChannel.CopyFilesToClipboard, filePaths);
+  },
 };
 
 contextBridge.exposeInMainWorld('csdm', api);

@@ -1,4 +1,5 @@
-import { ipcMain, shell, dialog, app, clipboard } from 'electron';
+import { pathToFileURL } from 'node:url';
+import { ipcMain, shell, dialog, app, clipboard, ClipboardItem } from 'electron';
 import type { SaveDialogOptions, OpenDialogOptions } from 'electron';
 import { IPCChannel } from 'csdm/common/ipc-channel';
 import { isWindows } from 'csdm/node/os/is-windows';
@@ -149,5 +150,14 @@ export function registerMainProcessListeners() {
 
   ipcMain.handle(IPCChannel.GetClipboardText, async () => {
     return await clipboard.readText();
+  });
+
+  ipcMain.handle(IPCChannel.CopyFilesToClipboard, async (event, filePaths: string[]) => {
+    const fileUrls = filePaths.map((filePath) => pathToFileURL(filePath).href);
+    await clipboard.write([
+      new ClipboardItem({
+        'text/uri-list': fileUrls.join('\r\n'),
+      }),
+    ]);
   });
 }

@@ -10,6 +10,10 @@ export function isSelectAllKeyboardEvent(event: KeyboardEvent): boolean {
   return isCtrlOrCmdEvent(event);
 }
 
+export function isCopyKeyboardEvent(event: KeyboardEvent): boolean {
+  return event.key.toLocaleLowerCase() === 'c' && isCtrlOrCmdEvent(event) && !event.shiftKey && !event.altKey;
+}
+
 export function isEditableTarget(target: EventTarget | null) {
   return (
     target instanceof HTMLInputElement ||
