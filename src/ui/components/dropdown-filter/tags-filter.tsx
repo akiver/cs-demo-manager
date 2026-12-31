@@ -1,20 +1,9 @@
 import React, { type ReactNode } from 'react';
 import { useTags } from 'csdm/ui/tags/use-tags';
+import { TagValue } from 'csdm/ui/tags/tag-value';
 import { Trans } from '@lingui/react/macro';
 import { FilterCategory } from 'csdm/ui/components/dropdown-filter/filter-category';
-import { FilterValue } from 'csdm/ui/components/dropdown-filter/filter-value';
 import { FilterActions } from 'csdm/ui/components/dropdown-filter/filter-actions';
-
-function ColorIndicator({ color }: { color: string }) {
-  return (
-    <div
-      className="size-12 rounded-full border border-gray-300"
-      style={{
-        backgroundColor: color,
-      }}
-    />
-  );
-}
 
 type Props = {
   selectedTagIds: string[];
@@ -50,14 +39,7 @@ export function TagsFilter({ selectedTagIds, onChange, hasActiveFilter, title }:
 
           onChange(newSelectedTagIds);
         };
-        return (
-          <FilterValue key={tag.id} isSelected={isSelected} onClick={onClick}>
-            <div className="flex items-center gap-x-8">
-              <ColorIndicator color={tag.color} />
-              <span>{tag.name}</span>
-            </div>
-          </FilterValue>
-        );
+        return <TagValue key={tag.id} tag={tag} isSelected={isSelected} onClick={onClick} />;
       })}
     </FilterCategory>
   );
