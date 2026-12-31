@@ -26,6 +26,7 @@ export type TeamHeatmapFilter = {
   games: Game[];
   mapName: string;
   maxRounds: number[];
+  onlyWithBannedPlayers: boolean;
   sides: TeamNumber[];
   sources: DemoSource[];
   startDate: string | undefined;
@@ -46,6 +47,7 @@ export type PlayerHeatmapFilter = {
   endDate: string | undefined;
   gameModes: GameMode[];
   maxRounds: number[];
+  onlyWithBannedPlayers: boolean;
   sides: TeamNumber[];
   sources: DemoSource[];
   radarLevel: RadarLevel;

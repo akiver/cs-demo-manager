@@ -21,6 +21,7 @@ export function useFetchPlayer() {
     gameModes,
     tagIds,
     maxRounds,
+    onlyWithBannedPlayers,
     startDate,
     endDate,
     comparisonPeriod,
@@ -40,6 +41,7 @@ export function useFetchPlayer() {
         gameModes,
         tagIds,
         maxRounds,
+        onlyWithBannedPlayers,
         comparisonPeriod,
         ...filters,
       };
@@ -52,6 +54,7 @@ export function useFetchPlayer() {
         ranking: filters?.ranking ?? ranking,
         tagIds: filters?.tagIds ?? tagIds,
         maxRounds: filters?.maxRounds ?? maxRounds,
+        onlyWithBannedPlayers: filters?.onlyWithBannedPlayers ?? onlyWithBannedPlayers,
         startDate: filters && 'startDate' in filters ? filters.startDate : startDate,
         endDate: filters && 'endDate' in filters ? filters.endDate : endDate,
         comparisonPeriod: filters && 'comparisonPeriod' in filters ? filters.comparisonPeriod : comparisonPeriod,

@@ -16,10 +16,22 @@ import { MatchLengthFilter } from 'csdm/ui/components/dropdown-filter/match-leng
 import { useMatchesSettings } from 'csdm/ui/settings/use-matches-settings';
 import { DemoTypesFilter } from 'csdm/ui/components/dropdown-filter/demo-types-filter';
 import { GameFilter } from 'csdm/ui/components/dropdown-filter/game-filter';
+import { BannedPlayersFilter } from 'csdm/ui/components/dropdown-filter/banned-players-filter';
 
 export function MatchesFilterDropdown() {
   const areMatchesLoaded = useMatchesLoaded();
-  const { sources, gameModes, games, ranking, tagIds, startDate, endDate, maxRounds, demoTypes } = useMatchesSettings();
+  const {
+    sources,
+    gameModes,
+    games,
+    ranking,
+    tagIds,
+    startDate,
+    endDate,
+    maxRounds,
+    demoTypes,
+    onlyWithBannedPlayers,
+  } = useMatchesSettings();
   const fetchMatches = useFetchMatches();
   const {
     activeFilterCount,
@@ -64,6 +76,11 @@ export function MatchesFilterDropdown() {
   const onDemoTypesChanged = async (demoTypes: DemoType[]) => {
     await fetchMatches({
       demoTypes,
+    });
+  };
+  const onBannedPlayersChange = async (onlyWithBannedPlayers: boolean) => {
+    await fetchMatches({
+      onlyWithBannedPlayers,
     });
   };
   const onPeriodChange = async (range: DateRange | undefined) => {
@@ -125,6 +142,10 @@ export function MatchesFilterDropdown() {
           <FilterSeparator />
           <div className="p-8">
             <GameFilter selectedGames={games} onChange={onGamesChange} hasActiveFilter={hasActiveGamesFilter} />
+          </div>
+          <FilterSeparator />
+          <div className="p-8">
+            <BannedPlayersFilter isSelected={onlyWithBannedPlayers} onChange={onBannedPlayersChange} />
           </div>
         </div>
       </div>

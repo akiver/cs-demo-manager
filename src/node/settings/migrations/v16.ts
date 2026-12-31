@@ -5,6 +5,9 @@ const v16: Migration = {
   schemaVersion: 16,
   run: (settings: Settings) => {
     settings.analyze.computeTimeToDamage = true;
+    settings.matches.onlyWithBannedPlayers = false;
+    settings.playerProfile.onlyWithBannedPlayers = false;
+    settings.teamProfile.onlyWithBannedPlayers = false;
 
     return Promise.resolve(settings);
   },

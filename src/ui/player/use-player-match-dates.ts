@@ -7,7 +7,8 @@ import { useCurrentPlayerSteamId } from './use-current-player-steam-id';
 export function usePlayerMatchDates() {
   const client = useWebSocketClient();
   const steamId = useCurrentPlayerSteamId();
-  const { demoSources, games, demoTypes, ranking, gameModes, tagIds, maxRounds } = usePlayerProfileSettings();
+  const { demoSources, games, demoTypes, ranking, gameModes, tagIds, maxRounds, onlyWithBannedPlayers } =
+    usePlayerProfileSettings();
   const [matchDates, setMatchDates] = useState<string[] | undefined>(undefined);
 
   useEffect(() => {
@@ -24,6 +25,7 @@ export function usePlayerMatchDates() {
             gameModes,
             tagIds,
             maxRounds,
+            onlyWithBannedPlayers,
             startDate: undefined,
             endDate: undefined,
           },
@@ -36,7 +38,7 @@ export function usePlayerMatchDates() {
     };
 
     void fetchMatchDates();
-  }, [client, steamId, demoSources, games, demoTypes, ranking, gameModes, tagIds, maxRounds]);
+  }, [client, steamId, demoSources, games, demoTypes, ranking, gameModes, tagIds, maxRounds, onlyWithBannedPlayers]);
 
   return matchDates;
 }

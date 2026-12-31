@@ -22,6 +22,7 @@ export function usePlayerProfileSettings() {
     gameModes: settings.playerProfile.gameModes,
     tagIds: settings.playerProfile.tagIds,
     maxRounds: settings.playerProfile.maxRounds,
+    onlyWithBannedPlayers: settings.playerProfile.onlyWithBannedPlayers,
     startDate: settings.playerProfile.startDate,
     endDate: settings.playerProfile.endDate,
     ranking: settings.playerProfile.ranking,

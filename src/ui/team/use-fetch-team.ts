@@ -11,8 +11,18 @@ export function useFetchTeam() {
   const dispatch = useDispatch();
   const client = useWebSocketClient();
   const teamName = useCurrentTeamName();
-  const { updateSettings, demoSources, games, demoTypes, gameModes, tagIds, maxRounds, startDate, endDate } =
-    useTeamProfileSettings();
+  const {
+    updateSettings,
+    demoSources,
+    games,
+    demoTypes,
+    gameModes,
+    tagIds,
+    maxRounds,
+    onlyWithBannedPlayers,
+    startDate,
+    endDate,
+  } = useTeamProfileSettings();
 
   return async (filters?: Partial<TeamFilters>) => {
     const requestId = window.crypto.randomUUID();
@@ -27,6 +37,7 @@ export function useFetchTeam() {
         gameModes,
         tagIds,
         maxRounds,
+        onlyWithBannedPlayers,
         ...filters,
       };
       dispatch(fetchTeamStart({ requestId }));
@@ -37,6 +48,7 @@ export function useFetchTeam() {
         demoTypes: filters?.demoTypes ?? demoTypes,
         tagIds: filters?.tagIds ?? tagIds,
         maxRounds: filters?.maxRounds ?? maxRounds,
+        onlyWithBannedPlayers: filters?.onlyWithBannedPlayers ?? onlyWithBannedPlayers,
         startDate: filters && 'startDate' in filters ? filters.startDate : startDate,
         endDate: filters && 'endDate' in filters ? filters.endDate : endDate,
       });

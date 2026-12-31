@@ -1,5 +1,6 @@
 import type { DemoSource, DemoType, Game, GameMode } from 'csdm/common/types/counter-strike';
 import { RankingFilter } from 'csdm/common/types/ranking-filter';
+import { hasBannedPlayers } from './has-banned-players';
 import { isDemoInPeriod } from './is-demo-in-period';
 
 export type MatchFilters = {
@@ -12,6 +13,7 @@ export type MatchFilters = {
   gameModes: GameMode[];
   tagIds: string[];
   maxRounds: number[];
+  onlyWithBannedPlayers: boolean;
 };
 
 // oxlint-disable-next-line typescript/no-explicit-any
@@ -42,6 +44,10 @@ export function applyMatchFilters(query: any, filters: MatchFilters) {
 
   if (filters.maxRounds.length > 0) {
     query = query.where('matches.max_rounds', 'in', filters.maxRounds);
+  }
+
+  if (filters.onlyWithBannedPlayers) {
+    query = query.where(hasBannedPlayers());
   }
 
   if (filters.tagIds.length > 0) {

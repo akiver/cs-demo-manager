@@ -20,7 +20,8 @@ import { useMaps } from 'csdm/ui/maps/use-maps';
 export function TeamHeatmap() {
   const showToast = useShowToast();
   const dispatch = useDispatch();
-  const { games, tagIds, demoSources, demoTypes, startDate, endDate, gameModes, maxRounds } = useTeamProfileSettings();
+  const { games, tagIds, demoSources, demoTypes, startDate, endDate, gameModes, maxRounds, onlyWithBannedPlayers } =
+    useTeamProfileSettings();
   const game = games.includes(Game.CSGO) ? Game.CSGO : Game.CS2;
   const client = useWebSocketClient();
   const teamName = useCurrentTeamName();
@@ -43,6 +44,7 @@ export function TeamHeatmap() {
         games,
         mapName: newMapName,
         maxRounds,
+        onlyWithBannedPlayers,
         players: filters?.players ?? players,
         radarLevel: filters?.radarLevel ?? radarLevel,
         sides: filters?.sides ?? sides,

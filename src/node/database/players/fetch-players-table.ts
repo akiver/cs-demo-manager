@@ -163,6 +163,7 @@ export async function fetchPlayersTable(filter: PlayersTableFilter): Promise<Pla
         gameModes: [],
         tagIds: [],
         maxRounds: [],
+        onlyWithBannedPlayers: false,
       },
     }),
   ]);

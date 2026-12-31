@@ -20,7 +20,7 @@ import { fetchPointsSuccess } from './player-heatmap-actions';
 export function PlayerHeatmap() {
   const showToast = useShowToast();
   const dispatch = useDispatch();
-  const { games, tagIds, demoSources, demoTypes, startDate, endDate, gameModes, maxRounds } =
+  const { games, tagIds, demoSources, demoTypes, startDate, endDate, gameModes, maxRounds, onlyWithBannedPlayers } =
     usePlayerProfileSettings();
   const game = games.includes(Game.CSGO) ? Game.CSGO : Game.CS2;
   const client = useWebSocketClient();
@@ -46,6 +46,7 @@ export function PlayerHeatmap() {
         demoTypes,
         gameModes,
         maxRounds,
+        onlyWithBannedPlayers,
         sides: filters?.sides ?? sides,
         radarLevel: filters?.radarLevel ?? radarLevel,
         sources: demoSources,

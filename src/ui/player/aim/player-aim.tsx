@@ -20,8 +20,18 @@ const MIN_SPRAY_COUNT_FOR_COLOR = 20;
 export function PlayerAim() {
   const client = useWebSocketClient();
   const steamId = useCurrentPlayerSteamId();
-  const { demoSources, games, demoTypes, ranking, gameModes, tagIds, maxRounds, startDate, endDate } =
-    usePlayerProfileSettings();
+  const {
+    demoSources,
+    games,
+    demoTypes,
+    ranking,
+    gameModes,
+    tagIds,
+    maxRounds,
+    onlyWithBannedPlayers,
+    startDate,
+    endDate,
+  } = usePlayerProfileSettings();
   const [status, setStatus] = useState<Status>(Status.Loading);
   const [averages, setAverages] = useState<WeaponAverageSpray[]>([]);
   const [previousAverages, setPreviousAverages] = useState<WeaponAverageSpray[]>([]);
@@ -41,6 +51,7 @@ export function PlayerAim() {
           gameModes,
           tagIds,
           maxRounds,
+          onlyWithBannedPlayers,
           startDate,
           endDate,
         },
@@ -74,6 +85,7 @@ export function PlayerAim() {
     gameModes,
     tagIds,
     maxRounds,
+    onlyWithBannedPlayers,
     startDate,
     endDate,
     previousPeriod,

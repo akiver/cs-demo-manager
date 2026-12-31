@@ -3,6 +3,7 @@ import type { Point } from 'csdm/common/types/point';
 import { HeatmapEvent } from 'csdm/common/types/heatmap-event';
 import { db } from 'csdm/node/database/database';
 import { RadarLevel } from 'csdm/ui/maps/radar-level';
+import { hasBannedPlayers } from 'csdm/node/database/match/has-banned-players';
 import { isDemoInPeriod } from 'csdm/node/database/match/is-demo-in-period';
 
 function buildQuery(filters: PlayerHeatmapFilter) {
@@ -39,6 +40,10 @@ function buildQuery(filters: PlayerHeatmapFilter) {
 
   if (filters.maxRounds.length > 0) {
     query = query.where('max_rounds', 'in', filters.maxRounds);
+  }
+
+  if (filters.onlyWithBannedPlayers) {
+    query = query.where(hasBannedPlayers());
   }
 
   if (filters.sides.length > 0) {

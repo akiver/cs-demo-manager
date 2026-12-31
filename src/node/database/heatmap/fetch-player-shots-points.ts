@@ -1,6 +1,7 @@
 import type { Point } from 'csdm/common/types/point';
 import type { PlayerHeatmapFilter } from 'csdm/common/types/heatmap-filters';
 import { db } from 'csdm/node/database/database';
+import { hasBannedPlayers } from 'csdm/node/database/match/has-banned-players';
 import { isDemoInPeriod } from 'csdm/node/database/match/is-demo-in-period';
 
 export async function fetchPlayerShotsPoints(filters: PlayerHeatmapFilter): Promise<Point[]> {
@@ -34,6 +35,10 @@ export async function fetchPlayerShotsPoints(filters: PlayerHeatmapFilter): Prom
 
   if (filters.maxRounds.length > 0) {
     query = query.where('max_rounds', 'in', filters.maxRounds);
+  }
+
+  if (filters.onlyWithBannedPlayers) {
+    query = query.where(hasBannedPlayers());
   }
 
   if (filters.sides.length > 0) {

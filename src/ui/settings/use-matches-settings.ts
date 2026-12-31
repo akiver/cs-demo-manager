@@ -26,5 +26,6 @@ export function useMatchesSettings() {
     endDate: settings.matches.endDate,
     ranking: settings.matches.ranking,
     demoTypes: settings.matches.demoTypes,
+    onlyWithBannedPlayers: settings.matches.onlyWithBannedPlayers,
   };
 }

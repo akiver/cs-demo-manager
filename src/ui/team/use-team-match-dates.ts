@@ -7,7 +7,8 @@ import { useCurrentTeamName } from './use-current-team-name';
 export function useTeamMatchDates() {
   const client = useWebSocketClient();
   const name = useCurrentTeamName();
-  const { demoSources, games, demoTypes, gameModes, tagIds, maxRounds } = useTeamProfileSettings();
+  const { demoSources, games, demoTypes, gameModes, tagIds, maxRounds, onlyWithBannedPlayers } =
+    useTeamProfileSettings();
   const [matchDates, setMatchDates] = useState<string[] | undefined>(undefined);
 
   useEffect(() => {
@@ -23,6 +24,7 @@ export function useTeamMatchDates() {
             gameModes,
             tagIds,
             maxRounds,
+            onlyWithBannedPlayers,
             startDate: undefined,
             endDate: undefined,
           },
@@ -35,7 +37,7 @@ export function useTeamMatchDates() {
     };
 
     void fetchMatchDates();
-  }, [client, name, demoSources, games, demoTypes, gameModes, tagIds, maxRounds]);
+  }, [client, name, demoSources, games, demoTypes, gameModes, tagIds, maxRounds, onlyWithBannedPlayers]);
 
   return matchDates;
 }

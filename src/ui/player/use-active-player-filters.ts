@@ -3,8 +3,18 @@ import { defaultSettings } from 'csdm/node/settings/default-settings';
 import { usePlayerProfileSettings } from '../settings/use-player-profile-settings';
 
 export function useActivePlayerFilters() {
-  const { demoSources, games, gameModes, demoTypes, ranking, tagIds, maxRounds, startDate, endDate } =
-    usePlayerProfileSettings();
+  const {
+    demoSources,
+    games,
+    gameModes,
+    demoTypes,
+    ranking,
+    tagIds,
+    maxRounds,
+    onlyWithBannedPlayers,
+    startDate,
+    endDate,
+  } = usePlayerProfileSettings();
 
   const hasActiveSourcesFilter = !areArraysValuesTheSame(defaultSettings.playerProfile.demoSources, demoSources);
   const hasActiveGamesFilter = !areArraysValuesTheSame(defaultSettings.playerProfile.games, games);
@@ -24,6 +34,7 @@ export function useActivePlayerFilters() {
     hasActiveTagsFilter,
     hasActiveGameLengthFilter,
     hasActiveRankingFilter,
+    onlyWithBannedPlayers,
   ].filter(Boolean).length;
 
   return {

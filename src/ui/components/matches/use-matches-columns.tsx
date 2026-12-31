@@ -132,9 +132,9 @@ export function useMatchesColumns(focus: MatchesFocus) {
       }),
       Cell: BansCell,
       width: 20,
+      noPadding: true,
       allowResize: false,
       allowMove: false,
-      allowSort: false,
     },
     {
       id: 'game',

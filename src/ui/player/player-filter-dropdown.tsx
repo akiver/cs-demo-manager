@@ -1,6 +1,7 @@
 import React from 'react';
 import type { DemoSource, DemoType, Game, GameMode } from 'csdm/common/types/counter-strike';
 import { DropdownFilter } from 'csdm/ui/components/dropdown-filter/dropdown-filter';
+import { BannedPlayersFilter } from 'csdm/ui/components/dropdown-filter/banned-players-filter';
 import { FilterSeparator } from 'csdm/ui/components/dropdown-filter/filter-separator';
 import { usePlayerProfileSettings } from 'csdm/ui/settings/use-player-profile-settings';
 import { useFetchPlayer } from './use-fetch-player';
@@ -15,7 +16,8 @@ import { DemoTypesFilter } from '../components/dropdown-filter/demo-types-filter
 import { GameFilter } from '../components/dropdown-filter/game-filter';
 
 export function PlayerFilterDropdown() {
-  const { demoSources, games, gameModes, ranking, tagIds, maxRounds, demoTypes } = usePlayerProfileSettings();
+  const { demoSources, games, gameModes, ranking, tagIds, maxRounds, demoTypes, onlyWithBannedPlayers } =
+    usePlayerProfileSettings();
   const fetchPlayer = useFetchPlayer();
   const {
     activeFilterCount,
@@ -60,6 +62,11 @@ export function PlayerFilterDropdown() {
   const onDemoTypesChange = async (demoTypes: DemoType[]) => {
     await fetchPlayer({
       demoTypes,
+    });
+  };
+  const onBannedPlayersChange = async (onlyWithBannedPlayers: boolean) => {
+    await fetchPlayer({
+      onlyWithBannedPlayers,
     });
   };
 
@@ -108,6 +115,10 @@ export function PlayerFilterDropdown() {
         <FilterSeparator />
         <div className="p-8">
           <GameFilter selectedGames={games} onChange={onGamesChange} hasActiveFilter={hasActiveGamesFilter} />
+        </div>
+        <FilterSeparator />
+        <div className="p-8">
+          <BannedPlayersFilter isSelected={onlyWithBannedPlayers} onChange={onBannedPlayersChange} />
         </div>
       </div>
     </DropdownFilter>

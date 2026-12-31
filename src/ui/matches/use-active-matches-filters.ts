@@ -3,7 +3,18 @@ import { useMatchesSettings } from 'csdm/ui/settings/use-matches-settings';
 import { defaultSettings } from 'csdm/node/settings/default-settings';
 
 export function useActiveMatchesFilters() {
-  const { sources, games, gameModes, ranking, tagIds, startDate, endDate, maxRounds, demoTypes } = useMatchesSettings();
+  const {
+    sources,
+    games,
+    gameModes,
+    ranking,
+    tagIds,
+    startDate,
+    endDate,
+    maxRounds,
+    demoTypes,
+    onlyWithBannedPlayers,
+  } = useMatchesSettings();
 
   const hasActiveSourcesFilter = !areArraysValuesTheSame(defaultSettings.matches.demoSources, sources);
   const hasActiveGameModesFilter = !areArraysValuesTheSame(defaultSettings.matches.gameModes, gameModes);
@@ -24,6 +35,7 @@ export function useActiveMatchesFilters() {
     hasActiveGameLengthFilter,
     hasActiveRankingFilter,
     hasActivePeriodFilter,
+    onlyWithBannedPlayers,
   ].filter(Boolean).length;
 
   return {

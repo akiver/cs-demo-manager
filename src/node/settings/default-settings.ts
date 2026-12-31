@@ -125,6 +125,7 @@ export const defaultSettings: Settings = {
     maxRounds: [],
     startDate: undefined,
     endDate: undefined,
+    onlyWithBannedPlayers: false,
     comparisonPeriod: undefined,
   },
   download: {
@@ -149,6 +150,7 @@ export const defaultSettings: Settings = {
     maxRounds: [],
     startDate: undefined,
     endDate: undefined,
+    onlyWithBannedPlayers: false,
   },
   players: {
     bans: [],
@@ -169,6 +171,7 @@ export const defaultSettings: Settings = {
     maxRounds: [],
     startDate: undefined,
     endDate: undefined,
+    onlyWithBannedPlayers: false,
   },
   ban: {
     ignoreBanBeforeFirstSeen: true,

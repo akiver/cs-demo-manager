@@ -106,6 +106,7 @@ export type PlayerProfileSettings = {
   gameModes: GameMode[];
   tagIds: string[];
   maxRounds: number[];
+  onlyWithBannedPlayers: boolean;
   startDate: string | undefined;
   endDate: string | undefined;
   comparisonPeriod: Period | undefined;
@@ -150,6 +151,7 @@ export type TeamProfileSettings = {
   gameModes: GameMode[];
   tagIds: string[];
   maxRounds: number[];
+  onlyWithBannedPlayers: boolean;
   startDate: string | undefined;
   endDate: string | undefined;
 };

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import type { ComponentType, ReactNode } from 'react';
 import { Trans } from '@lingui/react/macro';
 import { Button } from 'csdm/ui/components/buttons/button';
+import { CountBadge, CountBadgeVariant } from 'csdm/ui/components/count-badge';
 import { ChevronDownIcon } from 'csdm/ui/icons/chevron-down-icon';
 import { FilterIcon } from 'csdm/ui/icons/filter-icon';
 import { useOutsideClick } from 'csdm/ui/hooks/use-outside-click';
@@ -54,11 +55,7 @@ export function DropdownFilter({ children, isDisabled, activeFilterCount = 0, la
         <div className="flex items-center gap-x-8">
           <Icon className="size-12" />
           {label ?? <Trans context="Button">Filters</Trans>}
-          {activeFilterCount > 0 && (
-            <span className="flex h-16 min-w-16 items-center justify-center rounded-full bg-orange-700 px-4 text-caption font-semibold text-gray-50">
-              {activeFilterCount}
-            </span>
-          )}
+          {activeFilterCount > 0 && <CountBadge count={activeFilterCount} variant={CountBadgeVariant.Warning} />}
           <ChevronDownIcon className="size-16" />
         </div>
       </Button>

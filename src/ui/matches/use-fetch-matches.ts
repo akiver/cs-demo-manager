@@ -8,8 +8,19 @@ import { useMatchesSettings } from 'csdm/ui/settings/use-matches-settings';
 export function useFetchMatches() {
   const dispatch = useDispatch();
   const client = useWebSocketClient();
-  const { updateSettings, sources, games, gameModes, ranking, startDate, endDate, tagIds, maxRounds, demoTypes } =
-    useMatchesSettings();
+  const {
+    updateSettings,
+    sources,
+    games,
+    gameModes,
+    ranking,
+    startDate,
+    endDate,
+    tagIds,
+    maxRounds,
+    demoTypes,
+    onlyWithBannedPlayers,
+  } = useMatchesSettings();
 
   return async (options?: Partial<FetchMatchesTablePayload>) => {
     try {
@@ -23,6 +34,7 @@ export function useFetchMatches() {
         maxRounds: options?.maxRounds ?? maxRounds,
         startDate: options && 'startDate' in options ? options.startDate : startDate,
         endDate: options && 'endDate' in options ? options.endDate : endDate,
+        onlyWithBannedPlayers: options?.onlyWithBannedPlayers ?? onlyWithBannedPlayers,
       };
       dispatch(fetchMatchesStart());
       await updateSettings(payload);
