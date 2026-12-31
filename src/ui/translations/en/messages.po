@@ -1357,6 +1357,8 @@ msgstr "Last 5 years"
 
 #: src/ui/components/dropdown-filter/period-summary.tsx
 #: src/ui/matches/table/match-count.tsx
+#: src/ui/player/player-filter-dropdown.tsx
+#: src/ui/team/team-filter-dropdown.tsx
 msgid "{matchCount, plural, one {# match} other {# matches}}"
 msgstr "{matchCount, plural, one {# match} other {# matches}}"
 

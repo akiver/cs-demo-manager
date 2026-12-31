@@ -1,6 +1,11 @@
 import React from 'react';
+import { Plural } from '@lingui/react/macro';
 import type { DemoSource, DemoType, Game, GameMode } from 'csdm/common/types/counter-strike';
 import { DropdownFilter } from 'csdm/ui/components/dropdown-filter/dropdown-filter';
+import { FilterFooter } from 'csdm/ui/components/dropdown-filter/filter-footer';
+import { defaultSettings } from 'csdm/node/settings/default-settings';
+import { Status } from 'csdm/common/types/status';
+import { usePlayerState } from './use-player-state';
 import { BannedPlayersFilter } from 'csdm/ui/components/dropdown-filter/banned-players-filter';
 import { FilterSeparator } from 'csdm/ui/components/dropdown-filter/filter-separator';
 import { usePlayerProfileSettings } from 'csdm/ui/settings/use-player-profile-settings';
@@ -16,11 +21,25 @@ import { DemoTypesFilter } from '../components/dropdown-filter/demo-types-filter
 import { GameFilter } from '../components/dropdown-filter/game-filter';
 
 export function PlayerFilterDropdown() {
-  const { demoSources, games, gameModes, ranking, tagIds, maxRounds, demoTypes, onlyWithBannedPlayers } =
-    usePlayerProfileSettings();
+  const { status, player } = usePlayerState();
+  const matchCount = status === Status.Success ? player?.matchCount : undefined;
+  const {
+    demoSources,
+    games,
+    gameModes,
+    ranking,
+    tagIds,
+    maxRounds,
+    demoTypes,
+    onlyWithBannedPlayers,
+    startDate,
+    endDate,
+    comparisonPeriod,
+  } = usePlayerProfileSettings();
   const fetchPlayer = useFetchPlayer();
   const {
     activeFilterCount,
+    hasActiveFilter,
     hasActiveGamesFilter,
     hasActiveSourcesFilter,
     hasActiveTagsFilter,
@@ -70,8 +89,29 @@ export function PlayerFilterDropdown() {
     });
   };
 
+  const onClearClick = async () => {
+    // The periods have their own menu, so they are not cleared with the filters of this one.
+    await fetchPlayer({
+      ...defaultSettings.playerProfile,
+      startDate,
+      endDate,
+      comparisonPeriod,
+    });
+  };
+
   return (
-    <DropdownFilter activeFilterCount={activeFilterCount}>
+    <DropdownFilter
+      activeFilterCount={activeFilterCount}
+      footer={
+        <FilterFooter hasActiveFilter={hasActiveFilter} onClearClick={onClearClick}>
+          {matchCount !== undefined && (
+            <p className="selectable">
+              <Plural value={matchCount} one="# match" other="# matches" />
+            </p>
+          )}
+        </FilterFooter>
+      }
+    >
       <div className="w-[424px]">
         <div className="p-8">
           <SourcesFilter

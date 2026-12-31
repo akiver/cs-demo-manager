@@ -1,6 +1,9 @@
 import React from 'react';
 import type { DemoSource, DemoType, Game } from 'csdm/common/types/counter-strike';
 import { DropdownFilter } from 'csdm/ui/components/dropdown-filter/dropdown-filter';
+import { FilterFooter } from 'csdm/ui/components/dropdown-filter/filter-footer';
+import { defaultSettings } from 'csdm/node/settings/default-settings';
+import { DemosCount } from 'csdm/ui/demos/table/demos-count';
 import { useDemosLoaded } from 'csdm/ui/demos/use-demos-loaded';
 import { FilterSeparator } from 'csdm/ui/components/dropdown-filter/filter-separator';
 import { formatDate, type DateRange } from 'csdm/common/date/date-range';
@@ -18,8 +21,14 @@ import { GameFilter } from 'csdm/ui/components/dropdown-filter/game-filter';
 export function DemosFilterDropdown() {
   const areDemosLoaded = useDemosLoaded();
   const { sources, types, games, tagIds, startDate, endDate, analysisStatus, updateSettings } = useDemosSettings();
-  const { activeFilterCount, hasActiveSourcesFilter, hasActiveTagsFilter, hasActiveTypesFilter, hasActiveGamesFilter } =
-    useActiveDemosFilters();
+  const {
+    activeFilterCount,
+    hasActiveFilter,
+    hasActiveSourcesFilter,
+    hasActiveTagsFilter,
+    hasActiveTypesFilter,
+    hasActiveGamesFilter,
+  } = useActiveDemosFilters();
   const fetchDemos = useFetchDemos();
 
   const onPeriodChange = async (range: DateRange | undefined) => {
@@ -56,8 +65,24 @@ export function DemosFilterDropdown() {
     });
   };
 
+  const onClearClick = async () => {
+    // The analysis status is filtered in the UI, so fetching demos doesn't save it.
+    await updateSettings({
+      analysisStatus: defaultSettings.demos.analysisStatus,
+    });
+    await fetchDemos(defaultSettings.demos);
+  };
+
   return (
-    <DropdownFilter isDisabled={!areDemosLoaded} activeFilterCount={activeFilterCount}>
+    <DropdownFilter
+      isDisabled={!areDemosLoaded}
+      activeFilterCount={activeFilterCount}
+      footer={
+        <FilterFooter hasActiveFilter={hasActiveFilter} onClearClick={onClearClick}>
+          {areDemosLoaded && <DemosCount />}
+        </FilterFooter>
+      }
+    >
       <div className="flex">
         <div className="flex flex-col p-8">
           <PeriodFilter startDate={startDate} endDate={endDate} onRangeChange={onPeriodChange} />
