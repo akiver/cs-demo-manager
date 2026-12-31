@@ -10,14 +10,18 @@ type Props = {
   selectedSources: DemoSource[];
   onChange: (sources: DemoSource[]) => void;
   hasActiveFilter: boolean;
+  availableSources?: DemoSource[];
 };
 
-export function SourcesFilter({ selectedSources, onChange, hasActiveFilter }: Props) {
-  const sources = useDemoSources();
+export function SourcesFilter({ selectedSources, onChange, hasActiveFilter, availableSources = [] }: Props) {
+  const allSources = useDemoSources();
+  const sources =
+    availableSources.length > 0
+      ? allSources.filter(({ value }) => availableSources.includes(value) || selectedSources.includes(value))
+      : allSources;
 
   const onSelectAllClick = () => {
-    const allSources = sources.map((source) => source.value);
-    onChange(allSources);
+    onChange(sources.map((source) => source.value));
   };
 
   const onClearClick = () => {

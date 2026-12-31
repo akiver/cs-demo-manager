@@ -9,6 +9,7 @@ import {
 } from './renderer-process/initialize-application-handler';
 import type { FetchMatchesTablePayload } from './renderer-process/match/fetch-matches-table-handler';
 import { fetchMatchesTableHandler } from './renderer-process/match/fetch-matches-table-handler';
+import { fetchMatchesSourcesHandler } from './renderer-process/match/fetch-matches-sources-handler';
 import { fetchMatchByChecksumHandler } from './renderer-process/match/fetch-match-by-checksum-handler';
 import { fetchMatchHeatmapPointsHandler } from './renderer-process/match/fetch-match-heatmap-points-handler';
 import type {
@@ -150,7 +151,7 @@ import {
   generateMatchPositionsHandler,
   type GenerateMatchPositionsPayload,
 } from './renderer-process/match/generate-match-positions-handler';
-import type { Game } from 'csdm/common/types/counter-strike';
+import type { DemoSource, Game } from 'csdm/common/types/counter-strike';
 import {
   updatePlayerCommentHandler,
   type UpdatePlayerCommentPayload,
@@ -249,6 +250,7 @@ export interface RendererMessageHandlers {
   [RendererClientMessageName.DeleteEmbeddedDatabaseData]: Handler;
   [RendererClientMessageName.OptimizeDatabase]: Handler<OptimizeDatabasePayload>;
   [RendererClientMessageName.FetchMatchesTable]: Handler<FetchMatchesTablePayload, MatchTable[]>;
+  [RendererClientMessageName.FetchMatchesSources]: Handler<void, DemoSource[]>;
   [RendererClientMessageName.FetchMatchByChecksum]: Handler<string, Match>;
   [RendererClientMessageName.FetchMatchHeatmapPoints]: Handler<MatchHeatmapFilter, Point[]>;
   [RendererClientMessageName.FetchTeamHeatmapPoints]: Handler<TeamHeatmapFilter, Point[]>;
@@ -383,6 +385,7 @@ export const rendererHandlers: RendererMessageHandlers = {
   [RendererClientMessageName.DeleteEmbeddedDatabaseData]: deleteEmbeddedDatabaseDataHandler,
   [RendererClientMessageName.OptimizeDatabase]: optimizeDatabaseHandler,
   [RendererClientMessageName.FetchMatchesTable]: fetchMatchesTableHandler,
+  [RendererClientMessageName.FetchMatchesSources]: fetchMatchesSourcesHandler,
   [RendererClientMessageName.FetchMatchByChecksum]: fetchMatchByChecksumHandler,
   [RendererClientMessageName.FetchMatchHeatmapPoints]: fetchMatchHeatmapPointsHandler,
   [RendererClientMessageName.FetchTeamHeatmapPoints]: fetchTeamHeatmapPointsHandler,

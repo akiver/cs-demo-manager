@@ -11,6 +11,7 @@ import { FilterSeparator } from 'csdm/ui/components/dropdown-filter/filter-separ
 import { RankingFilter } from 'csdm/common/types/ranking-filter';
 import { useMatchesLoaded } from 'csdm/ui/matches/use-matches-loaded';
 import { useFetchMatches } from 'csdm/ui/matches/use-fetch-matches';
+import { useMatchesSources } from 'csdm/ui/matches/use-matches-sources';
 import { formatDate, type DateRange } from 'csdm/common/date/date-range';
 import { defaultSettings } from 'csdm/node/settings/default-settings';
 import { MatchCount } from 'csdm/ui/matches/table/match-count';
@@ -23,6 +24,7 @@ import { BannedPlayersFilter } from 'csdm/ui/components/dropdown-filter/banned-p
 
 export function MatchesFilterDropdown() {
   const areMatchesLoaded = useMatchesLoaded();
+  const matchesSources = useMatchesSources();
   const {
     sources,
     gameModes,
@@ -122,10 +124,6 @@ export function MatchesFilterDropdown() {
           </div>
           <FilterSeparator />
           <div className="p-8">
-            <RankingSelect selectedRanking={ranking ?? RankingFilter.All} onChange={onRankingChange} />
-          </div>
-          <FilterSeparator />
-          <div className="p-8">
             <BannedPlayersFilter isSelected={onlyWithBannedPlayers} onChange={onBannedPlayersChange} />
           </div>
         </div>
@@ -135,6 +133,7 @@ export function MatchesFilterDropdown() {
               selectedSources={sources}
               onChange={onSourcesChange}
               hasActiveFilter={hasActiveSourcesFilter}
+              availableSources={matchesSources}
             />
           </div>
           <FilterSeparator />
@@ -164,6 +163,10 @@ export function MatchesFilterDropdown() {
               onChange={onDemoTypesChanged}
               hasActiveFilter={hasActiveDemoTypesFilter}
             />
+          </div>
+          <FilterSeparator />
+          <div className="p-8">
+            <RankingSelect selectedRanking={ranking ?? RankingFilter.All} onChange={onRankingChange} />
           </div>
         </div>
       </div>

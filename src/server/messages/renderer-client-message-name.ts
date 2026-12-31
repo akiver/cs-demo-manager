@@ -8,6 +8,7 @@ export const RendererClientMessageName = {
   DeleteEmbeddedDatabaseData: 'delete-embedded-database-data',
   OptimizeDatabase: 'optimize-database',
   FetchMatchesTable: 'fetch-matches-table',
+  FetchMatchesSources: 'fetch-matches-sources',
   FetchMatchByChecksum: 'fetch-match-by-checksum',
   FetchMatchGrenadesThrow: 'fetch-match-grenades-throw',
   FetchMatchFlashbangMatrixRows: 'fetch-match-flashbang-matrix-rows',
