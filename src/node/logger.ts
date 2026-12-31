@@ -5,6 +5,7 @@ import fs from 'fs-extra';
 import type { FSWatcher } from 'chokidar';
 import { watch } from 'chokidar';
 import { getLogFolderPath } from 'csdm/node/filesystem/get-app-log-folder-path';
+import { bytesToMegabytes } from 'csdm/common/math/bytes-to-megabytes';
 
 export interface ILogger {
   debug: (...data: any[]) => void;
@@ -171,7 +172,7 @@ class Logger implements ILogger {
 
   private clearLogsIfFileMaxSizeReached = async () => {
     const { size } = await fs.stat(this.logFilePath);
-    const fileSizeInMegabytes = size / (1024 * 1024);
+    const fileSizeInMegabytes = bytesToMegabytes(size);
     if (fileSizeInMegabytes > 1) {
       await this.clear();
     }

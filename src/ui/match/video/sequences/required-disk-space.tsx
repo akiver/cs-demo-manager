@@ -1,5 +1,7 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
+import { bytesToGigabytes } from 'csdm/common/math/bytes-to-gigabytes';
+import { bytesToMegabytes } from 'csdm/common/math/bytes-to-megabytes';
 import { roundNumber } from 'csdm/common/math/round-number';
 import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 
@@ -23,8 +25,8 @@ type Props = {
 
 export function RequiredDiskSpace({ bytes }: Props) {
   const minimumGigabyteWarning = 20;
-  const mb = bytes / 1024 / 1024;
-  const gb = mb / 1024;
+  const mb = bytesToMegabytes(bytes);
+  const gb = bytesToGigabytes(bytes);
 
   return (
     <span className={gb >= minimumGigabyteWarning ? 'text-red-600' : undefined}>

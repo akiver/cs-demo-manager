@@ -17,6 +17,7 @@ import { ErrorCode } from 'csdm/common/error-code';
 import { AddVideoToQueueErrorDialog } from './add-video-to-queue-error-dialog';
 import { getPlaybackErrorMessageFromErrorCode } from '../../shared/get-playback-error-from-error-code';
 import { RoutePath } from 'csdm/ui/routes-paths';
+import { bytesToGigabytes } from 'csdm/common/math/bytes-to-gigabytes';
 import { roundNumber } from 'csdm/common/math/round-number';
 import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 
@@ -61,7 +62,7 @@ export function AddVideoToQueueButton() {
       setIsAddingVideoToQueue(false);
     };
 
-    const gigabytes = roundNumber(requiredBytes / (1024 * 1024 * 1024), 2);
+    const gigabytes = roundNumber(bytesToGigabytes(requiredBytes), 2);
     if (gigabytes > 40) {
       const requiredGigaBytes = formatNumber(gigabytes);
       showDialog(

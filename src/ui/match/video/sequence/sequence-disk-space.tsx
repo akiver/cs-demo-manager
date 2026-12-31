@@ -1,5 +1,6 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
+import { bytesToGigabytes } from 'csdm/common/math/bytes-to-gigabytes';
 import { roundNumber } from 'csdm/common/math/round-number';
 import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
 import { useSequenceForm } from '../sequence/use-sequence-form';
@@ -13,7 +14,7 @@ function useComputeRequiredDiskSpace() {
 
   const bytes = computeRequiredGigabyte(Number(sequence.startTick), Number(sequence.endTick), match.tickrate);
 
-  return roundNumber(bytes / (1024 * 1024 * 1024), 2);
+  return roundNumber(bytesToGigabytes(bytes), 2);
 }
 
 export function SequenceDiskSpace() {

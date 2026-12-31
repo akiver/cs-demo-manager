@@ -3,6 +3,7 @@ import { useSecondsToFormattedMinutes } from 'csdm/ui/hooks/use-seconds-to-forma
 import { CommentCell } from 'csdm/ui/components/table/cells/comment-cell';
 import { SourceCell } from 'csdm/ui/components/table/cells/source-cell';
 import { TagsCell } from 'csdm/ui/components/table/cells/tags-cell';
+import { bytesToMegabytes } from 'csdm/common/math/bytes-to-megabytes';
 import { roundNumber } from 'csdm/common/math/round-number';
 import { DemoStatusCell } from './demo-status-cell';
 import type { Column } from 'csdm/ui/components/table/table-types';
@@ -234,7 +235,7 @@ export function useDemosColumns() {
       maxWidth: 120,
       textAlign: 'right',
       formatter: (bytes: number) => {
-        return formatNumber(roundNumber(bytes / (1024 * 1024), 1));
+        return formatNumber(roundNumber(bytesToMegabytes(bytes), 1));
       },
     },
     {
