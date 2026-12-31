@@ -3,7 +3,7 @@ import { useDemosSettings } from 'csdm/ui/settings/use-demos-settings';
 import { defaultSettings } from 'csdm/node/settings/default-settings';
 
 export function useActiveDemosFilters() {
-  const { sources, types, games, tagIds, startDate, endDate, analysisStatus } = useDemosSettings();
+  const { sources, types, games, tagIds, startDate, endDate, analysisStatuses } = useDemosSettings();
 
   const hasActiveSourcesFilter = !areArraysValuesTheSame(defaultSettings.demos.sources, sources);
   const hasActiveTypesFilter = !areArraysValuesTheSame(defaultSettings.demos.types, types);
@@ -11,7 +11,10 @@ export function useActiveDemosFilters() {
   const hasActiveTagsFilter = !areArraysValuesTheSame(defaultSettings.demos.tagIds, tagIds);
   const hasActivePeriodFilter =
     defaultSettings.demos.startDate !== startDate || defaultSettings.demos.endDate !== endDate;
-  const hasActiveAnalysisStatusFilter = defaultSettings.demos.analysisStatus !== analysisStatus;
+  const hasActiveAnalysisStatusesFilter = !areArraysValuesTheSame(
+    defaultSettings.demos.analysisStatuses,
+    analysisStatuses,
+  );
 
   const activeFilterCount = [
     hasActiveSourcesFilter,
@@ -19,7 +22,7 @@ export function useActiveDemosFilters() {
     hasActiveGamesFilter,
     hasActiveTagsFilter,
     hasActivePeriodFilter,
-    hasActiveAnalysisStatusFilter,
+    hasActiveAnalysisStatusesFilter,
   ].filter(Boolean).length;
 
   return {
@@ -29,5 +32,6 @@ export function useActiveDemosFilters() {
     hasActiveTagsFilter,
     hasActiveTypesFilter,
     hasActiveGamesFilter,
+    hasActiveAnalysisStatusesFilter,
   };
 }

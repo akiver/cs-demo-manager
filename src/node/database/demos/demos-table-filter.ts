@@ -8,5 +8,5 @@ export type DemosTableFilter = {
   tagIds: string[];
   startDate: string | undefined;
   endDate: string | undefined;
-  analysisStatus: AnalysisStatusFilter;
+  analysisStatuses: AnalysisStatusFilter[];
 };

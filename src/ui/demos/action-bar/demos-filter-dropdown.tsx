@@ -12,7 +12,7 @@ import { SourcesFilter } from 'csdm/ui/components/dropdown-filter/sources-filter
 import { TagsFilter } from 'csdm/ui/components/dropdown-filter/tags-filter';
 import { useActiveDemosFilters } from 'csdm/ui/demos/use-active-demos-filters';
 import { useFetchDemos } from 'csdm/ui/demos/use-fetch-demos';
-import { AnalysisStatusSelect } from 'csdm/ui/components/dropdown-filter/analysis-status-select';
+import { AnalysisStatusesFilter } from 'csdm/ui/components/dropdown-filter/analysis-statuses-filter';
 import type { AnalysisStatusFilter } from 'csdm/common/types/analysis-status-filter';
 import { useDemosSettings } from 'csdm/ui/settings/use-demos-settings';
 import { DemoTypesFilter } from 'csdm/ui/components/dropdown-filter/demo-types-filter';
@@ -20,7 +20,7 @@ import { GameFilter } from 'csdm/ui/components/dropdown-filter/game-filter';
 
 export function DemosFilterDropdown() {
   const areDemosLoaded = useDemosLoaded();
-  const { sources, types, games, tagIds, startDate, endDate, analysisStatus, updateSettings } = useDemosSettings();
+  const { sources, types, games, tagIds, startDate, endDate, analysisStatuses, updateSettings } = useDemosSettings();
   const {
     activeFilterCount,
     hasActiveFilter,
@@ -28,6 +28,7 @@ export function DemosFilterDropdown() {
     hasActiveTagsFilter,
     hasActiveTypesFilter,
     hasActiveGamesFilter,
+    hasActiveAnalysisStatusesFilter,
   } = useActiveDemosFilters();
   const fetchDemos = useFetchDemos();
 
@@ -54,9 +55,9 @@ export function DemosFilterDropdown() {
       games,
     });
   };
-  const onAnalysisStatusChange = async (analysisStatus: AnalysisStatusFilter) => {
+  const onAnalysisStatusesChange = async (analysisStatuses: AnalysisStatusFilter[]) => {
     await updateSettings({
-      analysisStatus,
+      analysisStatuses,
     });
   };
   const onTagsChange = async (tagIds: string[]) => {
@@ -66,9 +67,9 @@ export function DemosFilterDropdown() {
   };
 
   const onClearClick = async () => {
-    // The analysis status is filtered in the UI, so fetching demos doesn't save it.
+    // The analysis statuses are filtered in the UI, so fetching demos doesn't save them.
     await updateSettings({
-      analysisStatus: defaultSettings.demos.analysisStatus,
+      analysisStatuses: defaultSettings.demos.analysisStatuses,
     });
     await fetchDemos(defaultSettings.demos);
   };
@@ -115,7 +116,11 @@ export function DemosFilterDropdown() {
           </div>
           <FilterSeparator />
           <div className="p-8">
-            <AnalysisStatusSelect selectedStatus={analysisStatus} onChange={onAnalysisStatusChange} />
+            <AnalysisStatusesFilter
+              selectedStatuses={analysisStatuses}
+              onChange={onAnalysisStatusesChange}
+              hasActiveFilter={hasActiveAnalysisStatusesFilter}
+            />
           </div>
         </div>
       </div>

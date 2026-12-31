@@ -23,6 +23,6 @@ export function useDemosSettings() {
     startDate: settings.demos.startDate,
     endDate: settings.demos.endDate,
     tagIds: settings.demos.tagIds,
-    analysisStatus: settings.demos.analysisStatus,
+    analysisStatuses: settings.demos.analysisStatuses,
   };
 }

@@ -9,7 +9,7 @@ import type { DemosTableFilter } from 'csdm/node/database/demos/demos-table-filt
 export function useFetchDemos() {
   const client = useWebSocketClient();
   const dispatch = useDispatch();
-  const { updateSettings, sources, types, games, tagIds, startDate, endDate, analysisStatus } = useDemosSettings();
+  const { updateSettings, sources, types, games, tagIds, startDate, endDate, analysisStatuses } = useDemosSettings();
 
   return async (options?: Partial<DemosTableFilter>) => {
     try {
@@ -24,7 +24,7 @@ export function useFetchDemos() {
         tagIds: options?.tagIds ?? tagIds,
         startDate: options && 'startDate' in options ? options.startDate : startDate,
         endDate: options && 'endDate' in options ? options.endDate : endDate,
-        analysisStatus: options?.analysisStatus ?? analysisStatus,
+        analysisStatuses: options?.analysisStatuses ?? analysisStatuses,
       };
       dispatch(fetchDemosStart());
       const result = await client.send({

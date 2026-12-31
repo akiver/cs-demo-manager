@@ -2,7 +2,6 @@ import { CURRENT_SCHEMA_VERSION } from './schema-version';
 import type { Settings } from './settings';
 import { Page } from 'csdm/node/settings/page';
 import { RankingFilter } from 'csdm/common/types/ranking-filter';
-import { AnalysisStatusFilter } from 'csdm/common/types/analysis-status-filter';
 import { EncoderSoftware } from 'csdm/common/types/encoder-software';
 import { VideoContainer } from 'csdm/common/types/video-container';
 import { RecordingSystem } from 'csdm/common/types/recording-system';
@@ -33,7 +32,7 @@ export const defaultSettings: Settings = {
     games: [],
     startDate: undefined,
     endDate: undefined,
-    analysisStatus: AnalysisStatusFilter.All,
+    analysisStatuses: [],
   },
   pinnedPlayerSteamId: '',
   steamApiKey: '',

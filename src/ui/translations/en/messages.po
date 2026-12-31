@@ -1201,37 +1201,32 @@ msgctxt "Screen reader text of the dot displayed next to an active filter"
 msgid "Active filter"
 msgstr "Active filter"
 
-#: src/ui/components/dropdown-filter/analysis-status-select.tsx
-msgctxt "Option label for demo analysis status"
-msgid "All"
-msgstr "All"
-
-#: src/ui/components/dropdown-filter/analysis-status-select.tsx
+#: src/ui/components/dropdown-filter/analysis-statuses-filter.tsx
 msgctxt "Option label for demo analysis status"
 msgid "Not in database"
 msgstr "Not in database"
 
-#: src/ui/components/dropdown-filter/analysis-status-select.tsx
+#: src/ui/components/dropdown-filter/analysis-statuses-filter.tsx
 msgctxt "Option label for demo analysis status"
 msgid "Pending"
 msgstr "Pending"
 
-#: src/ui/components/dropdown-filter/analysis-status-select.tsx
+#: src/ui/components/dropdown-filter/analysis-statuses-filter.tsx
 msgctxt "Option label for demo analysis status"
 msgid "In progress"
 msgstr "In progress"
 
-#: src/ui/components/dropdown-filter/analysis-status-select.tsx
+#: src/ui/components/dropdown-filter/analysis-statuses-filter.tsx
 msgctxt "Option label for demo analysis status"
 msgid "In database"
 msgstr "In database"
 
-#: src/ui/components/dropdown-filter/analysis-status-select.tsx
+#: src/ui/components/dropdown-filter/analysis-statuses-filter.tsx
 msgctxt "Option label for demo analysis status"
 msgid "Error"
 msgstr "Error"
 
-#: src/ui/components/dropdown-filter/analysis-status-select.tsx
+#: src/ui/components/dropdown-filter/analysis-statuses-filter.tsx
 msgctxt "Demo analysis status"
 msgid "Status"
 msgstr "Status"
