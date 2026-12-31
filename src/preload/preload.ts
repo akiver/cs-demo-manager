@@ -34,7 +34,7 @@ import {
   getEmbeddedDatabaseLogFilePath,
 } from 'csdm/node/database/embedded/embedded-postgresql-paths';
 import { getImagesFolderPath } from 'csdm/node/filesystem/get-images-folder-path';
-import { onWindowError } from 'csdm/common/on-window-error';
+import { registerErrorHandlers } from 'csdm/common/register-error-handlers';
 import { elementToImage } from 'csdm/preload/element-to-image';
 import type { StartupBehavior } from 'csdm/common/types/startup-behavior';
 import { getAppInformation } from 'csdm/node/get-app-information';
@@ -50,10 +50,7 @@ import { writeJsonFile } from 'csdm/node/filesystem/write-json-file';
 import { ErrorCode } from 'csdm/common/error-code';
 import { getWebSocketServerPort } from 'csdm/server/port';
 
-window.addEventListener('error', onWindowError);
-window.addEventListener('unhandledrejection', (error) => {
-  logger.error(error.reason);
-});
+registerErrorHandlers();
 
 function handleError(error: unknown) {
   const code = getErrorCodeFromError(error);

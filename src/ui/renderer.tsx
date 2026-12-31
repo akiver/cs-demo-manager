@@ -3,20 +3,14 @@ document.title = 'CS Demo Manager';
 import React, { type ErrorInfo } from 'react';
 import ReactDOM from 'react-dom/client';
 import { RouterProvider } from 'react-router';
-import { onWindowError } from 'csdm/common/on-window-error';
+import { registerErrorHandlers } from 'csdm/common/register-error-handlers';
 import { router } from 'csdm/ui/router';
 import { ThemeName } from 'csdm/common/types/theme-name';
 import { isEditableTarget, isSelectAllKeyboardEvent } from 'csdm/ui/keyboard/keyboard';
 import { ROOT_ELEMENT_ID } from 'csdm/ui/shared/element-ids';
 import './index.css';
 
-window.addEventListener('error', onWindowError);
-window.addEventListener('unhandledrejection', (error) => {
-  logger.error(error);
-  if (error.reason.stack) {
-    logger.error(error.reason.stack);
-  }
-});
+registerErrorHandlers();
 window.addEventListener('keydown', (event) => {
   if (isSelectAllKeyboardEvent(event) && !isEditableTarget(event.target)) {
     event.preventDefault();
