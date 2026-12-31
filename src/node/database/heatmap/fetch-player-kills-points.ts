@@ -6,16 +6,16 @@ import { RadarLevel } from 'csdm/ui/maps/radar-level';
 import { hasBannedPlayers } from 'csdm/node/database/match/has-banned-players';
 import { isDemoInPeriod } from 'csdm/node/database/match/is-demo-in-period';
 
-function buildQuery(filters: PlayerHeatmapFilter) {
+function buildQuery(filters: PlayerHeatmapFilter, role: 'killer' | 'victim') {
   let query = db
     .selectFrom('kills')
     .innerJoin('matches', 'checksum', 'match_checksum')
     .innerJoin('demos', 'demos.checksum', 'matches.checksum')
-    .where('kills.killer_steam_id', '=', filters.steamId)
+    .where(`kills.${role}_steam_id`, '=', filters.steamId)
     .where('demos.map_name', '=', filters.mapName);
 
   if (filters.thresholdZ) {
-    query = query.where('killer_z', filters.radarLevel === RadarLevel.Upper ? '>=' : '<', filters.thresholdZ);
+    query = query.where(`${role}_z`, filters.radarLevel === RadarLevel.Upper ? '>=' : '<', filters.thresholdZ);
   }
 
   if (filters.startDate !== undefined && filters.endDate !== undefined) {
@@ -47,7 +47,7 @@ function buildQuery(filters: PlayerHeatmapFilter) {
   }
 
   if (filters.sides.length > 0) {
-    query = query.where('killer_side', 'in', filters.sides);
+    query = query.where(`${role}_side`, 'in', filters.sides);
   }
 
   if (filters.tagIds.length > 0) {
@@ -62,14 +62,14 @@ function buildQuery(filters: PlayerHeatmapFilter) {
 export async function fetchPlayerKillsPoints(filters: PlayerHeatmapFilter): Promise<Point[]> {
   switch (filters.event) {
     case HeatmapEvent.Kills: {
-      const query = buildQuery(filters).select(['killer_x as x', 'killer_y as y']);
+      const query = buildQuery(filters, 'killer').select(['killer_x as x', 'killer_y as y']);
 
       const points = await query.execute();
 
       return points;
     }
     case HeatmapEvent.Deaths: {
-      const query = buildQuery(filters).select(['victim_x as x', 'victim_y as y']);
+      const query = buildQuery(filters, 'victim').select(['victim_x as x', 'victim_y as y']);
 
       const points = await query.execute();
 
