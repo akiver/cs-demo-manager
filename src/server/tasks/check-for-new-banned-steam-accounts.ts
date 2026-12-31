@@ -19,6 +19,7 @@ export async function checkForNewBannedSteamAccounts() {
 
     const syncedSteamIds = await syncSteamAccountsWithPlayers();
     const newBannedSteamIds = await updateSteamAccountsFromSteam(syncedSteamIds);
+    await updateTimestamp(TimestampName.SyncWithSteam);
 
     if (newBannedSteamIds.length > 0) {
       server.broadcast({
@@ -42,7 +43,5 @@ export async function checkForNewBannedSteamAccounts() {
       });
       errorHasBeenNotified = true;
     }
-  } finally {
-    await updateTimestamp(TimestampName.SyncWithSteam);
   }
 }
