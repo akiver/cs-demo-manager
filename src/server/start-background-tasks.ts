@@ -14,16 +14,16 @@ export async function startBackgroundTasks() {
     return;
   }
 
-  listenForCounterStrikeClosed();
-  await downloadLastMatchesIfNecessary();
-
   const runScheduledTasks = async () => {
     await checkForNewBannedSteamAccounts();
   };
 
-  await runScheduledTasks();
   const intervalInMs = 3_600_000; // 1 hour
   scheduledTasksIntervalId = setInterval(runScheduledTasks, intervalInMs);
+
+  listenForCounterStrikeClosed();
+  await downloadLastMatchesIfNecessary();
+  await runScheduledTasks();
 }
 
 export function stopBackgroundTasks() {
