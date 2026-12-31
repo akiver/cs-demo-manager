@@ -6,7 +6,7 @@ export function ActiveFilterIndicator() {
 
   return (
     <div
-      className="z-1 size-8 rounded-full bg-orange-700"
+      className="z-1 size-8 shrink-0 rounded-full bg-orange-700"
       role="img"
       aria-label={t({
         context: 'Screen reader text of the dot displayed next to an active filter',

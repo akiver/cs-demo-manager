@@ -1237,15 +1237,9 @@ msgid "Status"
 msgstr "Status"
 
 #: src/ui/components/dropdown-filter/banned-players-filter.tsx
-#: src/ui/players/action-bar/ban-filter.tsx
-msgctxt "Ban filter title"
-msgid "Bans"
-msgstr "Bans"
-
-#: src/ui/components/dropdown-filter/banned-players-filter.tsx
 msgctxt "Match filter"
-msgid "With banned players"
-msgstr "With banned players"
+msgid "Only matches with banned players"
+msgstr "Only matches with banned players"
 
 #: src/ui/components/dropdown-filter/demo-types-filter.tsx
 msgctxt "Demo type"
@@ -7440,6 +7434,11 @@ msgstr "Game banned"
 msgctxt "Select option Steam ban status"
 msgid "Community banned"
 msgstr "Community banned"
+
+#: src/ui/players/action-bar/ban-filter.tsx
+msgctxt "Ban filter title"
+msgid "Bans"
+msgstr "Bans"
 
 #: src/ui/players/no-players.tsx
 msgid "No player found with current filters."
