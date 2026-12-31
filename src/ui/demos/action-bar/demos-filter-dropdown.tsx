@@ -84,8 +84,14 @@ export function DemosFilterDropdown() {
       }
     >
       <div className="flex">
-        <div className="flex flex-col p-8">
-          <PeriodFilter startDate={startDate} endDate={endDate} onRangeChange={onPeriodChange} />
+        <div className="w-[286px]">
+          <div className="p-8">
+            <PeriodFilter startDate={startDate} endDate={endDate} onRangeChange={onPeriodChange} />
+          </div>
+          <FilterSeparator />
+          <div className="p-8">
+            <GameFilter selectedGames={games} onChange={onGamesChange} hasActiveFilter={hasActiveGamesFilter} />
+          </div>
         </div>
         <div className="w-[424px] border-l border-l-gray-300">
           <div className="p-8">
@@ -110,10 +116,6 @@ export function DemosFilterDropdown() {
           <FilterSeparator />
           <div className="p-8">
             <AnalysisStatusSelect selectedStatus={analysisStatus} onChange={onAnalysisStatusChange} />
-          </div>
-          <FilterSeparator />
-          <div className="p-8">
-            <GameFilter selectedGames={games} onChange={onGamesChange} hasActiveFilter={hasActiveGamesFilter} />
           </div>
         </div>
       </div>
