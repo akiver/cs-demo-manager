@@ -11,6 +11,7 @@ import { CommentItem } from 'csdm/ui/components/context-menu/items/comment-item'
 import { CopyShareCodeItem } from 'csdm/ui/components/context-menu/items/copy-sharecode-item';
 import { RevealDemoInExplorerItem } from 'csdm/ui/components/context-menu/items/reveal-demo-in-explorer-item';
 import { RenameItem } from 'csdm/ui/components/context-menu/items/rename-item';
+import { CopyFileItem } from 'csdm/ui/components/context-menu/items/copy-file-item';
 import { CopyFilepathItem } from 'csdm/ui/components/context-menu/items/copy-filepath-item';
 import { useDialog } from 'csdm/ui/components/dialogs/use-dialog';
 import { MatchesTagsDialog } from 'csdm/ui/matches/dialogs/tags-dialog';
@@ -27,6 +28,7 @@ import { UpdateTeamNamesDialog } from '../dialogs/update-team-names-dialog';
 import { ContextMenuItem } from 'csdm/ui/components/context-menu/context-menu-item';
 import { Trans } from '@lingui/react/macro';
 import { lastArrayItem } from 'csdm/common/array/last-array-item';
+import { useCopyMatchesDemos } from './use-copy-matches-demos';
 
 type Props = {
   matchChecksums: string[];
@@ -36,6 +38,7 @@ type Props = {
 
 export function MatchContextMenu({ selectedMatches, matchChecksums, onCommentClick }: Props) {
   const { showDialog } = useDialog();
+  const copyMatchesDemos = useCopyMatchesDemos();
 
   if (selectedMatches.length === 0) {
     return null;
@@ -71,6 +74,10 @@ export function MatchContextMenu({ selectedMatches, matchChecksums, onCommentCli
     showDialog(<UpdateTeamNamesDialog matches={selectedMatches} />);
   };
 
+  const onCopyFileClick = () => {
+    void copyMatchesDemos(selectedMatches);
+  };
+
   return (
     <ContextMenu>
       <NavigateToMatchItem checksum={selectedMatch.checksum} siblingChecksums={matchChecksums} />
@@ -92,6 +99,7 @@ export function MatchContextMenu({ selectedMatches, matchChecksums, onCommentCli
       <ExportMatchesItem matches={selectedMatches} />
       <Separator />
       <CopyItem>
+        <CopyFileItem onClick={onCopyFileClick} />
         <CopyShareCodeItem shareCodes={shareCodes} />
         <CopyChecksumsItem checksums={checksums} />
         <CopyFilepathItem filepaths={filepaths} />

@@ -6992,6 +6992,10 @@ msgstr "No match found yet, you have to analyze demos to generate matches."
 msgid "{0, plural, one {# match selected} other {# matches selected}}"
 msgstr "{0, plural, one {# match selected} other {# matches selected}}"
 
+#: src/ui/matches/table/use-copy-matches-demos.tsx
+msgid "{missingDemoCount, plural, one {# demo not copied because its file no longer exists} other {# demos not copied because their files no longer exist}}"
+msgstr "{missingDemoCount, plural, one {# demo not copied because its file no longer exists} other {# demos not copied because their files no longer exist}}"
+
 #: src/ui/player/aim/player-aim.tsx
 msgid "Loading sprays…"
 msgstr "Loading sprays…"

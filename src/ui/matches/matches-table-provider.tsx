@@ -23,6 +23,9 @@ import { MatchesTagsDialog } from './dialogs/tags-dialog';
 import { usePinnedPlayerSteamId } from 'csdm/ui/settings/use-pinned-player-steamid';
 import { MatchesFocusContext } from 'csdm/ui/components/matches/matches-focus-context';
 import type { MatchesFocus } from 'csdm/ui/components/matches/matches-focus';
+import { isCopyKeyboardEvent } from 'csdm/ui/keyboard/keyboard';
+import { isCellTextSelected } from 'csdm/ui/components/table/is-cell-text-selected';
+import { useCopyMatchesDemos } from './table/use-copy-matches-demos';
 
 function getRowId(match: MatchTable): string {
   return match.checksum;
@@ -59,6 +62,7 @@ export function MatchesTableProvider({ children }: Props) {
   const matches = useMatches();
   const selectedChecksums = useSelectedMatchChecksums();
   const fuzzySearchText = useFuzzySearchText();
+  const copyMatchesDemos = useCopyMatchesDemos();
 
   const onContextMenu = (event: MouseEvent, table: TableInstance<MatchTable>) => {
     showContextMenu(
@@ -80,6 +84,17 @@ export function MatchesTableProvider({ children }: Props) {
   };
 
   const onKeyDown = (event: KeyboardEvent, table: TableInstance<MatchTable>) => {
+    if (isCopyKeyboardEvent(event)) {
+      if (isCellTextSelected()) {
+        return;
+      }
+
+      // Prevents the "Copy" item of the application menu from being triggered too.
+      event.preventDefault();
+      void copyMatchesDemos(table.getSelectedRows());
+      return;
+    }
+
     switch (event.key) {
       case 'Backspace': {
         const checksums = table.getSelectedRows().map((match) => match.checksum);
