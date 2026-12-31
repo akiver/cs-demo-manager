@@ -17,6 +17,7 @@ function applyFilters(filter: DemosTableFilter, demos: Demo[]) {
     let dateMatch = true;
     let tagsMatch = true;
     let sourceMatch = true;
+    let typeMatch = true;
     let gameMatch = true;
     if (startDate !== undefined && endDate !== undefined) {
       dateMatch = isDateInPeriod(demo.date, { startDate, endDate });
@@ -33,14 +34,14 @@ function applyFilters(filter: DemosTableFilter, demos: Demo[]) {
     }
 
     if (filter.types.length > 0) {
-      sourceMatch = filter.types.includes(demo.type);
+      typeMatch = filter.types.includes(demo.type);
     }
 
     if (filter.games.length > 0) {
       gameMatch = filter.games.includes(demo.game);
     }
 
-    return dateMatch && tagsMatch && sourceMatch && gameMatch;
+    return dateMatch && tagsMatch && sourceMatch && typeMatch && gameMatch;
   });
 
   return filteredDemos;
