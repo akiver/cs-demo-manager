@@ -9,6 +9,7 @@ export const RendererClientMessageName = {
   OptimizeDatabase: 'optimize-database',
   FetchMatchesTable: 'fetch-matches-table',
   FetchMatchesSources: 'fetch-matches-sources',
+  FetchMatchesDates: 'fetch-matches-dates',
   FetchMatchByChecksum: 'fetch-match-by-checksum',
   FetchMatchGrenadesThrow: 'fetch-match-grenades-throw',
   FetchMatchFlashbangMatrixRows: 'fetch-match-flashbang-matrix-rows',

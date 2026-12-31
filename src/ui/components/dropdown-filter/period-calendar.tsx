@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { formatISO, parseISO, subDays } from 'date-fns';
+import { parseISO, subDays } from 'date-fns';
 import { formatDate, type DateRange } from 'csdm/common/date/date-range';
 import type { Period } from 'csdm/common/types/period';
-import { DatePicker } from 'csdm/ui/components/date-picker';
-import { MatchDayButton } from './match-day-button';
+import { MatchDatePicker } from './match-date-picker';
 
 function getPeriodId({ startDate, endDate }: Period) {
   return `${startDate}-${endDate}`;
@@ -44,8 +43,6 @@ export function PeriodCalendar({
     }
   }
 
-  const daysWithMatches = new Set(matchDates);
-
   const onRangeChange = (range: DateRange | undefined) => {
     const startDate = formatDate(range?.from);
     const endDate = formatDate(range?.to);
@@ -60,7 +57,7 @@ export function PeriodCalendar({
   };
 
   return (
-    <DatePicker
+    <MatchDatePicker
       startDate={pendingStartDate ?? period?.startDate}
       endDate={pendingStartDate === undefined ? period?.endDate : undefined}
       variant={comparedPeriod ? 'secondary' : 'primary'}
@@ -71,10 +68,7 @@ export function PeriodCalendar({
         }
       }
       lastAvailableDay={comparedPeriod && subDays(parseISO(comparedPeriod.startDate), 1)}
-      DayButton={MatchDayButton}
-      modifiers={{
-        withMatches: (date) => daysWithMatches.has(formatISO(date, { representation: 'date' })),
-      }}
+      matchDates={matchDates}
       startNewRangeOnSelect={true}
       onRangeChange={onRangeChange}
       month={month}

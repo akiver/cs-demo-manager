@@ -37,6 +37,7 @@ type Props = {
   startNewRangeOnSelect?: boolean;
   modifiers?: Record<string, Matcher | Matcher[]>;
   DayButton?: CustomComponents['DayButton'];
+  defaultMonth?: Date;
   month?: Date;
   onMonthChange?: (month: Date) => void;
 };
@@ -53,6 +54,7 @@ export function DatePicker({
   startNewRangeOnSelect,
   modifiers,
   DayButton,
+  defaultMonth,
   month,
   onMonthChange,
 }: Props) {
@@ -74,7 +76,7 @@ export function DatePicker({
       modifiersClassNames={{ highlighted: tw`bg-blue-700/60` }}
       disabled={isDisabled || { after: lastDay }}
       resetOnSelect={startNewRangeOnSelect}
-      defaultMonth={range.to ?? range.from}
+      defaultMonth={range.to ?? range.from ?? defaultMonth}
       month={month}
       onMonthChange={onMonthChange}
       mode="range"

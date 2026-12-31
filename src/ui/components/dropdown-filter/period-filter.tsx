@@ -1,12 +1,13 @@
 import React from 'react';
 import clsx from 'clsx';
+import { parseISO } from 'date-fns';
 import { useLingui } from '@lingui/react/macro';
 import { formatDate as formatRangeDate, type DateRange } from 'csdm/common/date/date-range';
 import { subtractDateDays } from 'csdm/common/date/subtract-date-days';
 import { FilterValue } from 'csdm/ui/components/dropdown-filter/filter-value';
 import { useFormatPeriod } from 'csdm/ui/hooks/use-format-period';
-import { DatePicker } from '../date-picker';
 import { ActiveFilterIndicator } from './active-filter-indicator';
+import { MatchDatePicker } from './match-date-picker';
 
 type Preset = {
   name: string;
@@ -147,10 +148,19 @@ type Props = {
   onRangeChange: (range: DateRange | undefined) => void;
   isDisabled?: boolean;
   showFilterIndicator?: boolean;
+  matchDates?: string[];
 };
 
-export function PeriodFilter({ isDisabled, startDate, endDate, onRangeChange, showFilterIndicator = true }: Props) {
+export function PeriodFilter({
+  isDisabled,
+  startDate,
+  endDate,
+  onRangeChange,
+  showFilterIndicator = true,
+  matchDates,
+}: Props) {
   const formatPeriod = useFormatPeriod();
+  const lastMatchDate = matchDates?.at(-1);
 
   const onPresetClick = (range: DateRange | undefined) => {
     if (!isDisabled) {
@@ -159,10 +169,12 @@ export function PeriodFilter({ isDisabled, startDate, endDate, onRangeChange, sh
   };
 
   return (
-    <DatePicker
+    <MatchDatePicker
       startDate={startDate}
       endDate={endDate}
       isDisabled={isDisabled}
+      matchDates={matchDates}
+      defaultMonth={lastMatchDate === undefined ? undefined : parseISO(lastMatchDate)}
       onRangeChange={onRangeChange}
       footer={
         <div className="mt-8 flex flex-col gap-y-8">

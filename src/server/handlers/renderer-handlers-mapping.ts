@@ -10,6 +10,8 @@ import {
 import type { FetchMatchesTablePayload } from './renderer-process/match/fetch-matches-table-handler';
 import { fetchMatchesTableHandler } from './renderer-process/match/fetch-matches-table-handler';
 import { fetchMatchesSourcesHandler } from './renderer-process/match/fetch-matches-sources-handler';
+import { fetchMatchesDatesHandler } from './renderer-process/match/fetch-matches-dates-handler';
+import type { MatchFilters } from 'csdm/node/database/match/apply-match-filters';
 import { fetchMatchByChecksumHandler } from './renderer-process/match/fetch-match-by-checksum-handler';
 import { fetchMatchHeatmapPointsHandler } from './renderer-process/match/fetch-match-heatmap-points-handler';
 import type {
@@ -251,6 +253,7 @@ export interface RendererMessageHandlers {
   [RendererClientMessageName.OptimizeDatabase]: Handler<OptimizeDatabasePayload>;
   [RendererClientMessageName.FetchMatchesTable]: Handler<FetchMatchesTablePayload, MatchTable[]>;
   [RendererClientMessageName.FetchMatchesSources]: Handler<void, DemoSource[]>;
+  [RendererClientMessageName.FetchMatchesDates]: Handler<MatchFilters, string[]>;
   [RendererClientMessageName.FetchMatchByChecksum]: Handler<string, Match>;
   [RendererClientMessageName.FetchMatchHeatmapPoints]: Handler<MatchHeatmapFilter, Point[]>;
   [RendererClientMessageName.FetchTeamHeatmapPoints]: Handler<TeamHeatmapFilter, Point[]>;
@@ -386,6 +389,7 @@ export const rendererHandlers: RendererMessageHandlers = {
   [RendererClientMessageName.OptimizeDatabase]: optimizeDatabaseHandler,
   [RendererClientMessageName.FetchMatchesTable]: fetchMatchesTableHandler,
   [RendererClientMessageName.FetchMatchesSources]: fetchMatchesSourcesHandler,
+  [RendererClientMessageName.FetchMatchesDates]: fetchMatchesDatesHandler,
   [RendererClientMessageName.FetchMatchByChecksum]: fetchMatchByChecksumHandler,
   [RendererClientMessageName.FetchMatchHeatmapPoints]: fetchMatchHeatmapPointsHandler,
   [RendererClientMessageName.FetchTeamHeatmapPoints]: fetchTeamHeatmapPointsHandler,
