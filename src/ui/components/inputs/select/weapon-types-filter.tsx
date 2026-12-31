@@ -1,7 +1,7 @@
 import React from 'react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { WeaponType } from 'csdm/common/types/counter-strike';
-import { FilterSelection } from '../../dropdown-filter/filter-selection';
+import { FilterActions } from '../../dropdown-filter/filter-actions';
 import { FilterGroup } from 'csdm/ui/components/dropdown-filter/filter-group';
 import { FilterValue } from '../../dropdown-filter/filter-value';
 
@@ -76,11 +76,12 @@ export function WeaponTypesFilter({ onChange, selectedWeaponTypes }: Props) {
     <FilterGroup
       name={<Trans context="Filter weapon types category">Weapon types</Trans>}
       actions={
-        <FilterSelection
+        <FilterActions
+          hasSelection={selectedWeaponTypes.length > 0}
           onSelectAllClick={() => {
             onChange(weaponTypes.map((weaponType) => weaponType.value));
           }}
-          onDeselectAllClick={() => {
+          onClearClick={() => {
             onChange([]);
           }}
         />

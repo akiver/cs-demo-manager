@@ -3,7 +3,7 @@ import { Trans } from '@lingui/react/macro';
 import { GameMode } from 'csdm/common/types/counter-strike';
 import { FilterCategory } from 'csdm/ui/components/dropdown-filter/filter-category';
 import { FilterValue } from 'csdm/ui/components/dropdown-filter/filter-value';
-import { FilterSelection } from 'csdm/ui/components/dropdown-filter/filter-selection';
+import { FilterActions } from 'csdm/ui/components/dropdown-filter/filter-actions';
 import { useGetGameModeTranslation } from 'csdm/ui/hooks/use-get-game-mode-translation';
 
 type Option = {
@@ -47,12 +47,7 @@ type Props = {
 export function GameModesFilter({ selectedGameModes, onChange, hasActiveFilter }: Props) {
   const modes = useGameModes();
 
-  const onSelectAllClick = () => {
-    const values = modes.map((mode) => mode.id);
-    onChange(values);
-  };
-
-  const onDeselectAllClick = () => {
+  const onClearClick = () => {
     onChange([]);
   };
 
@@ -60,9 +55,9 @@ export function GameModesFilter({ selectedGameModes, onChange, hasActiveFilter }
     <FilterCategory
       name={<Trans context="Game modes filter label">Modes</Trans>}
       actions={
-        <FilterSelection
-          onSelectAllClick={onSelectAllClick}
-          onDeselectAllClick={onDeselectAllClick}
+        <FilterActions
+          hasSelection={selectedGameModes.length > 0}
+          onClearClick={onClearClick}
           hasActiveFilter={hasActiveFilter}
         />
       }

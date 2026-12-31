@@ -3,7 +3,7 @@ import { useTags } from 'csdm/ui/tags/use-tags';
 import { Trans } from '@lingui/react/macro';
 import { FilterCategory } from 'csdm/ui/components/dropdown-filter/filter-category';
 import { FilterValue } from 'csdm/ui/components/dropdown-filter/filter-value';
-import { FilterSelection } from 'csdm/ui/components/dropdown-filter/filter-selection';
+import { FilterActions } from 'csdm/ui/components/dropdown-filter/filter-actions';
 
 function ColorIndicator({ color }: { color: string }) {
   return (
@@ -26,12 +26,7 @@ type Props = {
 export function TagsFilter({ selectedTagIds, onChange, hasActiveFilter, title }: Props) {
   const tags = useTags();
 
-  const onSelectAllClick = () => {
-    const tagIds = tags.map((tag) => tag.id);
-    onChange(tagIds);
-  };
-
-  const onDeselectAllClick = () => {
+  const onClearClick = () => {
     onChange([]);
   };
 
@@ -39,9 +34,9 @@ export function TagsFilter({ selectedTagIds, onChange, hasActiveFilter, title }:
     <FilterCategory
       name={title ?? <Trans context="Tags filter label">Tags</Trans>}
       actions={
-        <FilterSelection
-          onSelectAllClick={onSelectAllClick}
-          onDeselectAllClick={onDeselectAllClick}
+        <FilterActions
+          hasSelection={selectedTagIds.length > 0}
+          onClearClick={onClearClick}
           hasActiveFilter={hasActiveFilter}
         />
       }

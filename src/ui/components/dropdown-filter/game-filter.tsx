@@ -3,7 +3,7 @@ import { Trans } from '@lingui/react/macro';
 import type { Game } from 'csdm/common/types/counter-strike';
 import { FilterCategory } from 'csdm/ui/components/dropdown-filter/filter-category';
 import { FilterValue } from 'csdm/ui/components/dropdown-filter/filter-value';
-import { FilterSelection } from './filter-selection';
+import { FilterActions } from './filter-actions';
 import { useGameOptions } from 'csdm/ui/hooks/use-game-options';
 
 type Props = {
@@ -15,12 +15,7 @@ type Props = {
 export function GameFilter({ selectedGames, onChange, hasActiveFilter }: Props) {
   const options = useGameOptions();
 
-  const onSelectAllClick = () => {
-    const values = options.map((option) => option.value);
-    onChange(values);
-  };
-
-  const onDeselectAllClick = () => {
+  const onClearClick = () => {
     onChange([]);
   };
 
@@ -28,9 +23,9 @@ export function GameFilter({ selectedGames, onChange, hasActiveFilter }: Props) 
     <FilterCategory
       name={<Trans context="Games filter label">Games</Trans>}
       actions={
-        <FilterSelection
-          onSelectAllClick={onSelectAllClick}
-          onDeselectAllClick={onDeselectAllClick}
+        <FilterActions
+          hasSelection={selectedGames.length > 0}
+          onClearClick={onClearClick}
           hasActiveFilter={hasActiveFilter}
         />
       }

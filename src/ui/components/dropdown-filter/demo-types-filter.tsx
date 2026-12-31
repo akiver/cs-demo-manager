@@ -2,7 +2,7 @@ import React from 'react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { FilterCategory } from 'csdm/ui/components/dropdown-filter/filter-category';
 import { FilterValue } from 'csdm/ui/components/dropdown-filter/filter-value';
-import { FilterSelection } from './filter-selection';
+import { FilterActions } from './filter-actions';
 import { DemoType } from 'csdm/common/types/counter-strike';
 
 type Option = {
@@ -35,12 +35,7 @@ export function DemoTypesFilter({ selectedTypes, onChange, hasActiveFilter }: Pr
     },
   ];
 
-  const onSelectAllClick = () => {
-    const values = options.map((option) => option.type);
-    onChange(values);
-  };
-
-  const onDeselectAllClick = () => {
+  const onClearClick = () => {
     onChange([]);
   };
 
@@ -48,9 +43,9 @@ export function DemoTypesFilter({ selectedTypes, onChange, hasActiveFilter }: Pr
     <FilterCategory
       name={<Trans context="Demo type filter label">Demo types</Trans>}
       actions={
-        <FilterSelection
-          onSelectAllClick={onSelectAllClick}
-          onDeselectAllClick={onDeselectAllClick}
+        <FilterActions
+          hasSelection={selectedTypes.length > 0}
+          onClearClick={onClearClick}
           hasActiveFilter={hasActiveFilter}
         />
       }

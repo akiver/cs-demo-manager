@@ -4,7 +4,7 @@ import type { DemoSource } from 'csdm/common/types/counter-strike';
 import { useDemoSources } from 'csdm/ui/demos/use-demo-sources';
 import { FilterCategory } from 'csdm/ui/components/dropdown-filter/filter-category';
 import { FilterValue } from 'csdm/ui/components/dropdown-filter/filter-value';
-import { FilterSelection } from 'csdm/ui/components/dropdown-filter/filter-selection';
+import { FilterActions } from 'csdm/ui/components/dropdown-filter/filter-actions';
 
 type Props = {
   selectedSources: DemoSource[];
@@ -20,7 +20,7 @@ export function SourcesFilter({ selectedSources, onChange, hasActiveFilter }: Pr
     onChange(allSources);
   };
 
-  const onDeselectAllClick = () => {
+  const onClearClick = () => {
     onChange([]);
   };
 
@@ -28,10 +28,11 @@ export function SourcesFilter({ selectedSources, onChange, hasActiveFilter }: Pr
     <FilterCategory
       name={<Trans context="Demo source filter label">Sources</Trans>}
       actions={
-        <FilterSelection
+        <FilterActions
+          hasSelection={selectedSources.length > 0}
           hasActiveFilter={hasActiveFilter}
           onSelectAllClick={onSelectAllClick}
-          onDeselectAllClick={onDeselectAllClick}
+          onClearClick={onClearClick}
         />
       }
     >

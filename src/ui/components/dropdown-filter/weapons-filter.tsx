@@ -3,7 +3,7 @@ import { Trans } from '@lingui/react/macro';
 import type { WeaponName } from 'csdm/common/types/counter-strike';
 import { FilterCategory } from 'csdm/ui/components/dropdown-filter/filter-category';
 import { FilterValue } from 'csdm/ui/components/dropdown-filter/filter-value';
-import { FilterSelection } from 'csdm/ui/components/dropdown-filter/filter-selection';
+import { FilterActions } from 'csdm/ui/components/dropdown-filter/filter-actions';
 
 type Props = {
   selectedWeapons: WeaponName[];
@@ -17,7 +17,7 @@ export function WeaponsFilter({ weapons, selectedWeapons, onChange, hasActiveFil
     onChange(weapons);
   };
 
-  const onDeselectAllClick = () => {
+  const onClearClick = () => {
     onChange([]);
   };
 
@@ -25,10 +25,11 @@ export function WeaponsFilter({ weapons, selectedWeapons, onChange, hasActiveFil
     <FilterCategory
       name={<Trans context="Weapons filter label">Weapons</Trans>}
       actions={
-        <FilterSelection
+        <FilterActions
+          hasSelection={selectedWeapons.length > 0}
           hasActiveFilter={hasActiveFilter}
           onSelectAllClick={onSelectAllClick}
-          onDeselectAllClick={onDeselectAllClick}
+          onClearClick={onClearClick}
         />
       }
     >

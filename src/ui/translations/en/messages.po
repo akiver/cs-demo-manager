@@ -1267,15 +1267,15 @@ msgctxt "Button"
 msgid "Filters"
 msgstr "Filters"
 
-#: src/ui/components/dropdown-filter/filter-selection.tsx
+#: src/ui/components/dropdown-filter/filter-actions.tsx
 msgctxt "Button filter"
-msgid "All"
-msgstr "All"
+msgid "Clear"
+msgstr "Clear"
 
-#: src/ui/components/dropdown-filter/filter-selection.tsx
+#: src/ui/components/dropdown-filter/filter-actions.tsx
 msgctxt "Button filter"
-msgid "None"
-msgstr "None"
+msgid "Select all"
+msgstr "Select all"
 
 #: src/ui/components/dropdown-filter/game-filter.tsx
 msgctxt "Games filter label"

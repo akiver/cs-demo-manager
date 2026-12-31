@@ -2,7 +2,7 @@ import React from 'react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { FilterCategory } from 'csdm/ui/components/dropdown-filter/filter-category';
 import { FilterValue } from 'csdm/ui/components/dropdown-filter/filter-value';
-import { FilterSelection } from './filter-selection';
+import { FilterActions } from './filter-actions';
 
 type Option = {
   maxRound: number;
@@ -41,12 +41,7 @@ export function MatchLengthFilter({ selectedMaxRounds, onChange, hasActiveFilter
     },
   ];
 
-  const onSelectAllClick = () => {
-    const values = options.map((option) => option.maxRound);
-    onChange(values);
-  };
-
-  const onDeselectAllClick = () => {
+  const onClearClick = () => {
     onChange([]);
   };
 
@@ -54,9 +49,9 @@ export function MatchLengthFilter({ selectedMaxRounds, onChange, hasActiveFilter
     <FilterCategory
       name={<Trans context="Match length filter label">Length</Trans>}
       actions={
-        <FilterSelection
-          onSelectAllClick={onSelectAllClick}
-          onDeselectAllClick={onDeselectAllClick}
+        <FilterActions
+          hasSelection={selectedMaxRounds.length > 0}
+          onClearClick={onClearClick}
           hasActiveFilter={hasActiveFilter}
         />
       }

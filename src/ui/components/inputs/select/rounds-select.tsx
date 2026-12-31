@@ -1,7 +1,7 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import type { Round } from 'csdm/common/types/round';
-import { FilterSelection } from '../../dropdown-filter/filter-selection';
+import { FilterActions } from '../../dropdown-filter/filter-actions';
 import { FilterGroup } from 'csdm/ui/components/dropdown-filter/filter-group';
 import { FilterValue } from '../../dropdown-filter/filter-value';
 
@@ -16,11 +16,12 @@ export function RoundsSelect({ rounds, onChange, selectedRoundNumbers }: Props) 
     <FilterGroup
       name={<Trans context="Filter rounds category">Rounds</Trans>}
       actions={
-        <FilterSelection
+        <FilterActions
+          hasSelection={selectedRoundNumbers.length > 0}
           onSelectAllClick={() => {
             onChange(rounds.map((round) => round.number));
           }}
-          onDeselectAllClick={() => {
+          onClearClick={() => {
             onChange([]);
           }}
         />

@@ -1,6 +1,6 @@
 import React, { type ReactNode } from 'react';
 import { Trans } from '@lingui/react/macro';
-import { FilterSelection } from 'csdm/ui/components/dropdown-filter/filter-selection';
+import { FilterActions } from 'csdm/ui/components/dropdown-filter/filter-actions';
 import { FilterGroup } from 'csdm/ui/components/dropdown-filter/filter-group';
 import { FilterValue } from 'csdm/ui/components/dropdown-filter/filter-value';
 import { Checkbox } from 'csdm/ui/components/inputs/checkbox';
@@ -106,11 +106,12 @@ export function PlayersSelect({
   selectedSteamIds,
   label = <Trans context="Players filter category">Players</Trans>,
   filter = (
-    <FilterSelection
+    <FilterActions
+      hasSelection={selectedSteamIds.length > 0}
       onSelectAllClick={() => {
         onChange(players.map((player) => player.steamId));
       }}
-      onDeselectAllClick={() => {
+      onClearClick={() => {
         onChange([]);
       }}
     />

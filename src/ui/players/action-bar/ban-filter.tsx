@@ -3,7 +3,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { FilterCategory } from 'csdm/ui/components/dropdown-filter/filter-category';
 import { BanFilter } from 'csdm/common/types/ban-filter';
 import { FilterValue } from 'csdm/ui/components/dropdown-filter/filter-value';
-import { FilterSelection } from 'csdm/ui/components/dropdown-filter/filter-selection';
+import { FilterActions } from 'csdm/ui/components/dropdown-filter/filter-actions';
 
 function useBanOptions() {
   const { t } = useLingui();
@@ -49,12 +49,7 @@ type Props = {
 export function BansFilter({ selectedBans, onChange, hasActiveFilter }: Props) {
   const options = useBanOptions();
 
-  const onSelectAllClick = () => {
-    const ids = options.map((option) => option.id);
-    onChange(ids);
-  };
-
-  const onDeselectAllClick = () => {
+  const onClearClick = () => {
     onChange([]);
   };
 
@@ -62,9 +57,9 @@ export function BansFilter({ selectedBans, onChange, hasActiveFilter }: Props) {
     <FilterCategory
       name={<Trans context="Ban filter title">Bans</Trans>}
       actions={
-        <FilterSelection
-          onSelectAllClick={onSelectAllClick}
-          onDeselectAllClick={onDeselectAllClick}
+        <FilterActions
+          hasSelection={selectedBans.length > 0}
+          onClearClick={onClearClick}
           hasActiveFilter={hasActiveFilter}
         />
       }
