@@ -3,7 +3,7 @@ import { db } from 'csdm/node/database/database';
 import { demoRowToDemo } from './demo-row-to-demo';
 import { fetchChecksumTags } from '../tags/fetch-checksum-tags';
 
-export async function fetchDemosByFilePaths(filePaths: string[]): Promise<Demo[]> {
+export async function fetchDemosByFilePaths(filePaths: string[]): Promise<Omit<Demo, 'fileSize'>[]> {
   if (filePaths.length === 0) {
     return [];
   }
@@ -21,7 +21,7 @@ export async function fetchDemosByFilePaths(filePaths: string[]): Promise<Demo[]
     .execute();
 
   const checksumTags = await fetchChecksumTags();
-  const demos: Demo[] = [];
+  const demos: Omit<Demo, 'fileSize'>[] = [];
   for (const row of rows) {
     const tagIds = checksumTags
       .filter(({ checksum }) => checksum === row.checksum)

@@ -2978,6 +2978,16 @@ msgstr "Status"
 
 #: src/ui/demos/table/use-demos-columns.ts
 msgctxt "Table header"
+msgid "Size (MB)"
+msgstr "Size (MB)"
+
+#: src/ui/demos/table/use-demos-columns.ts
+msgctxt "Table header tooltip"
+msgid "File size (MB)"
+msgstr "File size (MB)"
+
+#: src/ui/demos/table/use-demos-columns.ts
+msgctxt "Table header"
 msgid "Frame rate"
 msgstr "Frame rate"
 

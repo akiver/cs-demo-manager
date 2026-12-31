@@ -220,6 +220,24 @@ export function useDemosColumns() {
       },
     },
     {
+      id: 'fileSize',
+      accessor: 'fileSize',
+      headerText: t({
+        message: 'Size (MB)',
+        context: 'Table header',
+      }),
+      headerTooltip: t({
+        message: 'File size (MB)',
+        context: 'Table header tooltip',
+      }),
+      width: 80,
+      maxWidth: 120,
+      textAlign: 'right',
+      formatter: (bytes: number) => {
+        return formatNumber(roundNumber(bytes / (1024 * 1024), 1));
+      },
+    },
+    {
       id: 'tickCount',
       accessor: 'tickCount',
       headerText: t({

@@ -1,3 +1,4 @@
+import fs from 'fs-extra';
 import { getDemoFromFilePath } from 'csdm/node/demo/get-demo-from-file-path';
 import { isDateInPeriod } from 'csdm/common/date/is-date-in-period';
 import type { Demo } from 'csdm/common/types/demo';
@@ -82,7 +83,8 @@ export async function fetchDemosTable(filter: DemosTableFilter, { onProgress }: 
       try {
         const demoInDatabase = demosInDatabase.find((demo) => demo.filePath === filePath);
         if (demoInDatabase !== undefined) {
-          demos.push(demoInDatabase);
+          const { size } = await fs.stat(filePath);
+          demos.push({ ...demoInDatabase, fileSize: size });
           continue;
         }
 

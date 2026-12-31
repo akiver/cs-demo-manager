@@ -12,7 +12,7 @@ type QueryResult =
     })
   | undefined;
 
-export async function fetchDemoByChecksum(checksum: string): Promise<Demo | undefined> {
+export async function fetchDemoByChecksum(checksum: string): Promise<Omit<Demo, 'fileSize'> | undefined> {
   const row: QueryResult = await db
     .selectFrom('demos')
     .selectAll()

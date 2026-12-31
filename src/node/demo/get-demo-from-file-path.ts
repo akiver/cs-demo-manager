@@ -209,6 +209,7 @@ async function buildDemoFromFilePath(filePath: string): Promise<Demo> {
     // sources (folder scan through a glob that returns unix separators, downloads, CLI arguments...) so they are
     // normalized to a single format here to prevent the same file from being seen as two different demos.
     filePath: windowsToUnixPathSeparator(filePath),
+    fileSize: stats.size,
     game,
     name,
     source,

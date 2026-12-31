@@ -9,7 +9,7 @@ export function demoRowToDemo(
   filePath: string,
   tagIds: ColumnID[],
   comment: string | null,
-): Demo {
+): Omit<Demo, 'fileSize'> {
   return {
     checksum: row.checksum,
     game: row.game,

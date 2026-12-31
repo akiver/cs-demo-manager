@@ -5,6 +5,7 @@ export type Demo = {
   checksum: string;
   game: Game;
   filePath: string;
+  fileSize: number; // In bytes, read from the disk and not stored in the database
   name: string;
   source: DemoSource;
   type: DemoType;
