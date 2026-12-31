@@ -14,7 +14,6 @@ export function DateFormatInput() {
   const { t } = useLingui();
   const [error, setError] = useState('');
   const [preview, setPreview] = useState('');
-  const now = useRef(new Date());
   const currentValue = useRef(dateFormat ?? '');
 
   const onChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -28,7 +27,7 @@ export function DateFormatInput() {
     }
 
     try {
-      const formatted = format(now.current, newDateFormat);
+      const formatted = format(new Date(), newDateFormat);
       setError('');
       setPreview(formatted);
     } catch {

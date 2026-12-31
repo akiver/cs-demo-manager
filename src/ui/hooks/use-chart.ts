@@ -1,12 +1,17 @@
 import { useEffect, useRef } from 'react';
 import type {
-  EChartsOption,
   XAXisComponentOption,
   YAXisComponentOption,
   GridComponentOption,
   TooltipComponentOption,
+  TitleComponentOption,
+  LegendComponentOption,
+  DataZoomComponentOption,
   BarSeriesOption,
+  LineSeriesOption,
+  PieSeriesOption,
 } from 'echarts';
+import type { ComposeOption } from 'echarts/core';
 import * as echarts from 'echarts/core';
 import { CanvasRenderer } from 'echarts/renderers';
 import { BarChart, LineChart, PieChart } from 'echarts/charts';
@@ -32,7 +37,16 @@ echarts.use([
   MarkLineComponent,
 ]);
 
-type ChartOption = EChartsOption & {
+type ChartOption = ComposeOption<
+  | BarSeriesOption
+  | LineSeriesOption
+  | PieSeriesOption
+  | TitleComponentOption
+  | TooltipComponentOption
+  | GridComponentOption
+  | LegendComponentOption
+  | DataZoomComponentOption
+> & {
   zoomEnabled?: boolean;
 };
 

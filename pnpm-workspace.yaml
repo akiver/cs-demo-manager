@@ -14,21 +14,16 @@ allowBuilds:
 
 catalog:
   node-gyp: 13.1.0
-  vite: npm:@voidzero-dev/vite-plus-core@1.5.1
-  vitest: 5.1.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+  vitest: 5.1.2
 
 overrides:
   node-gyp: 'catalog:'
   vite: 'catalog:'
   vitest: 'catalog:'
 
-peerDependencyRules:
-  allowAny:
-    - vite
-    - vitest
-  allowedVersions:
-    vite: '*'
-    vitest: '*'
+lockfile:
+  includeResolutionSettings: true
 
 minimumReleaseAgeExclude:
   - '@akiver/cs-demo-analyzer'

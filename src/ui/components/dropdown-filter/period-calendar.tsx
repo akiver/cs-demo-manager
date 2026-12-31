@@ -26,9 +26,10 @@ export function PeriodCalendar({
   onPendingStartDateChange,
   onChange,
 }: Props) {
+  const [today] = useState(() => new Date());
   const lastMatchDate = matchDates?.at(-1);
   const lastDate = period?.endDate ?? lastMatchDate;
-  const lastMonth = lastDate === undefined ? new Date() : parseISO(lastDate);
+  const lastMonth = lastDate === undefined ? today : parseISO(lastDate);
   const periodId = period ? getPeriodId(period) : lastMatchDate;
   const [month, setMonth] = useState(lastMonth);
   const [displayedPeriodId, setDisplayedPeriodId] = useState(periodId);

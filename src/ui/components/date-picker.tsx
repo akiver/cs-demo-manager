@@ -1,4 +1,4 @@
-import React, { type ReactNode } from 'react';
+import React, { useState, type ReactNode } from 'react';
 import { enUS, fr, zhCN, ptBR, de, ru, sl } from '@daypicker/react/locale';
 import { type CustomComponents, type DateRange, DayPicker, type Matcher } from '@daypicker/react';
 import { parseISO } from 'date-fns';
@@ -49,13 +49,15 @@ export function DatePicker({
   footer,
   variant = 'primary',
   highlightedRange,
-  lastAvailableDay = new Date(),
+  lastAvailableDay,
   startNewRangeOnSelect,
   modifiers,
   DayButton,
   month,
   onMonthChange,
 }: Props) {
+  const [today] = useState(() => new Date());
+  const lastDay = lastAvailableDay ?? today;
   const locale = useLocale();
   const shouldReduceMotion = useReducedMotion();
   const range: DateRange = {
@@ -70,7 +72,7 @@ export function DatePicker({
       components={DayButton && { DayButton }}
       modifiers={{ ...modifiers, highlighted: highlightedRange }}
       modifiersClassNames={{ highlighted: tw`bg-blue-700/60` }}
-      disabled={isDisabled || { after: lastAvailableDay }}
+      disabled={isDisabled || { after: lastDay }}
       resetOnSelect={startNewRangeOnSelect}
       defaultMonth={range.to ?? range.from}
       month={month}
@@ -83,7 +85,7 @@ export function DatePicker({
       selected={range}
       onSelect={onRangeChange}
       startMonth={new Date(csgoReleaseDate.getFullYear(), 0)}
-      endMonth={lastAvailableDay}
+      endMonth={lastDay}
       hidden={{
         before: csgoReleaseDate,
       }}

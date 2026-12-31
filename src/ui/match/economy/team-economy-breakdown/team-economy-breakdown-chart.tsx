@@ -55,7 +55,8 @@ export function TeamsEconomyBreakdownChart() {
   const roundsNumber = match.rounds.toReversed().map((round) => round.number);
 
   const barStyle = {
-    color: ({ data }: { data: EconomyChartData }) => {
+    color: (params: { data: unknown }) => {
+      const data = params.data as EconomyChartData;
       return getEconomyTypeColor(data.economyType);
     },
   };
@@ -160,7 +161,6 @@ export function TeamsEconomyBreakdownChart() {
       ...yAxis,
       position: 'right',
     },
-    // @ts-ignore Bad lib type
     series: [
       {
         name: match.teamA.name,
@@ -180,7 +180,6 @@ export function TeamsEconomyBreakdownChart() {
     tooltip,
     xAxis,
     yAxis,
-    // @ts-ignore Bad lib type
     series: [
       {
         name: match.teamB.name,
