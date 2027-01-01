@@ -10,8 +10,8 @@ import { EraserIcon } from 'csdm/ui/icons/eraser-icon';
 import { Button } from 'csdm/ui/components/buttons/button';
 import type { DrawableCanvas } from '../drawing/use-drawable-canvas';
 import { Tooltip } from 'csdm/ui/components/tooltip';
-import { KeyboardKey, KeyboardKeys } from 'csdm/ui/components/keyboard-keys';
-import { modifierKey } from 'csdm/ui/keyboard/keyboard-shortcut';
+import { KeyboardKeys } from 'csdm/ui/components/keyboard-keys';
+import { getShortcutKeys } from 'csdm/ui/keyboard/keyboard-shortcut';
 
 type ToolButtonProps = {
   isSelected: boolean;
@@ -123,42 +123,17 @@ function DrawingPopover({ drawing }: Props) {
       </div>
 
       <div className="flex flex-wrap items-center gap-8">
-        <Tooltip
-          content={
-            <KeyboardKeys>
-              <KeyboardKey>{modifierKey}</KeyboardKey>
-              <KeyboardKey>Z</KeyboardKey>
-            </KeyboardKeys>
-          }
-          placement="top"
-        >
+        <Tooltip content={<KeyboardKeys keys={getShortcutKeys('viewerUndoDrawing')} />} placement="top">
           <Button onClick={drawing.undo}>
             <Trans>Undo</Trans>
           </Button>
         </Tooltip>
-        <Tooltip
-          content={
-            <KeyboardKeys>
-              <KeyboardKey>{modifierKey}</KeyboardKey>
-              <KeyboardKey>Shift</KeyboardKey>
-              <KeyboardKey>Z</KeyboardKey>
-            </KeyboardKeys>
-          }
-          placement="top"
-        >
+        <Tooltip content={<KeyboardKeys keys={getShortcutKeys('viewerRedoDrawing')} />} placement="top">
           <Button onClick={drawing.redo}>
             <Trans>Redo</Trans>
           </Button>
         </Tooltip>
-        <Tooltip
-          content={
-            <KeyboardKeys>
-              <KeyboardKey>{modifierKey}</KeyboardKey>
-              <KeyboardKey>X</KeyboardKey>
-            </KeyboardKeys>
-          }
-          placement="top"
-        >
+        <Tooltip content={<KeyboardKeys keys={getShortcutKeys('viewerClearDrawing')} />} placement="top">
           <Button onClick={drawing.clear}>
             <Trans>Clear</Trans>
           </Button>
@@ -166,7 +141,7 @@ function DrawingPopover({ drawing }: Props) {
       </div>
 
       <div>
-        <Tooltip content={<KeyboardKey>D</KeyboardKey>} placement="top">
+        <Tooltip content={<KeyboardKeys keys={getShortcutKeys('viewerToggleDrawing')} />} placement="top">
           <Button onClick={toggleMode}>
             {isDrawingMode ? <Trans>Stop drawing</Trans> : <Trans>Start drawing</Trans>}
           </Button>

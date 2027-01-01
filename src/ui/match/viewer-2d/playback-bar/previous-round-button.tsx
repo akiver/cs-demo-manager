@@ -1,8 +1,8 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useViewerContext } from '../use-viewer-context';
 import { PlaybackBarButton } from './playback-bar-button';
 import { StepBackwardIcon } from 'csdm/ui/icons/step-backward-icon';
-import { isCtrlOrCmdEvent } from 'csdm/ui/keyboard/keyboard';
+import { useKeyboardShortcut } from 'csdm/ui/keyboard/use-keyboard-shortcut';
 
 export function PreviousRoundButton() {
   const { round, changeRound } = useViewerContext();
@@ -11,23 +11,11 @@ export function PreviousRoundButton() {
   };
   const isDisabled = round.number <= 1;
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (isDisabled) {
-        return;
-      }
-
-      if (event.key === 'p' && !isCtrlOrCmdEvent(event)) {
-        changeRound(round.number - 1);
-      }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [changeRound, isDisabled, round.number]);
+  useKeyboardShortcut('viewerPreviousRound', () => {
+    if (!isDisabled) {
+      onClick();
+    }
+  });
 
   return (
     <PlaybackBarButton onClick={onClick} isDisabled={isDisabled}>

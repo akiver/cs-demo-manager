@@ -20,7 +20,7 @@ import { useDrawBombs } from './drawing/use-draw-bombs';
 import { useDrawBombDamage } from './drawing/use-draw-bomb-damage';
 import { useDrawChickens } from './drawing/use-draw-chickens';
 import { useDrawableCanvas } from './drawing/use-drawable-canvas';
-import { isCtrlOrCmdEvent } from 'csdm/ui/keyboard/keyboard';
+import { useKeyboardShortcut } from 'csdm/ui/keyboard/use-keyboard-shortcut';
 
 export function Viewer2D() {
   const match = useCurrentMatch();
@@ -132,69 +132,56 @@ export function Viewer2D() {
     };
   });
 
+  useKeyboardShortcut('viewerPlayPause', async (event) => {
+    event.preventDefault();
+    if (isDrawingMode) {
+      toggleMode();
+      isHoldingSpace.current = true;
+    } else if (!event.repeat) {
+      await playPause();
+    }
+  });
+  useKeyboardShortcut('viewerToggleDrawing', (event) => {
+    event.preventDefault();
+    toggleMode();
+  });
+  useKeyboardShortcut('viewerUndoDrawing', (event) => {
+    event.preventDefault();
+    undo();
+  });
+  useKeyboardShortcut('viewerRedoDrawing', (event) => {
+    event.preventDefault();
+    redo();
+  });
+  useKeyboardShortcut('viewerClearDrawing', (event) => {
+    event.preventDefault();
+    clear();
+  });
+
   useEffect(() => {
-    const onKeyDown = async (event: KeyboardEvent) => {
-      switch (event.key.toLowerCase()) {
-        case ' ':
-          event.preventDefault();
-          if (isDrawingMode) {
-            toggleMode();
-            isHoldingSpace.current = true;
-          } else if (!event.repeat) {
-            await playPause();
-          }
-          break;
-        case 'escape':
-          if (isDrawingMode) {
-            event.preventDefault();
-            toggleMode();
-          }
-          break;
-        case 'd':
-          event.preventDefault();
-          toggleMode();
-          break;
-        case 'z':
-          if (isCtrlOrCmdEvent(event)) {
-            event.preventDefault();
-            if (event.shiftKey) {
-              redo();
-            } else {
-              undo();
-            }
-          }
-          break;
-        case 'x':
-          if (isCtrlOrCmdEvent(event)) {
-            event.preventDefault();
-            clear();
-          }
-          break;
-        default:
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && isDrawingMode) {
+        event.preventDefault();
+        toggleMode();
       }
     };
 
     const onKeyUp = (event: KeyboardEvent) => {
-      switch (event.key) {
-        case ' ':
-          if (isHoldingSpace.current) {
-            event.preventDefault();
-            toggleMode();
-            isHoldingSpace.current = false;
-          }
-          break;
-        default:
+      if (event.key === ' ' && isHoldingSpace.current) {
+        event.preventDefault();
+        toggleMode();
+        isHoldingSpace.current = false;
       }
     };
 
-    document.addEventListener('keydown', onKeyDown);
-    document.addEventListener('keyup', onKeyUp);
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
 
     return () => {
-      document.removeEventListener('keydown', onKeyDown);
-      document.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
     };
-  }, [playPause, isDrawingMode, undo, redo, clear, toggleMode]);
+  }, [isDrawingMode, toggleMode]);
 
   return (
     <FullscreenProvider>

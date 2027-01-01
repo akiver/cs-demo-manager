@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useViewerContext } from '../use-viewer-context';
 import { PlaybackBarButton } from './playback-bar-button';
 import { VerticalSlider } from './vertical-slider';
-import { isCtrlOrCmdEvent } from 'csdm/ui/keyboard/keyboard';
+import { useKeyboardShortcut } from 'csdm/ui/keyboard/use-keyboard-shortcut';
 import { Popover, PopoverContent, PopoverTrigger } from 'csdm/ui/components/popover/popover';
 
 export function SpeedButton() {
@@ -12,25 +12,12 @@ export function SpeedButton() {
   const max = 4;
   const interval = 0.5;
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (isCtrlOrCmdEvent(event)) {
-        return;
-      }
-
-      if (event.key === 'ArrowRight') {
-        setSpeed(Math.min(speed + interval, max));
-      } else if (event.key === 'ArrowLeft') {
-        setSpeed(Math.max(speed - interval, min));
-      }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [setSpeed, speed]);
+  useKeyboardShortcut('viewerIncreaseSpeed', () => {
+    setSpeed(Math.min(speed + interval, max));
+  });
+  useKeyboardShortcut('viewerDecreaseSpeed', () => {
+    setSpeed(Math.max(speed - interval, min));
+  });
 
   return (
     <Popover open={isSliderVisible} onOpenChange={setIsSliderVisible} openOnHover={true}>
