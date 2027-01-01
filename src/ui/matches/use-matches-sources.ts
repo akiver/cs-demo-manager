@@ -20,16 +20,15 @@ export function useMatchesSources() {
       try {
         const sources = await client.send({
           name: RendererClientMessageName.FetchMatchesSources,
+          payload: {},
         });
         setSources(sources);
       } catch (error) {
-        // All the sources are listed when the ones of the matches are unknown.
         setSources(undefined);
       }
     };
 
     void fetchSources();
-    // The matches are a dependency because adding, deleting or editing some of them may change the sources.
   }, [client, matches, areMatchesLoaded]);
 
   return sources;

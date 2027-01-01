@@ -9,6 +9,7 @@ import {
 } from './renderer-process/initialize-application-handler';
 import type { FetchMatchesTablePayload } from './renderer-process/match/fetch-matches-table-handler';
 import { fetchMatchesTableHandler } from './renderer-process/match/fetch-matches-table-handler';
+import type { MatchesSourcesFilter } from 'csdm/node/database/matches/fetch-matches-sources';
 import { fetchMatchesSourcesHandler } from './renderer-process/match/fetch-matches-sources-handler';
 import { fetchMatchesDatesHandler } from './renderer-process/match/fetch-matches-dates-handler';
 import type { MatchFilters } from 'csdm/node/database/match/apply-match-filters';
@@ -252,7 +253,7 @@ export interface RendererMessageHandlers {
   [RendererClientMessageName.DeleteEmbeddedDatabaseData]: Handler;
   [RendererClientMessageName.OptimizeDatabase]: Handler<OptimizeDatabasePayload>;
   [RendererClientMessageName.FetchMatchesTable]: Handler<FetchMatchesTablePayload, MatchTable[]>;
-  [RendererClientMessageName.FetchMatchesSources]: Handler<void, DemoSource[]>;
+  [RendererClientMessageName.FetchMatchesSources]: Handler<MatchesSourcesFilter, DemoSource[]>;
   [RendererClientMessageName.FetchMatchesDates]: Handler<MatchFilters, string[]>;
   [RendererClientMessageName.FetchMatchByChecksum]: Handler<string, Match>;
   [RendererClientMessageName.FetchMatchHeatmapPoints]: Handler<MatchHeatmapFilter, Point[]>;

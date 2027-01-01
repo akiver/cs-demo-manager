@@ -16,6 +16,7 @@ import { GameModesFilter } from 'csdm/ui/components/dropdown-filter/game-modes-f
 import { TagsFilter } from 'csdm/ui/components/dropdown-filter/tags-filter';
 import { RankingSelect } from 'csdm/ui/components/dropdown-filter/ranking-select';
 import { MatchLengthFilter } from 'csdm/ui/components/dropdown-filter/match-length-filter';
+import { usePlayerMatchesSources } from './use-player-matches-sources';
 import { useActivePlayerFilters } from './use-active-player-filters';
 import { DemoTypesFilter } from '../components/dropdown-filter/demo-types-filter';
 import { GameFilter } from '../components/dropdown-filter/game-filter';
@@ -37,6 +38,7 @@ export function PlayerFilterDropdown() {
     comparisonPeriod,
   } = usePlayerProfileSettings();
   const fetchPlayer = useFetchPlayer();
+  const matchesSources = usePlayerMatchesSources();
   const {
     activeFilterCount,
     hasActiveFilter,
@@ -46,7 +48,7 @@ export function PlayerFilterDropdown() {
     hasActiveGameModesFilter,
     hasActiveGameLengthFilter,
     hasActiveDemoTypesFilter,
-  } = useActivePlayerFilters();
+  } = useActivePlayerFilters(matchesSources);
 
   const onGamesChange = async (games: Game[]) => {
     await fetchPlayer({
@@ -118,6 +120,7 @@ export function PlayerFilterDropdown() {
             selectedSources={demoSources}
             onChange={onSourcesChange}
             hasActiveFilter={hasActiveSourcesFilter}
+            availableSources={matchesSources}
           />
         </div>
         <FilterSeparator />

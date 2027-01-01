@@ -14,6 +14,7 @@ import { SourcesFilter } from 'csdm/ui/components/dropdown-filter/sources-filter
 import { GameModesFilter } from 'csdm/ui/components/dropdown-filter/game-modes-filter';
 import { TagsFilter } from 'csdm/ui/components/dropdown-filter/tags-filter';
 import { MatchLengthFilter } from 'csdm/ui/components/dropdown-filter/match-length-filter';
+import { useTeamMatchesSources } from './use-team-matches-sources';
 import { useActiveTeamFilters } from './use-active-team-filters';
 import { DemoTypesFilter } from '../components/dropdown-filter/demo-types-filter';
 import { GameFilter } from '../components/dropdown-filter/game-filter';
@@ -24,6 +25,7 @@ export function TeamFilterDropdown() {
   const { demoSources, games, gameModes, tagIds, maxRounds, demoTypes, onlyWithBannedPlayers, startDate, endDate } =
     useTeamProfileSettings();
   const fetchTeam = useFetchTeam();
+  const matchesSources = useTeamMatchesSources();
   const {
     activeFilterCount,
     hasActiveFilter,
@@ -33,7 +35,7 @@ export function TeamFilterDropdown() {
     hasActiveGameModesFilter,
     hasActiveGameLengthFilter,
     hasActiveDemoTypesFilter,
-  } = useActiveTeamFilters();
+  } = useActiveTeamFilters(matchesSources);
 
   const onGamesChange = async (games: Game[]) => {
     await fetchTeam({
@@ -99,6 +101,7 @@ export function TeamFilterDropdown() {
             selectedSources={demoSources}
             onChange={onSourcesChange}
             hasActiveFilter={hasActiveSourcesFilter}
+            availableSources={matchesSources}
           />
         </div>
         <FilterSeparator />
