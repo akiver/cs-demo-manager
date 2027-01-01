@@ -43,7 +43,7 @@ export function KillsFeed() {
               key={kill.id}
               className="mb-4 flex items-center rounded-4 bg-black/30 p-8"
               initial={{ opacity: 0 }}
-              animate={{ opacity: 1, transition: { duration: 0.3 } }}
+              animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
             >
               <KillFeedEntry kill={kill} />

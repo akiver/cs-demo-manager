@@ -1,5 +1,4 @@
 import React, { useEffect, useId, useRef } from 'react';
-import { motion } from 'motion/react';
 import { useBlockNavigation } from 'csdm/ui/hooks/use-block-navigation';
 import { makeElementInert, makeElementNonInert } from 'csdm/ui/shared/inert';
 import { useFocusLastActiveElement } from 'csdm/ui/hooks/use-focus-last-active-element';
@@ -34,18 +33,15 @@ function Dialog({ children }: DialogProps) {
   }, [container]);
 
   return (
-    <motion.div
+    <div
       ref={container}
-      className="absolute inset-0 z-overlay size-full bg-overlay pt-(--title-bar-height) focus-visible:outline-hidden"
+      className="absolute inset-0 z-overlay size-full animate-fade-in bg-overlay pt-(--title-bar-height) focus-visible:outline-hidden"
       tabIndex={-1}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1, transition: { duration: 0.3 } }}
-      exit={{ opacity: 0 }}
       role="dialog"
       aria-modal="true"
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 

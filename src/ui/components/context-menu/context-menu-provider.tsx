@@ -1,6 +1,5 @@
 import React, { createContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { motion } from 'motion/react';
 
 type ContextMenuContextState = {
   showContextMenu: (event: MouseEvent, contextMenu: ReactNode) => void;
@@ -116,15 +115,9 @@ export function ContextMenuProvider({ children }: Props) {
     >
       {children}
       {contextMenu ? (
-        <motion.div
-          className="absolute z-menu"
-          ref={wrapperRef}
-          onMouseDown={onWrapperMouseDown}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1, transition: { duration: 0.3 } }}
-        >
+        <div className="absolute z-menu animate-fade-in-fast" ref={wrapperRef} onMouseDown={onWrapperMouseDown}>
           {contextMenu}
-        </motion.div>
+        </div>
       ) : null}
     </ContextMenuContext>
   );

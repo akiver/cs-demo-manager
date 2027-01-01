@@ -1,7 +1,6 @@
 import ReactDOM from 'react-dom';
 import React, { createContext, useId, useState } from 'react';
 import type { ReactNode } from 'react';
-import { motion } from 'motion/react';
 import { makeElementInert, makeElementNonInert } from 'csdm/ui/shared/inert';
 import { useFocusLastActiveElement } from 'csdm/ui/hooks/use-focus-last-active-element';
 
@@ -51,13 +50,7 @@ export function DialogProvider({ children, inertElementId }: Props) {
       {children}
       {dialog
         ? ReactDOM.createPortal(
-            <motion.div
-              className="absolute inset-0 z-dialog focus-within:outline-hidden"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1, transition: { duration: 0.3 } }}
-            >
-              {dialog}
-            </motion.div>,
+            <div className="absolute inset-0 z-dialog animate-fade-in focus-within:outline-hidden">{dialog}</div>,
             document.body,
           )
         : null}

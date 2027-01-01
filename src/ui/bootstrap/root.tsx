@@ -14,10 +14,12 @@ import { ToastsProvider } from 'csdm/ui/components/toasts/toasts-provider';
 import { SettingsOverlayProvider } from 'csdm/ui/settings/settings-overlay-provider';
 import { APP_ELEMENT_ID } from 'csdm/ui/shared/element-ids';
 
+const MOTION_TRANSITION = { duration: 0.2 };
+
 function App() {
   return (
     <ReduxProvider store={store}>
-      <MotionConfig reducedMotion="user">
+      <MotionConfig reducedMotion="user" transition={MOTION_TRANSITION}>
         <LocaleProvider>
           <TitleBar />
           {/* Overlays (settings, dialogs) make this element inert, the title bar must stay outside of it. */}
