@@ -1708,11 +1708,10 @@ msgctxt "Filter weapon types category"
 msgid "Weapon types"
 msgstr "Weapon types"
 
-#. placeholder {0}: window.csdm.platform
 #: src/ui/components/inputs/text-input-filter.tsx
 msgctxt "Input placeholder"
-msgid "{0, select, darwin {Filter… (⌘+F)} other {Filter… (CTRL+F)}}"
-msgstr "{0, select, darwin {Filter… (⌘+F)} other {Filter… (CTRL+F)}}"
+msgid "Filter… ({shortcut})"
+msgstr "Filter… ({shortcut})"
 
 #: src/ui/components/inputs/username-input.tsx
 msgctxt "Input label"

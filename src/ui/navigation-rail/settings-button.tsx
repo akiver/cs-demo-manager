@@ -3,16 +3,15 @@ import { Trans } from '@lingui/react/macro';
 import { useSettingsOverlay } from 'csdm/ui/settings/use-settings-overlay';
 import { NavigationRailTooltip } from './navigation-rail-tooltip';
 import { CogsIcon } from 'csdm/ui/icons/cogs-icon';
-import { modifierKey } from '../keyboard/keyboard-shortcut';
+import { useShortcutLabel } from 'csdm/ui/keyboard/use-shortcut-label';
 
 export function SettingsButton() {
   const { openSettings } = useSettingsOverlay();
+  const shortcut = useShortcutLabel('openSettings');
 
   const onClick = () => {
     openSettings();
   };
-
-  const shortcut = `${modifierKey}+,`;
 
   return (
     <NavigationRailTooltip content={<Trans>Settings ({shortcut})</Trans>}>

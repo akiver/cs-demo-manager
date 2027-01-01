@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { WeaponName, type DemoSource } from 'csdm/common/types/counter-strike';
 import { useDispatch } from 'csdm/ui/store/use-dispatch';
 import {
@@ -34,7 +34,7 @@ import { SourcesFilter } from 'csdm/ui/components/dropdown-filter/sources-filter
 import type { PlayerResult } from 'csdm/common/types/search/player-result';
 import { Trans } from '@lingui/react/macro';
 import { TagsFilter } from '../components/dropdown-filter/tags-filter';
-import { isCtrlOrCmdEvent } from '../keyboard/keyboard';
+import { useKeyboardShortcut } from 'csdm/ui/keyboard/use-keyboard-shortcut';
 import { WeaponsFilter } from '../components/dropdown-filter/weapons-filter';
 import { KillsFilter } from './filters/kills-filter';
 import { SearchEvent } from 'csdm/common/types/search/search-event';
@@ -190,19 +190,7 @@ export function Search() {
     dispatch(periodChanged({ startDate, endDate }));
   };
 
-  useEffect(() => {
-    const onKeyDown = async (e: KeyboardEvent) => {
-      if (e.key === 'Enter' && isCtrlOrCmdEvent(e)) {
-        await search();
-      }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  });
+  useKeyboardShortcut('search', search);
 
   return (
     <div className="flex flex-1 flex-col overflow-y-auto">

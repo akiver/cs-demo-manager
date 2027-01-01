@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import { modifierKey, shortcuts, type KeyboardShortcut, type ShortcutName } from './keyboard-shortcut';
+import { shortcuts, type KeyboardShortcut, type ShortcutName } from './keyboard-shortcut';
 
 export function useGetShortcutKeys() {
   const { t } = useLingui();
@@ -28,7 +28,7 @@ export function useGetShortcutKeys() {
     const { key, ctrlOrCmd, shift, alt }: KeyboardShortcut = shortcuts[name];
     const keys: string[] = [];
     if (ctrlOrCmd) {
-      keys.push(modifierKey);
+      keys.push(window.csdm.isMac ? '⌘' : 'CTRL');
     }
     if (alt) {
       keys.push(window.csdm.isMac ? '⌥' : 'ALT');

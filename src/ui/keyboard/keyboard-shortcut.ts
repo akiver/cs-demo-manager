@@ -1,7 +1,5 @@
 const { isMac } = window.csdm;
 
-export const modifierKey = isMac ? '⌘' : 'CTRL';
-
 export type KeyboardShortcut = {
   key: Lowercase<string>;
   ctrlOrCmd?: boolean;
@@ -10,6 +8,9 @@ export type KeyboardShortcut = {
 };
 
 export const shortcuts = {
+  openSettings: { key: ',', ctrlOrCmd: true },
+  focusFilter: { key: 'f', ctrlOrCmd: true },
+  search: { key: 'enter', ctrlOrCmd: true },
   historyBack: isMac ? { key: '[', ctrlOrCmd: true } : { key: 'arrowleft', alt: true },
   historyForward: isMac ? { key: ']', ctrlOrCmd: true } : { key: 'arrowright', alt: true },
   openPreviousSibling: { key: 'arrowleft', ctrlOrCmd: true },

@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import { useLingui } from '@lingui/react/macro';
-import { select } from '@lingui/core/macro';
 import type { TextInputHandlers } from 'csdm/ui/components/inputs/text-input';
 import { TextInput } from 'csdm/ui/components/inputs/text-input';
-import { isCtrlOrCmdEvent } from 'csdm/ui/keyboard/keyboard';
+import { useKeyboardShortcut } from 'csdm/ui/keyboard/use-keyboard-shortcut';
+import { useShortcutLabel } from 'csdm/ui/keyboard/use-shortcut-label';
 
 type Props = {
   onChange: (text: string) => void;
@@ -14,14 +14,16 @@ type Props = {
 export function TextInputFilter({ value, onChange, isDisabled }: Props) {
   const ref = useRef<TextInputHandlers>(null);
   const { t } = useLingui();
+  const shortcut = useShortcutLabel('focusFilter');
+
+  useKeyboardShortcut('focusFilter', () => {
+    ref.current?.focus();
+  });
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      const { key } = event;
-      if (key === 'Escape') {
+      if (event.key === 'Escape') {
         ref.current?.blur();
-      } else if (key === 'f' && isCtrlOrCmdEvent(event)) {
-        ref.current?.focus();
       }
     };
 
@@ -43,10 +45,7 @@ export function TextInputFilter({ value, onChange, isDisabled }: Props) {
         type="search"
         placeholder={t({
           context: 'Input placeholder',
-          message: select(window.csdm.platform, {
-            darwin: 'Filter… (⌘+F)',
-            other: 'Filter… (CTRL+F)',
-          }),
+          message: `Filter… (${shortcut})`,
         })}
         onChange={handleChange}
         value={value}
