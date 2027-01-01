@@ -3,9 +3,10 @@ import { Trans } from '@lingui/react/macro';
 import { useLocation, useParams } from '@tanstack/react-router';
 import { buildDemoLink } from 'csdm/ui/links';
 import { NextLink } from '../components/links';
-import { modifierKey } from '../keyboard/keyboard-shortcut';
+import { useShortcutLabel } from 'csdm/ui/keyboard/use-shortcut-label';
 
 export function NextDemoLink() {
+  const shortcut = useShortcutLabel('openNextSibling');
   const location = useLocation();
   const { path: currentDemoPath } = useParams({ from: '/demos/$path' });
   const siblingDemoPaths = location.state.siblingDemoPaths ?? [];
@@ -13,5 +14,5 @@ export function NextDemoLink() {
   const nextDemoPath = siblingDemoPaths[currentDemoIndex + 1];
   const link = nextDemoPath === undefined ? undefined : buildDemoLink(nextDemoPath);
 
-  return <NextLink link={link} tooltip={<Trans>Next demo ({modifierKey}+→)</Trans>} />;
+  return <NextLink link={link} tooltip={<Trans>Next demo ({shortcut})</Trans>} />;
 }

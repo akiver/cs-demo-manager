@@ -1,4 +1,4 @@
-import React, { useEffect, type ReactNode } from 'react';
+import React, { type ReactNode } from 'react';
 import clsx from 'clsx';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -10,7 +10,8 @@ import { Tooltip } from 'csdm/ui/components/tooltip';
 import { LeftArrowIcon } from 'csdm/ui/icons/left-arrow-icon';
 import { RightArrowIcon } from 'csdm/ui/icons/right-arrow-icon';
 import { getTeamScoreClassName } from 'csdm/ui/styles/get-team-score-class-name';
-import { hasModifierKey, isEditableTarget } from 'csdm/ui/keyboard/keyboard';
+import { useKeyboardShortcut } from 'csdm/ui/keyboard/use-keyboard-shortcut';
+import { useShortcutLabel } from 'csdm/ui/keyboard/use-shortcut-label';
 import { tw } from 'csdm/ui/styles/tw';
 
 type TeamPlayers = {
@@ -80,6 +81,8 @@ type Props = {
 
 export function PlayerSwitcher({ match, player }: Props) {
   const { t } = useLingui();
+  const previousShortcut = useShortcutLabel('previousPlayer');
+  const nextShortcut = useShortcutLabel('nextPlayer');
   const navigate = useNavigate();
   const teams = buildTeams(match);
   const players = teams.flatMap((team) => team.players);
@@ -90,31 +93,14 @@ export function PlayerSwitcher({ match, player }: Props) {
     await navigate({ ...buildMatchPlayerLink(match.checksum, nextPlayer.steamId), search: true, state: true });
   };
 
-  useEffect(() => {
-    const onKeyDown = async (event: KeyboardEvent) => {
-      if (hasModifierKey(event) || isEditableTarget(event.target)) {
-        return;
-      }
-
-      if (event.key === 'ArrowLeft') {
-        await goToPlayer(-1);
-      } else if (event.key === 'ArrowRight') {
-        await goToPlayer(1);
-      }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  });
+  useKeyboardShortcut('previousPlayer', () => goToPlayer(-1), { ignoreEditableTargets: true });
+  useKeyboardShortcut('nextPlayer', () => goToPlayer(1), { ignoreEditableTargets: true });
 
   return (
     <nav className="flex w-max items-center gap-x-8">
       <ArrowButton
         label={t`Previous player`}
-        tooltip={<Trans context="Tooltip">Previous player (←)</Trans>}
+        tooltip={<Trans context="Tooltip">Previous player ({previousShortcut})</Trans>}
         onClick={() => goToPlayer(-1)}
       >
         <LeftArrowIcon height={14} />
@@ -160,7 +146,7 @@ export function PlayerSwitcher({ match, player }: Props) {
       })}
       <ArrowButton
         label={t`Next player`}
-        tooltip={<Trans context="Tooltip">Next player (→)</Trans>}
+        tooltip={<Trans context="Tooltip">Next player ({nextShortcut})</Trans>}
         onClick={() => goToPlayer(1)}
       >
         <RightArrowIcon height={14} />

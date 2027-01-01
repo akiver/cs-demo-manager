@@ -10,6 +10,16 @@ export type KeyboardShortcut = {
 };
 
 export const shortcuts = {
+  historyBack: isMac ? { key: '[', ctrlOrCmd: true } : { key: 'arrowleft', alt: true },
+  historyForward: isMac ? { key: ']', ctrlOrCmd: true } : { key: 'arrowright', alt: true },
+  openPreviousSibling: { key: 'arrowleft', ctrlOrCmd: true },
+  openNextSibling: { key: 'arrowright', ctrlOrCmd: true },
+  previousRound: { key: 'arrowleft' },
+  nextRound: { key: 'arrowright' },
+  previousPlayer: { key: 'arrowleft' },
+  nextPlayer: { key: 'arrowright' },
+  previousPlayerRound: { key: 'arrowleft', shift: true },
+  nextPlayerRound: { key: 'arrowright', shift: true },
   selectAll: { key: 'a', ctrlOrCmd: true },
   openDetails: isMac ? { key: 'arrowdown', ctrlOrCmd: true } : { key: 'enter' },
   copyFiles: { key: 'c', ctrlOrCmd: true },

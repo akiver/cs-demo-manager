@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import { useNavigate } from '@tanstack/react-router';
 import { buildMatchRoundLink } from 'csdm/ui/links';
@@ -8,30 +8,21 @@ import { RoundsNavigationBar } from '../rounds-navigation-bar';
 import { RoundsEntries } from './rounds-entries';
 import { RoundsHistory } from './rounds-history';
 import { Message } from 'csdm/ui/components/message';
-import { hasModifierKey, isEditableTarget } from 'csdm/ui/keyboard/keyboard';
+import { useKeyboardShortcut } from 'csdm/ui/keyboard/use-keyboard-shortcut';
 
 export function Rounds() {
   const match = useCurrentMatch();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const onKeyDown = async (event: KeyboardEvent) => {
-      if (hasModifierKey(event) || isEditableTarget(event.target)) {
-        return;
-      }
-
-      const { rounds } = match;
-      if (event.key === 'ArrowRight' && rounds.length > 1) {
+  useKeyboardShortcut(
+    'nextRound',
+    async () => {
+      if (match.rounds.length > 1) {
         await navigate({ ...buildMatchRoundLink(match.checksum, 1), state: true });
       }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  });
+    },
+    { ignoreEditableTargets: true },
+  );
 
   if (match.rounds.length === 0) {
     return <Message message={<Trans>No rounds found.</Trans>} />;

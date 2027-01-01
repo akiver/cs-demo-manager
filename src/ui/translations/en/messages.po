@@ -2891,12 +2891,12 @@ msgid "Tags:"
 msgstr "Tags:"
 
 #: src/ui/demo/next-demo-link.tsx
-msgid "Next demo ({modifierKey}+→)"
-msgstr "Next demo ({modifierKey}+→)"
+msgid "Next demo ({shortcut})"
+msgstr "Next demo ({shortcut})"
 
 #: src/ui/demo/previous-demo-link.tsx
-msgid "Previous demo ({modifierKey}+←)"
-msgstr "Previous demo ({modifierKey}+←)"
+msgid "Previous demo ({shortcut})"
+msgstr "Previous demo ({shortcut})"
 
 #: src/ui/demo/see-match-button.tsx
 msgctxt "Tooltip"
@@ -5132,8 +5132,8 @@ msgid "Rounds"
 msgstr "Rounds"
 
 #: src/ui/match/players/player-rounds.tsx
-msgid "Press Shift+← or Shift+→ to select the previous or next round."
-msgstr "Press Shift+← or Shift+→ to select the previous or next round."
+msgid "Press {previousShortcut} or {nextShortcut} to select the previous or next round."
+msgstr "Press {previousShortcut} or {nextShortcut} to select the previous or next round."
 
 #: src/ui/match/players/player-stats-panels.tsx
 msgctxt "Panel label"
@@ -5234,8 +5234,8 @@ msgstr "Previous player"
 
 #: src/ui/match/players/player-switcher.tsx
 msgctxt "Tooltip"
-msgid "Previous player (←)"
-msgstr "Previous player (←)"
+msgid "Previous player ({previousShortcut})"
+msgstr "Previous player ({previousShortcut})"
 
 #: src/ui/match/players/player-switcher.tsx
 msgid "Next player"
@@ -5243,8 +5243,8 @@ msgstr "Next player"
 
 #: src/ui/match/players/player-switcher.tsx
 msgctxt "Tooltip"
-msgid "Next player (→)"
-msgstr "Next player (→)"
+msgid "Next player ({nextShortcut})"
+msgstr "Next player ({nextShortcut})"
 
 #: src/ui/match/players/round-detail.tsx
 msgctxt "Tooltip"

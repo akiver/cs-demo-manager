@@ -1,13 +1,13 @@
 import React from 'react';
 import type { ShortcutName } from 'csdm/ui/keyboard/keyboard-shortcut';
-import { useGetShortcutKeys } from 'csdm/ui/keyboard/use-get-shortcut-keys';
+import { useShortcutLabel } from 'csdm/ui/keyboard/use-shortcut-label';
 
 type Props = {
   name: ShortcutName;
 };
 
 export function ContextMenuShortcut({ name }: Props) {
-  const getShortcutKeys = useGetShortcutKeys();
+  const shortcut = useShortcutLabel(name);
 
-  return <p className="text-caption">{getShortcutKeys(name).join('+')}</p>;
+  return <p className="text-caption">{shortcut}</p>;
 }

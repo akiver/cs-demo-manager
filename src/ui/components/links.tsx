@@ -1,26 +1,9 @@
-import React, { useEffect, type ReactNode } from 'react';
+import React, { type ReactNode } from 'react';
 import { Link, useNavigate, type LinkProps } from '@tanstack/react-router';
 import { LeftArrowIcon } from 'csdm/ui/icons/left-arrow-icon';
 import { RightArrowIcon } from '../icons/right-arrow-icon';
 import { Tooltip } from './tooltip';
-import { isEditableTarget } from 'csdm/ui/keyboard/keyboard';
-
-// ⌘ on macOS, CTRL on Windows/Linux
-function isNavigationEvent(event: KeyboardEvent) {
-  if (event.shiftKey || event.altKey || event.repeat) {
-    return false;
-  }
-
-  if (isEditableTarget(event.target)) {
-    return false;
-  }
-
-  if (window.csdm.isMac) {
-    return event.metaKey && !event.ctrlKey;
-  }
-
-  return event.ctrlKey && !event.metaKey;
-}
+import { useKeyboardShortcut } from 'csdm/ui/keyboard/use-keyboard-shortcut';
 
 type NavigationLinkProps = {
   children: React.ReactNode;
@@ -49,29 +32,20 @@ function NavigationLink({ children, ref, link }: NavigationLinkProps) {
   );
 }
 
-type Direction = 'left' | 'right';
-function useKeyboardNavigation(link: LinkProps | undefined, direction: Direction) {
+type SiblingShortcutName = 'openPreviousSibling' | 'openNextSibling';
+
+function useSiblingShortcut(name: SiblingShortcutName, link: LinkProps | undefined) {
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (link === undefined) {
-      return;
-    }
-
-    const directionKey = direction === 'left' ? 'ArrowLeft' : 'ArrowRight';
-
-    const onKeyDown = async (event: KeyboardEvent) => {
-      if (isNavigationEvent(event) && event.key === directionKey) {
+  useKeyboardShortcut(
+    name,
+    async (event) => {
+      if (link !== undefined && !event.repeat) {
         await navigate({ ...link, state: true });
       }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [navigate, link, direction]);
+    },
+    { ignoreEditableTargets: true },
+  );
 }
 
 type Props = {
@@ -80,7 +54,7 @@ type Props = {
 };
 
 export function PreviousLink({ tooltip, link }: Props) {
-  useKeyboardNavigation(link, 'left');
+  useSiblingShortcut('openPreviousSibling', link);
   const navigationLink = (
     <NavigationLink link={link}>
       <LeftArrowIcon height={20} />
@@ -95,7 +69,7 @@ export function PreviousLink({ tooltip, link }: Props) {
 }
 
 export function NextLink({ tooltip, link }: Props) {
-  useKeyboardNavigation(link, 'right');
+  useSiblingShortcut('openNextSibling', link);
   const navigationLink = (
     <NavigationLink link={link}>
       <RightArrowIcon height={20} />

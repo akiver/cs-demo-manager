@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useNavigate, useParams } from '@tanstack/react-router';
 import { buildMatchRoundLink, buildMatchRoundsLink } from 'csdm/ui/links';
 import { useCurrentMatch } from 'csdm/ui/match/use-current-match';
@@ -14,7 +14,7 @@ import { RoundTags } from './round-tags';
 import { Message } from 'csdm/ui/components/message';
 import { Trans } from '@lingui/react/macro';
 import { RoundCommentInput } from './round-comment-input';
-import { hasModifierKey, isEditableTarget } from 'csdm/ui/keyboard/keyboard';
+import { useKeyboardShortcut } from 'csdm/ui/keyboard/use-keyboard-shortcut';
 
 export function Round() {
   const match = useCurrentMatch();
@@ -22,29 +22,26 @@ export function Round() {
   const roundNumber = Number.parseInt(params.number);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const onKeyDown = async (event: KeyboardEvent) => {
-      if (hasModifierKey(event) || isEditableTarget(event.target)) {
-        return;
+  useKeyboardShortcut(
+    'previousRound',
+    async () => {
+      if (roundNumber > 1) {
+        await navigate({ ...buildMatchRoundLink(match.checksum, roundNumber - 1), state: true });
+      } else {
+        await navigate({ ...buildMatchRoundsLink(match.checksum), state: true });
       }
-
-      if (event.key === 'ArrowRight' && match.rounds.length > roundNumber) {
+    },
+    { ignoreEditableTargets: true },
+  );
+  useKeyboardShortcut(
+    'nextRound',
+    async () => {
+      if (match.rounds.length > roundNumber) {
         await navigate({ ...buildMatchRoundLink(match.checksum, roundNumber + 1), state: true });
-      } else if (event.key === 'ArrowLeft') {
-        if (roundNumber > 1) {
-          await navigate({ ...buildMatchRoundLink(match.checksum, roundNumber - 1), state: true });
-        } else {
-          await navigate({ ...buildMatchRoundsLink(match.checksum), state: true });
-        }
       }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  });
+    },
+    { ignoreEditableTargets: true },
+  );
 
   const round = match.rounds.find((round) => round.number === roundNumber);
   if (!round) {

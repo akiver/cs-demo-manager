@@ -9,7 +9,7 @@ import { useCurrentMatch } from './use-current-match';
 import { isCounterStrikeStartable } from 'csdm/ui/hooks/use-counter-strike';
 import { useCurrentMatchSequences } from 'csdm/ui/match/video/sequences/use-current-match-sequences';
 import { TabLinkNumberBadge } from 'csdm/ui/components/tabs/tab-link-number-badge';
-import { modifierKey } from '../keyboard/keyboard-shortcut';
+import { useShortcutLabel } from 'csdm/ui/keyboard/use-shortcut-label';
 
 function PreviousMatchLink() {
   const location = useLocation();
@@ -18,7 +18,7 @@ function PreviousMatchLink() {
   const currentMatchIndex = siblingChecksums.findIndex((checksum) => checksum === currentChecksum);
   const previousMatchChecksum = siblingChecksums[currentMatchIndex - 1];
   const link = previousMatchChecksum === undefined ? undefined : buildMatchLink(previousMatchChecksum);
-  const shortcut = `${modifierKey}+←`;
+  const shortcut = useShortcutLabel('openPreviousSibling');
 
   return <PreviousLink link={link} tooltip={<Trans>Previous match ({shortcut})</Trans>} />;
 }
@@ -30,7 +30,7 @@ function NextMatchLink() {
   const currentMatchIndex = siblingChecksums.findIndex((checksum) => checksum === currentChecksum);
   const nextMatchChecksum = siblingChecksums[currentMatchIndex + 1];
   const link = nextMatchChecksum === undefined ? undefined : buildMatchLink(nextMatchChecksum);
-  const shortcut = `${modifierKey}+→`;
+  const shortcut = useShortcutLabel('openNextSibling');
 
   return <NextLink link={link} tooltip={<Trans>Next match ({shortcut})</Trans>} />;
 }

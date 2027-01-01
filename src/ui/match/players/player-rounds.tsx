@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useRef, type ReactNode, type Ref } from 'react';
+import React, { Fragment, useRef, type ReactNode, type Ref } from 'react';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import clsx from 'clsx';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -10,7 +10,8 @@ import { HelpTooltip } from 'csdm/ui/components/help-tooltip';
 import { buildMatchPlayerLink } from 'csdm/ui/links';
 import { Section } from 'csdm/ui/components/section';
 import { Tooltip } from 'csdm/ui/components/tooltip';
-import { isEditableTarget } from 'csdm/ui/keyboard/keyboard';
+import { useKeyboardShortcut } from 'csdm/ui/keyboard/use-keyboard-shortcut';
+import { useShortcutLabel } from 'csdm/ui/keyboard/use-shortcut-label';
 import { SyncIcon } from 'csdm/ui/icons/sync-icon';
 import { CrossIcon } from 'csdm/ui/icons/cross-icon';
 import { EliminationIcon } from 'csdm/ui/icons/elimination-icon';
@@ -293,6 +294,8 @@ function getMaxDamage(match: Match) {
 
 export function PlayerRounds({ match, player }: Props) {
   const navigate = useNavigate();
+  const previousShortcut = useShortcutLabel('previousPlayerRound');
+  const nextShortcut = useShortcutLabel('nextPlayerRound');
   const { round: selectedRoundNumber } = useSearch({ from: '/matches/$checksum/players/$steamId' });
   const buttonsRef = useRef(new Map<number, HTMLButtonElement>());
   const setSelectedRoundNumber = (roundNumber: number) => {
@@ -306,35 +309,25 @@ export function PlayerRounds({ match, player }: Props) {
   const rounds = buildPlayerRounds(match, player);
   const selectedRound = rounds.find((round) => round.number === selectedRoundNumber) ?? rounds.at(0);
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      const isArrow = event.key === 'ArrowLeft' || event.key === 'ArrowRight';
-      if (!isArrow || !event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) {
-        return;
-      }
-      if (isEditableTarget(event.target) || selectedRound === undefined) {
-        return;
-      }
+  const selectSiblingRound = (event: KeyboardEvent, offset: number) => {
+    if (selectedRound === undefined) {
+      return;
+    }
 
-      event.preventDefault();
-      const offset = event.key === 'ArrowLeft' ? -1 : 1;
-      const nextIndex = rounds.indexOf(selectedRound) + offset;
-      const nextRound = rounds[Math.max(0, Math.min(rounds.length - 1, nextIndex))];
-      setSelectedRoundNumber(nextRound.number);
+    event.preventDefault();
+    const nextIndex = rounds.indexOf(selectedRound) + offset;
+    const nextRound = rounds[Math.max(0, Math.min(rounds.length - 1, nextIndex))];
+    setSelectedRoundNumber(nextRound.number);
 
-      const buttons = buttonsRef.current;
-      const isRoundFocused = [...buttons.values()].some((button) => button === document.activeElement);
-      if (isRoundFocused) {
-        buttons.get(nextRound.number)?.focus();
-      }
-    };
+    const buttons = buttonsRef.current;
+    const isRoundFocused = [...buttons.values()].some((button) => button === document.activeElement);
+    if (isRoundFocused) {
+      buttons.get(nextRound.number)?.focus();
+    }
+  };
 
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  });
+  useKeyboardShortcut('previousPlayerRound', (event) => selectSiblingRound(event, -1), { ignoreEditableTargets: true });
+  useKeyboardShortcut('nextPlayerRound', (event) => selectSiblingRound(event, 1), { ignoreEditableTargets: true });
 
   const killSlotCount = getKillSlotCount(match);
   const maxDamage = getMaxDamage(match);
@@ -345,7 +338,13 @@ export function PlayerRounds({ match, player }: Props) {
       caption={
         <>
           <RoundsLegend isDefuseMap={isDefuseMapFromName(match.mapName)} />
-          <HelpTooltip content={<Trans>Press Shift+← or Shift+→ to select the previous or next round.</Trans>} />
+          <HelpTooltip
+            content={
+              <Trans>
+                Press {previousShortcut} or {nextShortcut} to select the previous or next round.
+              </Trans>
+            }
+          />
         </>
       }
     >
