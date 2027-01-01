@@ -1,6 +1,7 @@
 import './cli-setup';
 import '../common/install-source-map-support';
 import 'csdm/node/logger';
+import 'csdm/node/install-global-overrides';
 import { commands } from './commands';
 import { HelpCommand } from './commands/help-command';
 import { getErrorMessage, getErrorStack, isExpectedError } from 'csdm/cli/get-error-message';

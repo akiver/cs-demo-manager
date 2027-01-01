@@ -1,7 +1,7 @@
 import './server-setup';
 import '../common/install-source-map-support';
 import 'csdm/node/logger';
-import 'csdm/server/install-global-overrides';
+import 'csdm/node/install-global-overrides';
 import { server } from 'csdm/server/server';
 import { writeDaemonInfoFile } from 'csdm/node/daemon/daemon-info-file';
 import { exitDaemon, isDaemonExiting } from 'csdm/server/exit-daemon';
