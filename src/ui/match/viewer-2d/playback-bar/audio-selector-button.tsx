@@ -47,6 +47,7 @@ function AudioSelectorDialog({ loadAudioFile }: Props) {
         }
       } catch (error) {
         setError(<Trans>An error occurred.</Trans>);
+        return;
       }
 
       if (shouldAutoCloseDialog.current) {
@@ -192,6 +193,9 @@ function AudioSelectorDialog({ loadAudioFile }: Props) {
             variant={ButtonVariant.Primary}
             onClick={async () => {
               setIsExporting(true);
+              setWarnings([]);
+              setError(undefined);
+              shouldAutoCloseDialog.current = true;
               await client.send({
                 name: RendererClientMessageName.ExportDemoPlayersVoice,
                 payload: {
@@ -201,8 +205,6 @@ function AudioSelectorDialog({ loadAudioFile }: Props) {
                   steamIds: [],
                 },
               });
-              setWarnings([]);
-              shouldAutoCloseDialog.current = true;
             }}
           >
             <Trans>Generate audio file</Trans>
