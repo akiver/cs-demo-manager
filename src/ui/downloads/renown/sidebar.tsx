@@ -39,8 +39,8 @@ export function Sidebar() {
             duration={match.durationInSeconds}
             isSelected={match.id === selectedMatchId}
             mapName={match.mapName}
-            scoreOnTheLeft={match.team1.score}
-            scoreOnTheRight={match.team2.score}
+            firstTeamScore={match.team1.score}
+            secondTeamScore={match.team2.score}
             selectMatch={() => {
               dispatch(matchSelected({ matchId: match.id }));
             }}

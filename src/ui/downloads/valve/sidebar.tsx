@@ -46,22 +46,22 @@ export function Sidebar() {
         const playerLoggedOnSteam = match.players.find((player) => player.steamId === currentSteamId);
         const result = getMatchResultForPlayerFromMatchResult(match.result, playerLoggedOnSteam);
 
-        let scoreOnTheLeft = match.scoreTeamStartedCT;
-        let scoreOnTheRight = match.scoreTeamStartedT;
-        let sideOnTheLeft: TeamNumber = TeamNumber.CT;
-        let sideOnTheRight: TeamNumber = TeamNumber.T;
+        let firstTeamScore = match.scoreTeamStartedCT;
+        let secondTeamScore = match.scoreTeamStartedT;
+        let firstTeamSide: TeamNumber = TeamNumber.CT;
+        let secondTeamSide: TeamNumber = TeamNumber.T;
         if (playerLoggedOnSteam !== undefined) {
           const hasPlayerStartedAsCT = playerLoggedOnSteam.startMatchTeamNumber === TeamNumber.CT;
           if (hasPlayerStartedAsCT) {
-            scoreOnTheLeft = match.scoreTeamStartedCT;
-            scoreOnTheRight = match.scoreTeamStartedT;
-            sideOnTheLeft = TeamNumber.CT;
-            sideOnTheRight = TeamNumber.T;
+            firstTeamScore = match.scoreTeamStartedCT;
+            secondTeamScore = match.scoreTeamStartedT;
+            firstTeamSide = TeamNumber.CT;
+            secondTeamSide = TeamNumber.T;
           } else {
-            scoreOnTheLeft = match.scoreTeamStartedT;
-            scoreOnTheRight = match.scoreTeamStartedCT;
-            sideOnTheLeft = TeamNumber.T;
-            sideOnTheRight = TeamNumber.CT;
+            firstTeamScore = match.scoreTeamStartedT;
+            secondTeamScore = match.scoreTeamStartedCT;
+            firstTeamSide = TeamNumber.T;
+            secondTeamSide = TeamNumber.CT;
           }
         }
 
@@ -71,10 +71,10 @@ export function Sidebar() {
             mapName={match.mapName}
             game={match.game}
             date={match.date}
-            scoreOnTheLeft={scoreOnTheLeft}
-            scoreOnTheRight={scoreOnTheRight}
-            sideOnTheLeft={sideOnTheLeft}
-            sideOnTheRight={sideOnTheRight}
+            firstTeamScore={firstTeamScore}
+            secondTeamScore={secondTeamScore}
+            firstTeamSide={firstTeamSide}
+            secondTeamSide={secondTeamSide}
             duration={match.durationInSeconds}
             isSelected={selectedMatchId === match.id}
             selectMatch={() => {

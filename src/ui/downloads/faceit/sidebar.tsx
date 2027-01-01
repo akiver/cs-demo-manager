@@ -41,8 +41,8 @@ export function Sidebar() {
             isSelected={match.id === selectedMatchId}
             mapName={match.mapName}
             // Sometimes there is no team or only one https://www.faceit.com/en/cs2/room/1-cf691eae-3371-4b7e-bfe2-785ba16d66a4/scoreboard
-            scoreOnTheLeft={match.teams[0]?.score ?? 0}
-            scoreOnTheRight={match.teams[1]?.score ?? 0}
+            firstTeamScore={match.teams[0]?.score ?? 0}
+            secondTeamScore={match.teams[1]?.score ?? 0}
             selectMatch={() => {
               dispatch(matchSelected({ matchId: match.id }));
             }}

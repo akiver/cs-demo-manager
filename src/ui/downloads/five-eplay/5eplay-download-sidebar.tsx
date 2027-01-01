@@ -38,8 +38,8 @@ export function FiveEPlayDownloadSidebar() {
             duration={match.durationInSeconds}
             isSelected={match.id === selectedMatchId}
             mapName={match.mapName}
-            scoreOnTheLeft={match.teams[0].score}
-            scoreOnTheRight={match.teams[1].score}
+            firstTeamScore={match.teams[0].score}
+            secondTeamScore={match.teams[1].score}
             selectMatch={() => {
               dispatch(matchSelected({ matchId: match.id }));
             }}

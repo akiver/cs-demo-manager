@@ -16,10 +16,10 @@ type Props = {
   result: MatchResult;
   downloadStatus?: DownloadStatus;
   mapName: string;
-  scoreOnTheLeft: number;
-  scoreOnTheRight: number;
-  sideOnTheLeft?: TeamNumber;
-  sideOnTheRight?: TeamNumber;
+  firstTeamScore: number;
+  secondTeamScore: number;
+  firstTeamSide?: TeamNumber;
+  secondTeamSide?: TeamNumber;
   date: string;
   duration: number;
   game: Game;
@@ -27,10 +27,10 @@ type Props = {
 
 export function MatchEntry({
   mapName,
-  scoreOnTheLeft,
-  scoreOnTheRight,
-  sideOnTheLeft,
-  sideOnTheRight,
+  firstTeamScore,
+  secondTeamScore,
+  firstTeamSide,
+  secondTeamSide,
   isSelected,
   selectMatch,
   result,
@@ -64,9 +64,9 @@ export function MatchEntry({
       </div>
       <div className="flex flex-col items-center pl-8">
         <div className="flex w-full items-center justify-around">
-          <MatchScore teamNumber={sideOnTheLeft} score={scoreOnTheLeft} />
+          <MatchScore teamNumber={firstTeamSide} score={firstTeamScore} />
           <p className="text-body-strong">-</p>
-          <MatchScore teamNumber={sideOnTheRight} score={scoreOnTheRight} />
+          <MatchScore teamNumber={secondTeamSide} score={secondTeamScore} />
         </div>
         <div className="text-caption">
           <MatchDate date={date} />
