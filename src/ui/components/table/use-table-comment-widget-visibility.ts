@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { showCommentKey } from 'csdm/ui/keyboard/keyboard-shortcut';
-import { isCtrlOrCmdEvent } from 'csdm/ui/keyboard/keyboard';
+import { isShortcutEvent } from 'csdm/ui/keyboard/keyboard-shortcut';
 
 export function useTableCommentWidgetVisibility() {
   const [isWidgetVisible, setIsWidgetVisible] = useState(false);
@@ -14,7 +13,7 @@ export function useTableCommentWidgetVisibility() {
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
-    if (!isCtrlOrCmdEvent(event) && event.key.toUpperCase() === showCommentKey) {
+    if (isShortcutEvent(event, 'editComment')) {
       setIsWidgetVisible((isVisible) => !isVisible);
     }
   };

@@ -25,7 +25,7 @@ import { useTableCommentWidgetVisibility } from 'csdm/ui/components/table/use-ta
 import { DemosTagsDialog } from './tags-dialog';
 import { useUiSettings } from 'csdm/ui/settings/ui/use-ui-settings';
 import { useIsDemoInDatabase } from 'csdm/ui/demo/use-is-demo-in-database';
-import { isCopyKeyboardEvent } from 'csdm/ui/keyboard/keyboard';
+import { isShortcutEvent } from 'csdm/ui/keyboard/keyboard-shortcut';
 import { isCellTextSelected } from 'csdm/ui/components/table/is-cell-text-selected';
 import { useCopyDemos } from './use-copy-demos';
 import { useNavigateToMatch } from 'csdm/ui/hooks/use-navigate-to-match';
@@ -92,7 +92,7 @@ export function DemosTableProvider({ children }: Props) {
   };
 
   const onKeyDown = (event: KeyboardEvent, table: TableInstance<Demo>) => {
-    if (isCopyKeyboardEvent(event)) {
+    if (isShortcutEvent(event, 'copyFiles')) {
       if (isCellTextSelected()) {
         return;
       }
@@ -102,14 +102,14 @@ export function DemosTableProvider({ children }: Props) {
       return;
     }
 
-    switch (event.key) {
-      case 'Backspace':
+    switch (true) {
+      case isShortcutEvent(event, 'delete'):
         showDialog(<DeleteDemosDialog demos={table.getSelectedRows()} />);
         break;
-      case (window.csdm.isMac && 'Enter') || (!window.csdm.isMac && 'F2'):
+      case isShortcutEvent(event, 'rename'):
         showDialog(<RenameDemoDialog demos={table.getSelectedRows()} />);
         break;
-      case 't':
+      case isShortcutEvent(event, 'editTags'):
         showDialog(<DemosTagsDialog demos={table.getSelectedRows()} />);
         break;
       default:

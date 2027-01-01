@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { Content } from 'csdm/ui/components/content';
-import { isSelectAllKeyboardEvent } from 'csdm/ui/keyboard/keyboard';
+import { isShortcutEvent } from 'csdm/ui/keyboard/keyboard-shortcut';
 import type { ChatMessage } from 'csdm/common/types/chat-message';
 import { ChatMessageRow } from './chat-message';
 
@@ -17,7 +17,7 @@ export function ChatMessagesList({ chatMessages }: Props) {
         return;
       }
 
-      if (isSelectAllKeyboardEvent(event)) {
+      if (isShortcutEvent(event, 'selectAll')) {
         event.preventDefault();
         if (chatRef.current !== null) {
           const selection = window.getSelection();

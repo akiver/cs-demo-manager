@@ -22,7 +22,7 @@ import { MatchesTagsDialog } from './dialogs/tags-dialog';
 import { usePinnedPlayerSteamId } from 'csdm/ui/settings/use-pinned-player-steamid';
 import { MatchesFocusContext } from 'csdm/ui/components/matches/matches-focus-context';
 import type { MatchesFocus } from 'csdm/ui/components/matches/matches-focus';
-import { isCopyKeyboardEvent } from 'csdm/ui/keyboard/keyboard';
+import { isShortcutEvent } from 'csdm/ui/keyboard/keyboard-shortcut';
 import { isCellTextSelected } from 'csdm/ui/components/table/is-cell-text-selected';
 import { useCopyMatchesDemos } from './table/use-copy-matches-demos';
 import { useNavigateToMatch } from 'csdm/ui/hooks/use-navigate-to-match';
@@ -84,7 +84,7 @@ export function MatchesTableProvider({ children }: Props) {
   };
 
   const onKeyDown = (event: KeyboardEvent, table: TableInstance<MatchTable>) => {
-    if (isCopyKeyboardEvent(event)) {
+    if (isShortcutEvent(event, 'copyFiles')) {
       if (isCellTextSelected()) {
         return;
       }
@@ -95,16 +95,16 @@ export function MatchesTableProvider({ children }: Props) {
       return;
     }
 
-    switch (event.key) {
-      case 'Backspace': {
+    switch (true) {
+      case isShortcutEvent(event, 'delete'): {
         const checksums = table.getSelectedRows().map((match) => match.checksum);
         showDialog(<DeleteMatchesDialog checksums={checksums} />);
         break;
       }
-      case (window.csdm.isMac && 'Enter') || (!window.csdm.isMac && 'F2'):
+      case isShortcutEvent(event, 'rename'):
         showDialog(<RenameMatchDialog matches={table.getSelectedRows()} />);
         break;
-      case 't':
+      case isShortcutEvent(event, 'editTags'):
         showDialog(<MatchesTagsDialog matches={table.getSelectedRows()} />);
         break;
       default:

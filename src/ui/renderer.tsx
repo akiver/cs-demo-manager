@@ -6,13 +6,14 @@ import { RouterProvider } from '@tanstack/react-router';
 import { registerErrorHandlers } from 'csdm/common/register-error-handlers';
 import { router } from 'csdm/ui/router';
 import { ThemeName } from 'csdm/common/types/theme-name';
-import { isEditableTarget, isSelectAllKeyboardEvent } from 'csdm/ui/keyboard/keyboard';
+import { isEditableTarget } from 'csdm/ui/keyboard/keyboard';
+import { isShortcutEvent } from 'csdm/ui/keyboard/keyboard-shortcut';
 import { ROOT_ELEMENT_ID } from 'csdm/ui/shared/element-ids';
 import './index.css';
 
 registerErrorHandlers();
 window.addEventListener('keydown', (event) => {
-  if (isSelectAllKeyboardEvent(event) && !isEditableTarget(event.target)) {
+  if (isShortcutEvent(event, 'selectAll') && !isEditableTarget(event.target)) {
     event.preventDefault();
   }
 });

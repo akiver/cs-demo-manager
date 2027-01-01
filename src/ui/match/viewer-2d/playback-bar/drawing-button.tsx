@@ -11,7 +11,7 @@ import { Button } from 'csdm/ui/components/buttons/button';
 import type { DrawableCanvas } from '../drawing/use-drawable-canvas';
 import { Tooltip } from 'csdm/ui/components/tooltip';
 import { KeyboardKeys } from 'csdm/ui/components/keyboard-keys';
-import { getShortcutKeys } from 'csdm/ui/keyboard/keyboard-shortcut';
+import { useGetShortcutKeys } from 'csdm/ui/keyboard/use-get-shortcut-keys';
 
 type ToolButtonProps = {
   isSelected: boolean;
@@ -57,6 +57,7 @@ type Props = {
 };
 
 function DrawingPopover({ drawing }: Props) {
+  const getShortcutKeys = useGetShortcutKeys();
   const {
     drawingTool,
     setDrawingTool,

@@ -680,12 +680,6 @@ msgctxt "Context menu"
 msgid "Details"
 msgstr "Details"
 
-#: src/ui/components/context-menu/items/details-item.tsx
-#: src/ui/components/context-menu/items/rename-item.tsx
-msgctxt "Keyboard shortcut"
-msgid "Enter"
-msgstr "Enter"
-
 #: src/ui/components/context-menu/items/export-chat-messages-item.tsx
 msgid "Chat messages export"
 msgstr "Chat messages export"
@@ -3973,6 +3967,11 @@ msgstr "Unassigned"
 #: src/ui/hooks/use-update-demo-location.ts
 msgid "Select demo's path"
 msgstr "Select demo's path"
+
+#: src/ui/keyboard/use-get-shortcut-keys.ts
+msgctxt "Keyboard shortcut"
+msgid "Enter"
+msgstr "Enter"
 
 #: src/ui/match/chat-messages/chat-message.tsx
 msgctxt "Chat message status"

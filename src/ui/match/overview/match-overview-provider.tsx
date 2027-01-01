@@ -13,6 +13,7 @@ import { useTable } from 'csdm/ui/components/table/use-table';
 import { isDefuseMapFromName } from 'csdm/common/counter-strike/is-defuse-map-from-name';
 import { useDialog } from 'csdm/ui/components/dialogs/use-dialog';
 import { PlayersTagsDialog } from 'csdm/ui/players/players-tags-dialogs';
+import { isShortcutEvent } from 'csdm/ui/keyboard/keyboard-shortcut';
 
 function getRowId(player: MatchPlayer) {
   return player.steamId;
@@ -61,18 +62,18 @@ export function MatchOverviewProvider({ children }: Props) {
   };
 
   const onKeyDown = (event: KeyboardEvent, table: TableInstance<MatchPlayer>) => {
-    switch (event.key) {
-      case 't':
-        const players = table.getSelectedRows();
-        // It's not possible to select multiple players on the scoreboard
-        if (players.length !== 1) {
-          return;
-        }
-
-        const [player] = players;
-        showDialog(<PlayersTagsDialog defaultTagIds={player.tagIds} steamIds={[player.steamId]} />);
-        break;
+    if (!isShortcutEvent(event, 'editTags')) {
+      return;
     }
+
+    const players = table.getSelectedRows();
+    // It's not possible to select multiple players on the scoreboard
+    if (players.length !== 1) {
+      return;
+    }
+
+    const [player] = players;
+    showDialog(<PlayersTagsDialog defaultTagIds={player.tagIds} steamIds={[player.steamId]} />);
   };
 
   const tableTeamA = useTable({

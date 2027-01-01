@@ -5,7 +5,8 @@ import type { ColumnState } from 'csdm/node/settings/table/column-state';
 import type { TableName } from 'csdm/node/settings/table/table-name';
 import { ServerPushMessageName } from 'csdm/server/messages/server-push-message-name';
 import { useWebSocketClient } from 'csdm/ui/hooks/use-web-socket-client';
-import { isCtrlOrCmdEvent, isSelectAllKeyboardEvent } from 'csdm/ui/keyboard/keyboard';
+import { isCtrlOrCmdEvent } from 'csdm/ui/keyboard/keyboard';
+import { isShortcutEvent } from 'csdm/ui/keyboard/keyboard-shortcut';
 import { getTableRowHeight } from './get-table-row-height';
 import { buildRows } from './build-rows';
 import type { Data, RowSelection, Column, TableInstance, SortedColumn } from './table-types';
@@ -179,7 +180,7 @@ export function useTable<DataType extends Data>({
   }, [client, render, sortedColumn, columns]);
 
   const onTableKeyDown = (event: React.KeyboardEvent<HTMLTableElement>) => {
-    if (isSelectAllKeyboardEvent(event.nativeEvent)) {
+    if (isShortcutEvent(event.nativeEvent, 'selectAll')) {
       if (rowSelection !== 'multiple') {
         return;
       }
@@ -537,15 +538,15 @@ export function useTable<DataType extends Data>({
             return;
           }
 
-          switch (true) {
-            case event.key === 'ArrowDown': {
+          if (onSelectWithKeyboard && isShortcutEvent(event.nativeEvent, 'openDetails')) {
+            event.preventDefault();
+            onSelectWithKeyboard(row, table);
+            return;
+          }
+
+          switch (event.key) {
+            case 'ArrowDown': {
               event.preventDefault();
-
-              if (window.csdm.isMac && event.metaKey && onSelectWithKeyboard) {
-                onSelectWithKeyboard(row, table);
-                return;
-              }
-
               const nextRowIndex = rowIndex + 1;
               if (nextRowIndex >= rows.length) {
                 return;
@@ -577,7 +578,7 @@ export function useTable<DataType extends Data>({
               updateSelection(newSelectedRowIds);
               break;
             }
-            case event.key === 'ArrowUp': {
+            case 'ArrowUp': {
               event.preventDefault();
               const previousRowIndex = rowIndex - 1;
 
@@ -611,13 +612,6 @@ export function useTable<DataType extends Data>({
 
               updateSelection(newSelectedRowIds);
               break;
-            }
-            case event.key === 'Enter': {
-              if (!window.csdm.isWindows || !onSelectWithKeyboard) {
-                return;
-              }
-              event.preventDefault();
-              onSelectWithKeyboard(row, table);
             }
           }
         },
