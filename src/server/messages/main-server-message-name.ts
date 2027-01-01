@@ -8,6 +8,7 @@ export const MainServerMessageName = {
   Download5EPlayDemoStarted: 'download-5eplay-demo-started',
   DownloadRenownDemosStarted: 'download-renown-demos-started',
   GetScreenSize: 'get-screen-size',
+  MoveFileToTrash: 'move-file-to-trash',
 } as const;
 
 export type MainServerMessageName =
@@ -21,6 +22,7 @@ export interface MainServerMessagePayload extends SharedServerMessagePayload {
   [MainServerMessageName.Download5EPlayDemoStarted]: number;
   [MainServerMessageName.DownloadRenownDemosStarted]: number;
   [MainServerMessageName.GetScreenSize]: void;
+  [MainServerMessageName.MoveFileToTrash]: string;
 }
 
 // Response payload returned from main process to WebSocket server

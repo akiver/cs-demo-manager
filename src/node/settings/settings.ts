@@ -205,6 +205,7 @@ export type Settings = {
   database: DatabaseSettings;
   folders: Folder[];
   autoExtractDemosFromArchives: ArchiveFormat[];
+  moveDeletedDemosToTrash: boolean;
   demos: DemosSettings;
   steamApiKey: string;
   faceitApiKey: string;

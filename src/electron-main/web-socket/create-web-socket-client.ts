@@ -8,6 +8,7 @@ import { onDownloadFaceitDemoStarted } from './listeners/on-download-faceit-demo
 import { onDownload5EplayDemoStarted } from './listeners/on-download-5eplay-demos-started';
 import { onDownloadRenownDemosStarted } from './listeners/on-download-renown-demos-started';
 import { onGetScreenSize } from './listeners/on-get-screen-size';
+import { onMoveFileToTrash } from './listeners/on-move-file-to-trash';
 
 export function createWebSocketClient() {
   const client = new WebSocketClient();
@@ -18,6 +19,7 @@ export function createWebSocketClient() {
   client.on(MainServerMessageName.Download5EPlayDemoStarted, onDownload5EplayDemoStarted);
   client.on(MainServerMessageName.DownloadRenownDemosStarted, onDownloadRenownDemosStarted);
   client.on(MainServerMessageName.GetScreenSize, onGetScreenSize);
+  client.on(MainServerMessageName.MoveFileToTrash, onMoveFileToTrash);
 
   return client;
 }

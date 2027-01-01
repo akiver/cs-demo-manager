@@ -9,6 +9,7 @@ const v16: Migration = {
     settings.matches.onlyWithBannedPlayers = false;
     settings.playerProfile.onlyWithBannedPlayers = false;
     settings.teamProfile.onlyWithBannedPlayers = false;
+    settings.moveDeletedDemosToTrash = true;
 
     // @ts-expect-error Migrate analysisStatus to analysisStatuses
     const { analysisStatus, ...demos } = settings.demos;

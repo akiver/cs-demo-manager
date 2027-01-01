@@ -1047,8 +1047,18 @@ msgstr "Do you want to close the game and continue?"
 
 #. placeholder {0}: deletedDemos.length
 #: src/ui/components/dialogs/delete-demos-dialog.tsx
+msgid "{0, plural, one {The demo has been moved to the trash.} other {# demos moved to the trash.}}"
+msgstr "{0, plural, one {The demo has been moved to the trash.} other {# demos moved to the trash.}}"
+
+#. placeholder {0}: deletedDemos.length
+#: src/ui/components/dialogs/delete-demos-dialog.tsx
 msgid "{0, plural, one {The demo has been deleted.} other {# demos deleted.}}"
 msgstr "{0, plural, one {The demo has been deleted.} other {# demos deleted.}}"
+
+#. placeholder {0}: notDeletedDemos.length
+#: src/ui/components/dialogs/delete-demos-dialog.tsx
+msgid "{0, plural, one {The demo could not be moved to the trash.} other {# demos could not be moved to the trash.}}"
+msgstr "{0, plural, one {The demo could not be moved to the trash.} other {# demos could not be moved to the trash.}}"
 
 #. placeholder {0}: notDeletedDemos.length
 #: src/ui/components/dialogs/delete-demos-dialog.tsx
@@ -1059,6 +1069,11 @@ msgstr "{0, plural, one {The demo has not been deleted.} other {# demos have not
 #: src/ui/components/dialogs/delete-demos-dialog.tsx
 msgid "{0, plural, one {Delete demo} other {Delete demos}}"
 msgstr "{0, plural, one {Delete demo} other {Delete demos}}"
+
+#. placeholder {0}: demos.length
+#: src/ui/components/dialogs/delete-demos-dialog.tsx
+msgid "{0, plural, one {The demo file will be moved to the trash. Its data will stay in the database.} other {The demo files will be moved to the trash. Their data will stay in the database.}}"
+msgstr "{0, plural, one {The demo file will be moved to the trash. Its data will stay in the database.} other {The demo files will be moved to the trash. Their data will stay in the database.}}"
 
 #. placeholder {0}: demos.length
 #: src/ui/components/dialogs/delete-demos-dialog.tsx
@@ -8328,6 +8343,15 @@ msgstr "Folders"
 #: src/ui/settings/folders/include-sub-folders-switch.tsx
 msgid "Include subfolders"
 msgstr "Include subfolders"
+
+#: src/ui/settings/folders/move-deleted-demos-to-trash.tsx
+msgid "When disabled, deleted demos are permanently removed from your filesystem."
+msgstr "When disabled, deleted demos are permanently removed from your filesystem."
+
+#: src/ui/settings/folders/move-deleted-demos-to-trash.tsx
+msgctxt "Settings title"
+msgid "Move deleted demos to the trash"
+msgstr "Move deleted demos to the trash"
 
 #: src/ui/settings/folders/use-add-folder.tsx
 msgid "This folder is already in your settings"

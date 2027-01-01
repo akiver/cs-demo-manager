@@ -23,6 +23,7 @@ export const defaultSettings: Settings = {
   },
   folders: [],
   autoExtractDemosFromArchives: [],
+  moveDeletedDemosToTrash: true,
   demos: {
     showAllFolders: false,
     currentFolderPath: '',

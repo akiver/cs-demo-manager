@@ -8,6 +8,7 @@ import { RendererClientMessageName } from 'csdm/server/messages/renderer-client-
 import { useWebSocketClient } from 'csdm/ui/hooks/use-web-socket-client';
 import { deleteDemosSuccess } from 'csdm/ui/demos/demos-actions';
 import { useDialog } from 'csdm/ui/components/dialogs/use-dialog';
+import { useSettings } from 'csdm/ui/settings/use-settings';
 import { ButtonVariant } from '../buttons/button';
 import { useShowToast } from '../toasts/use-show-toast';
 import { ErrorMessage } from '../error-message';
@@ -22,6 +23,7 @@ export function DeleteDemosDialog({ demos }: Props) {
   const dispatch = useDispatch();
   const [status, setStatus] = useState<Status>(Status.Idle);
   const { hideDialog } = useDialog();
+  const { moveDeletedDemosToTrash } = useSettings();
 
   const onConfirmClick = async () => {
     setStatus(Status.Loading);
@@ -31,20 +33,30 @@ export function DeleteDemosDialog({ demos }: Props) {
     });
     if (deletedDemos.length > 0) {
       showToast({
-        content: plural(deletedDemos.length, {
-          one: 'The demo has been deleted.',
-          other: '# demos deleted.',
-        }),
+        content: moveDeletedDemosToTrash
+          ? plural(deletedDemos.length, {
+              one: 'The demo has been moved to the trash.',
+              other: '# demos moved to the trash.',
+            })
+          : plural(deletedDemos.length, {
+              one: 'The demo has been deleted.',
+              other: '# demos deleted.',
+            }),
         id: `delete-demos-success-${Date.now()}`,
         type: 'success',
       });
     }
     if (notDeletedDemos.length > 0) {
       showToast({
-        content: plural(notDeletedDemos.length, {
-          one: 'The demo has not been deleted.',
-          other: '# demos have not been deleted.',
-        }),
+        content: moveDeletedDemosToTrash
+          ? plural(notDeletedDemos.length, {
+              one: 'The demo could not be moved to the trash.',
+              other: '# demos could not be moved to the trash.',
+            })
+          : plural(notDeletedDemos.length, {
+              one: 'The demo has not been deleted.',
+              other: '# demos have not been deleted.',
+            }),
         id: `delete-demos-error-${Date.now()}`,
         type: 'error',
       });
@@ -67,10 +79,17 @@ export function DeleteDemosDialog({ demos }: Props) {
     >
       <div className="max-w-[500px]">
         <ErrorMessage
-          message={plural(demos.length, {
-            one: 'The demo will be deleted only from your filesystem, not the database.',
-            other: 'The demos will be deleted only from your filesystem, not the database.',
-          })}
+          message={
+            moveDeletedDemosToTrash
+              ? plural(demos.length, {
+                  one: 'The demo file will be moved to the trash. Its data will stay in the database.',
+                  other: 'The demo files will be moved to the trash. Their data will stay in the database.',
+                })
+              : plural(demos.length, {
+                  one: 'The demo will be deleted only from your filesystem, not the database.',
+                  other: 'The demos will be deleted only from your filesystem, not the database.',
+                })
+          }
         />
       </div>
     </ConfirmDialog>
