@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import React from 'react';
 import { Link, type RegisteredRouter, type ValidateLinkOptions } from '@tanstack/react-router';
-import { LeftBarTooltip } from './left-bar-tooltip';
+import { NavigationRailTooltip } from './navigation-rail-tooltip';
 import { tw } from '../styles/tw';
 
 type Props<Options = unknown> = {
@@ -12,10 +12,10 @@ type Props<Options = unknown> = {
   onContextMenu?: (event: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => void;
 };
 
-export function LeftBarLink<Options>(props: Props<Options>): ReactNode;
-export function LeftBarLink({ link, tooltip, icon, onClick, onContextMenu }: Props) {
+export function NavigationRailLink<Options>(props: Props<Options>): ReactNode;
+export function NavigationRailLink({ link, tooltip, icon, onClick, onContextMenu }: Props) {
   return (
-    <LeftBarTooltip content={tooltip}>
+    <NavigationRailTooltip content={tooltip}>
       <Link
         {...link}
         onClick={onClick}
@@ -27,6 +27,6 @@ export function LeftBarLink({ link, tooltip, icon, onClick, onContextMenu }: Pro
       >
         <div className="flex w-32 justify-center">{icon}</div>
       </Link>
-    </LeftBarTooltip>
+    </NavigationRailTooltip>
   );
 }

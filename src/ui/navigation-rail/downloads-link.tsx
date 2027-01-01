@@ -1,12 +1,12 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import { DownloadIcon } from 'csdm/ui/icons/download-icon';
-import { LeftBarLink } from './left-bar-link';
+import { NavigationRailLink } from './navigation-rail-link';
 import { PendingDownloadsBadge } from './pending-downloads-badge';
 
 export function DownloadsLink() {
   return (
-    <LeftBarLink
+    <NavigationRailLink
       icon={
         <div className="relative size-full">
           <PendingDownloadsBadge />

@@ -5,6 +5,6 @@ type Props = {
   children: ReactNode;
 };
 
-export function LeftBarBadge({ children }: Props) {
+export function NavigationRailBadge({ children }: Props) {
   return <div className="absolute -top-8 -right-8">{children}</div>;
 }

@@ -1,18 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { Trans } from '@lingui/react/macro';
-import { LeftBarLink } from 'csdm/ui/left-bar/left-bar-link';
+import { NavigationRailLink } from 'csdm/ui/navigation-rail/navigation-rail-link';
 import { ShieldIcon } from '../icons/shield-icon';
 import { useWebSocketClient } from '../hooks/use-web-socket-client';
 import { useMatch } from '@tanstack/react-router';
 import { SharedServerMessageName } from 'csdm/server/messages/shared-server-message-name';
-import { LeftBarBadge } from './left-bar-badge';
+import { NavigationRailBadge } from './navigation-rail-badge';
 import { NumberBadge } from '../components/number-badge';
 
 function BanCountBadge({ banCount }: { banCount: number }) {
   return (
-    <LeftBarBadge>
+    <NavigationRailBadge>
       <NumberBadge number={banCount} />
-    </LeftBarBadge>
+    </NavigationRailBadge>
   );
 }
 
@@ -45,7 +45,7 @@ export function BansLink() {
   }
 
   return (
-    <LeftBarLink
+    <NavigationRailLink
       icon={
         <div className="relative size-full">
           <BanCountBadge banCount={count} />

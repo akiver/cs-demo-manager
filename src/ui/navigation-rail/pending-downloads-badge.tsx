@@ -1,14 +1,14 @@
 import React from 'react';
 import { usePendingDownloadCount } from 'csdm/ui/downloads/pending/use-pending-download-count';
-import { LeftBarBadge } from './left-bar-badge';
+import { NavigationRailBadge } from './navigation-rail-badge';
 import { NumberBadge } from '../components/number-badge';
 
 export function PendingDownloadsBadge() {
   const pendingDownloadCount = usePendingDownloadCount();
 
   return (
-    <LeftBarBadge>
+    <NavigationRailBadge>
       <NumberBadge number={pendingDownloadCount} />
-    </LeftBarBadge>
+    </NavigationRailBadge>
   );
 }

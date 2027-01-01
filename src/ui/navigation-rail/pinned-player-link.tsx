@@ -1,6 +1,6 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
-import { LeftBarLink } from './left-bar-link';
+import { NavigationRailLink } from './navigation-rail-link';
 import { UserIcon } from 'csdm/ui/icons/user-icon';
 import { usePinnedPlayerSteamId } from 'csdm/ui/settings/use-pinned-player-steamid';
 import { isBlankString } from 'csdm/common/string/is-empty-string';
@@ -26,7 +26,7 @@ export function PinnedPlayerLink() {
   };
 
   return (
-    <LeftBarLink
+    <NavigationRailLink
       icon={<UserIcon />}
       tooltip={<Trans context="Tooltip">Pinned player</Trans>}
       link={{ to: '/pinned-player' }}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { NumberBadge } from '../components/number-badge';
-import { LeftBarBadge } from './left-bar-badge';
+import { NavigationRailBadge } from './navigation-rail-badge';
 import { useVideos } from '../videos/use-videos';
 import { VideoStatus } from 'csdm/common/types/video-status';
 
@@ -11,8 +11,8 @@ export function PendingVideosBadge() {
   });
 
   return (
-    <LeftBarBadge>
+    <NavigationRailBadge>
       <NumberBadge number={videosNotCompleted.length} />
-    </LeftBarBadge>
+    </NavigationRailBadge>
   );
 }

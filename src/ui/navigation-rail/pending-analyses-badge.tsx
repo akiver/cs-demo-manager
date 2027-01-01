@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAnalyses } from 'csdm/ui/analyses/use-analyses';
 import { NumberBadge } from '../components/number-badge';
-import { LeftBarBadge } from './left-bar-badge';
+import { NavigationRailBadge } from './navigation-rail-badge';
 import { isAnalysisDoneStatus } from '../analyses/analysis-status';
 
 export function PendingAnalysesBadge() {
@@ -11,8 +11,8 @@ export function PendingAnalysesBadge() {
   });
 
   return (
-    <LeftBarBadge>
+    <NavigationRailBadge>
       <NumberBadge number={analysesNotDone.length} />
-    </LeftBarBadge>
+    </NavigationRailBadge>
   );
 }

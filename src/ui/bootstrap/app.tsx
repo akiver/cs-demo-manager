@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { LeftBar } from 'csdm/ui/left-bar/left-bar';
+import { NavigationRail } from 'csdm/ui/navigation-rail/navigation-rail';
 import { AppWrapper } from './app-wrapper';
 import { AppContent } from './app-content';
 import { NavigationListener } from './navigation-listener';
@@ -33,7 +33,7 @@ export function App() {
       <DropZone>
         <ContextMenuProvider>
           <AppWrapper>
-            <LeftBar />
+            <NavigationRail />
             <AppContent>
               <Outlet />
             </AppContent>

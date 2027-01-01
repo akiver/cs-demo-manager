@@ -1,12 +1,12 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
-import { LeftBarLink } from './left-bar-link';
+import { NavigationRailLink } from './navigation-rail-link';
 import { PendingVideosBadge } from './pending-videos-badge';
 import { VideoIcon } from '../icons/video-icon';
 
 export function VideoQueueLink() {
   return (
-    <LeftBarLink
+    <NavigationRailLink
       icon={
         <div className="relative size-full">
           <PendingVideosBadge />

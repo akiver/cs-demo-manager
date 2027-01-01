@@ -11,7 +11,7 @@ import { SearchLink } from './search-link';
 import { TeamsLink } from './teams-link';
 import { VideoQueueLink } from './video-queue-link';
 
-export function LeftBar() {
+export function NavigationRail() {
   return (
     <div className="flex no-scrollbar h-full w-[60px] flex-col items-center overflow-y-auto border-r border-r-gray-300 bg-gray-50">
       <PinnedPlayerLink />

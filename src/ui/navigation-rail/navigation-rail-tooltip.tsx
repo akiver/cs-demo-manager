@@ -7,7 +7,7 @@ type Props = {
   content: ReactNode;
 };
 
-export function LeftBarTooltip({ children, content }: Props) {
+export function NavigationRailTooltip({ children, content }: Props) {
   return (
     <Tooltip content={content} placement="right">
       {children}
