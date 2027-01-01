@@ -1,8 +1,10 @@
 import { areArraysValuesTheSame } from 'csdm/common/array/are-arrays-values-the-same';
 import { useMatchesSettings } from 'csdm/ui/settings/use-matches-settings';
 import { defaultSettings } from 'csdm/node/settings/default-settings';
+import type { DemoSource } from 'csdm/common/types/counter-strike';
+import { isSourcesFilterActive } from 'csdm/ui/demos/is-sources-filter-active';
 
-export function useActiveMatchesFilters() {
+export function useActiveMatchesFilters(availableSources?: DemoSource[]) {
   const {
     sources,
     games,
@@ -16,7 +18,7 @@ export function useActiveMatchesFilters() {
     onlyWithBannedPlayers,
   } = useMatchesSettings();
 
-  const hasActiveSourcesFilter = !areArraysValuesTheSame(defaultSettings.matches.demoSources, sources);
+  const hasActiveSourcesFilter = isSourcesFilterActive(sources, availableSources);
   const hasActiveGameModesFilter = !areArraysValuesTheSame(defaultSettings.matches.gameModes, gameModes);
   const hasActiveDemoTypesFilter = !areArraysValuesTheSame(defaultSettings.matches.demoTypes, demoTypes);
   const hasActiveGamesFilter = !areArraysValuesTheSame(defaultSettings.matches.games, games);

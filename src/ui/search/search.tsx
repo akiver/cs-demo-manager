@@ -27,6 +27,7 @@ import { SearchResults } from './search-results';
 import { Status } from 'csdm/common/types/status';
 import { SearchEventInput } from './filters/search-event-input';
 import { SearchMapsInput } from './filters/search-maps-input';
+import { isSourcesFilterActive } from 'csdm/ui/demos/is-sources-filter-active';
 import { PeriodFilter } from 'csdm/ui/components/dropdown-filter/period-filter';
 import { formatDate, type DateRange } from 'csdm/common/date/date-range';
 import { SourcesFilter } from 'csdm/ui/components/dropdown-filter/sources-filter';
@@ -247,7 +248,7 @@ export function Search() {
             <SourcesFilter
               selectedSources={demoSources}
               onChange={onDemoSourcesChanged}
-              hasActiveFilter={demoSources.length > 0}
+              hasActiveFilter={isSourcesFilterActive(demoSources)}
             />
           </div>
           <div>

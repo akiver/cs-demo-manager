@@ -25,7 +25,7 @@ export function Checkbox({ label, isChecked, isIndeterminate = false, isDisabled
           }
         }}
         type="checkbox"
-        className="outline-offset-0 outline-gray-800 focus-visible:outline"
+        className="accent-blue-700 outline-offset-0 outline-gray-800 focus-visible:outline dark:scheme-dark"
         checked={isChecked}
         disabled={isDisabled}
         {...props}

@@ -1,11 +1,12 @@
 import { areArraysValuesTheSame } from 'csdm/common/array/are-arrays-values-the-same';
 import { useDemosSettings } from 'csdm/ui/settings/use-demos-settings';
 import { defaultSettings } from 'csdm/node/settings/default-settings';
+import { isSourcesFilterActive } from './is-sources-filter-active';
 
 export function useActiveDemosFilters() {
   const { sources, types, games, tagIds, startDate, endDate, analysisStatuses } = useDemosSettings();
 
-  const hasActiveSourcesFilter = !areArraysValuesTheSame(defaultSettings.demos.sources, sources);
+  const hasActiveSourcesFilter = isSourcesFilterActive(sources);
   const hasActiveTypesFilter = !areArraysValuesTheSame(defaultSettings.demos.types, types);
   const hasActiveGamesFilter = !areArraysValuesTheSame(defaultSettings.demos.games, games);
   const hasActiveTagsFilter = !areArraysValuesTheSame(defaultSettings.demos.tagIds, tagIds);

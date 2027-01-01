@@ -49,7 +49,7 @@ export function MatchesFilterDropdown() {
     hasActiveGameLengthFilter,
     hasActiveDemoTypesFilter,
     hasActiveGamesFilter,
-  } = useActiveMatchesFilters();
+  } = useActiveMatchesFilters(matchesSources);
 
   const onSourcesChange = async (sources: DemoSource[]) => {
     await fetchMatches({

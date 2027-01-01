@@ -122,86 +122,19 @@ export function useGetDemoSourceName() {
 export function useDemoSources() {
   const getDemoSourceName = useGetDemoSourceName();
 
-  return [
-    {
-      value: DemoSource.Cevo,
-      name: getDemoSourceName(DemoSource.Cevo),
-    },
-    {
-      value: DemoSource.Challengermode,
-      name: getDemoSourceName(DemoSource.Challengermode),
-    },
-    {
-      value: DemoSource.Ebot,
-      name: getDemoSourceName(DemoSource.Ebot),
-    },
-    {
-      value: DemoSource.Esl,
-      name: getDemoSourceName(DemoSource.Esl),
-    },
-    {
-      value: DemoSource.Esea,
-      name: getDemoSourceName(DemoSource.Esea),
-    },
-    {
-      value: DemoSource.Esplay,
-      name: getDemoSourceName(DemoSource.Esplay),
-    },
-    {
-      value: DemoSource.Esportal,
-      name: getDemoSourceName(DemoSource.Esportal),
-    },
-    {
-      value: DemoSource.Esportligaen,
-      name: getDemoSourceName(DemoSource.Esportligaen),
-    },
-    {
-      value: DemoSource.FaceIt,
-      name: getDemoSourceName(DemoSource.FaceIt),
-    },
-    {
-      value: DemoSource.Fastcup,
-      name: getDemoSourceName(DemoSource.Fastcup),
-    },
-    {
-      value: DemoSource.FiveEPlay,
-      name: getDemoSourceName(DemoSource.FiveEPlay),
-    },
-    {
-      value: DemoSource.Gamersclub,
-      name: getDemoSourceName(DemoSource.Gamersclub),
-    },
-    {
-      value: DemoSource.MatchZy,
-      name: getDemoSourceName(DemoSource.MatchZy),
-    },
-    {
-      value: DemoSource.PerfectWorld,
-      name: getDemoSourceName(DemoSource.PerfectWorld),
-    },
-    {
-      value: DemoSource.Popflash,
-      name: getDemoSourceName(DemoSource.Popflash),
-    },
-    {
-      value: DemoSource.Pracc,
-      name: getDemoSourceName(DemoSource.Pracc),
-    },
-    {
-      value: DemoSource.Renown,
-      name: getDemoSourceName(DemoSource.Renown),
-    },
-    {
-      value: DemoSource.Valve,
-      name: getDemoSourceName(DemoSource.Valve),
-    },
-    {
-      value: DemoSource.Xplay,
-      name: getDemoSourceName(DemoSource.Xplay),
-    },
-    {
-      value: DemoSource.Unknown,
-      name: getDemoSourceName(DemoSource.Unknown),
-    },
-  ];
+  return Object.values(DemoSource)
+    .map((source) => {
+      return { value: source, name: getDemoSourceName(source) };
+    })
+    .toSorted((sourceA, sourceB) => {
+      if (sourceA.value === DemoSource.Unknown) {
+        return 1;
+      }
+
+      if (sourceB.value === DemoSource.Unknown) {
+        return -1;
+      }
+
+      return sourceA.name.localeCompare(sourceB.name);
+    });
 }
