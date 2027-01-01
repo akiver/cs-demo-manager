@@ -109,7 +109,7 @@ export function SettingsOverlayProvider({ children }: Props) {
   }, [openSettings]);
 
   return (
-    <SettingsOverlayContext.Provider
+    <SettingsOverlayContext
       value={{
         category,
         showCategory,
@@ -123,6 +123,6 @@ export function SettingsOverlayProvider({ children }: Props) {
           <SettingsOverlay onClose={closeSettings} />
         </DialogProvider>
       ) : null}
-    </SettingsOverlayContext.Provider>
+    </SettingsOverlayContext>
   );
 }

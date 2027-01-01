@@ -150,7 +150,7 @@ export function MapFormProvider({ children, id, game, initialValues }: Props) {
   };
 
   return (
-    <MapFormContext.Provider
+    <MapFormContext
       value={{
         id,
         game,
@@ -161,6 +161,6 @@ export function MapFormProvider({ children, id, game, initialValues }: Props) {
       }}
     >
       {children}
-    </MapFormContext.Provider>
+    </MapFormContext>
   );
 }

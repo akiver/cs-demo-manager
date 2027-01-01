@@ -42,7 +42,7 @@ export function DialogProvider({ children, inertElementId }: Props) {
   };
 
   return (
-    <DialogContext.Provider
+    <DialogContext
       value={{
         showDialog,
         hideDialog,
@@ -61,6 +61,6 @@ export function DialogProvider({ children, inertElementId }: Props) {
             document.body,
           )
         : null}
-    </DialogContext.Provider>
+    </DialogContext>
   );
 }

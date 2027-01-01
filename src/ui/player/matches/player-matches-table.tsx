@@ -98,9 +98,9 @@ export function PlayerMatchesTable() {
 
   return (
     <>
-      <MatchesFocusContext.Provider value={focus}>
+      <MatchesFocusContext value={focus}>
         <Table<MatchTable> table={table} />
-      </MatchesFocusContext.Provider>
+      </MatchesFocusContext>
       {isWidgetVisible && <MatchCommentWidget onClose={hideWidget} matches={table.getSelectedRows()} />}
     </>
   );

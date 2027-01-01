@@ -47,13 +47,13 @@ export function ArgumentsProvider({ children }: Props) {
   }
 
   return (
-    <ArgumentsContext.Provider
+    <ArgumentsContext
       value={{
         arguments: args,
         clearArguments,
       }}
     >
       {children}
-    </ArgumentsContext.Provider>
+    </ArgumentsContext>
   );
 }

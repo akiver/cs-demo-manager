@@ -28,7 +28,7 @@ export function HeatmapProvider({
   radius,
 }: Props) {
   return (
-    <HeatmapContext.Provider
+    <HeatmapContext
       value={{
         alpha,
         blur,
@@ -41,6 +41,6 @@ export function HeatmapProvider({
       }}
     >
       {children}
-    </HeatmapContext.Provider>
+    </HeatmapContext>
   );
 }

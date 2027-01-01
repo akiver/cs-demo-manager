@@ -139,9 +139,9 @@ export function MatchesTableProvider({ children }: Props) {
   });
 
   return (
-    <MatchesTableContext.Provider value={table}>
-      <MatchesFocusContext.Provider value={focus}>{children}</MatchesFocusContext.Provider>
+    <MatchesTableContext value={table}>
+      <MatchesFocusContext value={focus}>{children}</MatchesFocusContext>
       {isWidgetVisible && <MatchCommentWidget onClose={hideWidget} matches={table.getSelectedRows()} />}
-    </MatchesTableContext.Provider>
+    </MatchesTableContext>
   );
 }

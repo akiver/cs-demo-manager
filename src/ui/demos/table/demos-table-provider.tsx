@@ -145,9 +145,9 @@ export function DemosTableProvider({ children }: Props) {
   });
 
   return (
-    <DemosTableContext.Provider value={table}>
+    <DemosTableContext value={table}>
       {children}
       {isWidgetVisible && <DemoCommentWidget onClose={hideWidget} demos={table.getSelectedRows()} />}
-    </DemosTableContext.Provider>
+    </DemosTableContext>
   );
 }

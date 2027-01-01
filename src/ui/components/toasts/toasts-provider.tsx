@@ -66,7 +66,7 @@ export function ToastsProvider({ children }: Props) {
   };
 
   return (
-    <ToastsContext.Provider value={showToast}>
+    <ToastsContext value={showToast}>
       {children}
       <div className="absolute top-48 right-24 z-10 flex max-w-[448px] flex-col gap-y-8">
         <AnimatePresence>
@@ -136,6 +136,6 @@ export function ToastsProvider({ children }: Props) {
           })}
         </AnimatePresence>
       </div>
-    </ToastsContext.Provider>
+    </ToastsContext>
   );
 }

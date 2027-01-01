@@ -183,7 +183,7 @@ export function CameraFormProvider({ children, id, game, mapName, initialValues 
   };
 
   return (
-    <CameraFormContext.Provider
+    <CameraFormContext
       value={{
         id,
         game,
@@ -196,6 +196,6 @@ export function CameraFormProvider({ children, id, game, mapName, initialValues 
       }}
     >
       {children}
-    </CameraFormContext.Provider>
+    </CameraFormContext>
   );
 }

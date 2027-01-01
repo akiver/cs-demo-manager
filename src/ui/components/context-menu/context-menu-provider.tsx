@@ -108,7 +108,7 @@ export function ContextMenuProvider({ children }: Props) {
   });
 
   return (
-    <ContextMenuContext.Provider
+    <ContextMenuContext
       value={{
         hideContextMenu,
         showContextMenu,
@@ -126,6 +126,6 @@ export function ContextMenuProvider({ children }: Props) {
           {contextMenu}
         </motion.div>
       ) : null}
-    </ContextMenuContext.Provider>
+    </ContextMenuContext>
   );
 }

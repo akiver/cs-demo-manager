@@ -43,5 +43,5 @@ export function WebSocketProvider({ children }: Props) {
     return <LoadingError title={<Trans>An error occurred connecting to the WebSocket server.</Trans>} error={error} />;
   }
 
-  return <WebSocketContext.Provider value={client}>{children}</WebSocketContext.Provider>;
+  return <WebSocketContext value={client}>{children}</WebSocketContext>;
 }

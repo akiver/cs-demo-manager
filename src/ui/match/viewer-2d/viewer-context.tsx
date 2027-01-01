@@ -240,7 +240,7 @@ export function ViewerProvider({
   };
 
   return (
-    <ViewerContext.Provider
+    <ViewerContext
       value={{
         mode,
         setMode,
@@ -373,6 +373,6 @@ export function ViewerProvider({
       }}
     >
       {children}
-    </ViewerContext.Provider>
+    </ViewerContext>
   );
 }

@@ -102,8 +102,8 @@ export function MatchOverviewProvider({ children }: Props) {
   });
 
   return (
-    <MatchOverviewContext.Provider value={{ tableTeamA, tableTeamB }}>
+    <MatchOverviewContext value={{ tableTeamA, tableTeamB }}>
       {children({ tableTeamA, tableTeamB })}
-    </MatchOverviewContext.Provider>
+    </MatchOverviewContext>
   );
 }

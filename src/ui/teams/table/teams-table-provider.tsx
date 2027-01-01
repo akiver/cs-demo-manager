@@ -68,5 +68,5 @@ export function TeamsTableProvider({ children }: Props) {
     sortedColumn: { id: 'match-count', direction: 'desc' },
   });
 
-  return <TeamsTableContext.Provider value={table}>{children}</TeamsTableContext.Provider>;
+  return <TeamsTableContext value={table}>{children}</TeamsTableContext>;
 }

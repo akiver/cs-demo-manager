@@ -34,7 +34,7 @@ export function FullscreenProvider({ children }: Props) {
 
   return (
     <div className="flex flex-1 flex-col" ref={wrapper}>
-      <FullscreenContext.Provider
+      <FullscreenContext
         value={{
           toggleFullscreen: async () => {
             if (isFullscreenEnabled) {
@@ -47,7 +47,7 @@ export function FullscreenProvider({ children }: Props) {
         }}
       >
         {children}
-      </FullscreenContext.Provider>
+      </FullscreenContext>
     </div>
   );
 }

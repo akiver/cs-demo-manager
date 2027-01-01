@@ -85,9 +85,9 @@ export function PlayersTableProvider({ children }: Props) {
   });
 
   return (
-    <PlayersTableContext.Provider value={table}>
+    <PlayersTableContext value={table}>
       {children}
       {isWidgetVisible && <PlayerCommentWidget onClose={hideWidget} players={table.getSelectedRows()} />}
-    </PlayersTableContext.Provider>
+    </PlayersTableContext>
   );
 }
