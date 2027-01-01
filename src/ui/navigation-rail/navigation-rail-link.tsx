@@ -21,7 +21,7 @@ export function NavigationRailLink({ link, tooltip, icon, onClick, onContextMenu
         onClick={onClick}
         onContextMenu={onContextMenu}
         activeOptions={{ includeSearch: false }}
-        className="flex w-full flex-col items-center py-12 no-underline outline-hidden transition-all duration-85 hover:text-gray-900"
+        className="flex w-full flex-col items-center py-12 no-underline outline-hidden transition-all hover:text-gray-900"
         activeProps={{ className: tw`text-gray-900` }}
         inactiveProps={{ className: tw`text-gray-500` }}
       >

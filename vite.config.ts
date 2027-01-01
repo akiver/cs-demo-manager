@@ -209,6 +209,22 @@ export default defineConfig({
       'better-tailwindcss/enforce-canonical-classes': 'error',
       'better-tailwindcss/no-conflicting-classes': 'error',
       'better-tailwindcss/no-unknown-classes': ['error', { ignore: ['dark', 'changelog', 'waveform'] }],
+      'better-tailwindcss/no-restricted-classes': [
+        'error',
+        {
+          restrict: [
+            {
+              // Tailwind accepts any number as a duration, so removing a token is not enough to forbid its value.
+              pattern: '^(?:.*:)?!?duration-(?!(?:fast|normal|slow)!?$)',
+              message: 'Use duration-fast, duration-normal or duration-slow, see src/ui/styles/variables.css.',
+            },
+            {
+              pattern: '^(?:.*:)?!?transition-\\[[\\d.]+m?s\\]',
+              message: 'This sets the transition property, use a duration-* class to set the duration.',
+            },
+          ],
+        },
+      ],
 
       // Lingui rules
       'lingui/no-unlocalized-strings': [

@@ -29,7 +29,7 @@ function ToolButton({
       <button
         onClick={onClick}
         className={clsx(
-          'flex cursor-pointer items-center justify-center rounded-4 p-4 text-gray-900 transition-colors duration-200',
+          'flex cursor-pointer items-center justify-center rounded-4 p-4 text-gray-900 transition-colors',
           isSelected ? 'bg-gray-400' : 'bg-gray-75',
         )}
       >
@@ -44,7 +44,7 @@ function ColorButton({ color, selected, onClick }: { color: string; selected: bo
     <button
       className={clsx(
         'size-32 cursor-pointer border-2 border-white outline-3',
-        selected ? `scale-110 rounded-8 outline-blue-700 transition-all duration-200` : `rounded-4 outline-transparent`,
+        selected ? `scale-110 rounded-8 outline-blue-700 transition-all` : `rounded-4 outline-transparent`,
       )}
       style={{ backgroundColor: color }}
       onClick={onClick}

@@ -49,7 +49,7 @@ export function KebabMenu({ children, label }: Props) {
     <BaseMenu.Root>
       <BaseMenu.Trigger
         aria-label={label}
-        className="flex h-full w-24 cursor-pointer items-center justify-center rounded-4 transition-colors duration-200 hover:bg-gray-300 hover:text-gray-900 data-popup-open:bg-gray-300 data-popup-open:text-gray-900"
+        className="flex h-full w-24 cursor-pointer items-center justify-center rounded-4 transition-colors hover:bg-gray-300 hover:text-gray-900 data-popup-open:bg-gray-300 data-popup-open:text-gray-900"
       >
         <EllipsisVerticalIcon className="h-full" />
       </BaseMenu.Trigger>

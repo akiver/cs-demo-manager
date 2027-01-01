@@ -8,7 +8,7 @@ import { EliminationIcon } from 'csdm/ui/icons/elimination-icon';
 
 function Circle({ className, children, ...props }: React.SVGProps<SVGCircleElement>) {
   return (
-    <circle className={clsx('transition-stroke-dashoffset duration-850 ease-in-out', className)} {...props}>
+    <circle className={clsx('transition-stroke-dashoffset duration-slow ease-out', className)} {...props}>
       {children}
     </circle>
   );

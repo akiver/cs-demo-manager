@@ -13,7 +13,7 @@ export function TagValue({ tag, isSelected, onClick }: Props) {
     <FilterValue isSelected={isSelected} onClick={onClick} title={tag.name}>
       <div className="flex items-center gap-x-8">
         <div
-          className="size-12 shrink-0 rounded-full border border-gray-300 transition-colors duration-85"
+          className="size-12 shrink-0 rounded-full border border-gray-300 transition-colors"
           style={{
             backgroundColor: tag.color,
           }}

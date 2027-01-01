@@ -12,7 +12,7 @@ export function NumberBadge({ number }: Props) {
 
   return (
     <motion.div
-      className="flex h-20 min-w-20 items-center justify-center rounded-full bg-blue-700 px-4 text-center text-white transition-[300ms]"
+      className="flex h-20 min-w-20 items-center justify-center rounded-full bg-blue-700 px-4 text-center text-white"
       animate={{ translateY: [0, -60, 0], scale: [1, 4.5, 1], transition: { duration: 0.5 } }}
     >
       <p className="text-caption">{number}</p>

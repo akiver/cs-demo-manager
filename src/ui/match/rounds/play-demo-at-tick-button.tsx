@@ -50,11 +50,7 @@ export function PlayDemoAtTickButton({ tick, focusSteamId, demoPath, game, toolt
 
   return (
     <Tooltip content={tooltip} placement="left">
-      <button
-        type="button"
-        className="relative flex cursor-pointer transition duration-300 hover:text-gray-900"
-        onClick={onClick}
-      >
+      <button type="button" className="relative flex cursor-pointer transition hover:text-gray-900" onClick={onClick}>
         <PlayCircleIcon height={size} aria-hidden={true} />
         <span className="sr-only">{tooltip}</span>
       </button>

@@ -69,7 +69,7 @@ export function DropdownFilter({
       </Button>
       <div ref={content}>
         {isOpened && (
-          <div className="absolute right-0 z-dropdown mt-8">
+          <div className="absolute right-0 z-dropdown mt-8 animate-fade-in-fast">
             <div className="flex max-h-[calc(100vh-var(--title-bar-height)-58px)] w-full flex-col overflow-hidden rounded-8 bg-gray-75 shadow-[0_0_4px_0_var(--color-gray-500)]">
               <div className="flex min-h-0 flex-col overflow-auto">{children}</div>
               {footer}

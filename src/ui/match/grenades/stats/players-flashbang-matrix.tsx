@@ -102,7 +102,7 @@ export function PlayersFlashbangMatrix() {
                           placement="top"
                         >
                           <div
-                            className="flex selectable flex-col border border-gray-300 p-8 text-center text-body-strong transition-transform duration-100 hover:scale-110"
+                            className="flex selectable flex-col border border-gray-300 p-8 text-center text-body-strong transition-transform hover:scale-110"
                             style={{
                               backgroundColor: getColorAtPercentage(
                                 startColor,

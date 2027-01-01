@@ -33,7 +33,7 @@ export function Dropdown({ togglerContent, children, isDisabled = false }: Props
       </Button>
       <div ref={content}>
         {isOpened && (
-          <div className="absolute right-0 z-dropdown mt-8">
+          <div className="absolute right-0 z-dropdown mt-8 animate-fade-in-fast">
             <div className="flex flex-col overflow-hidden rounded-8 bg-gray-75 shadow-[0_0_4px_0_var(--color-gray-500)]">
               {children}
             </div>

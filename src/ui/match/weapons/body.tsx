@@ -13,7 +13,7 @@ type Props = {
 };
 
 function Path({ ref, ...props }: React.SVGProps<SVGPathElement>) {
-  return <path ref={ref} className="fill-gray-800 transition-opacity duration-500" {...props} />;
+  return <path ref={ref} className="fill-gray-800 transition-opacity duration-slow" {...props} />;
 }
 
 type BodyTooltipProps = {
@@ -86,7 +86,7 @@ function BodyTooltip({ children, content }: BodyTooltipProps) {
       {ReactDOM.createPortal(
         <div
           ref={setFloating}
-          className="pointer-events-none z-tooltip rounded-8 border border-gray-400 bg-gray-100 p-8 transition-opacity duration-300"
+          className="pointer-events-none z-tooltip rounded-8 border border-gray-400 bg-gray-100 p-8 transition-opacity"
           style={{
             position: strategy,
             opacity: isVisible ? 1 : 0,

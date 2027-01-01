@@ -174,6 +174,7 @@ export function PopoverContent({
       <FloatingFocusManager context={floatingContext} modal={context.modal}>
         <div
           ref={ref}
+          className="animate-fade-in-fast"
           style={{ ...context.floatingStyles, ...style }}
           aria-labelledby={context.labelId}
           aria-describedby={context.descriptionId}

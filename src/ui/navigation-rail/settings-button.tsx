@@ -16,7 +16,7 @@ export function SettingsButton() {
   return (
     <NavigationRailTooltip content={<Trans>Settings ({shortcut})</Trans>}>
       <button
-        className="flex w-full cursor-pointer flex-col items-center border border-transparent py-4 text-gray-400 no-underline outline-hidden transition-all duration-85 hover:text-gray-900"
+        className="flex w-full cursor-pointer flex-col items-center border border-transparent py-4 text-gray-400 no-underline outline-hidden transition-all hover:text-gray-900"
         onClick={onClick}
       >
         <div className="flex w-32 justify-center">

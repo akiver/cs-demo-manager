@@ -83,13 +83,13 @@ function TeamChart({ teamName, players, kills, result, sides }: TeamChartProps) 
 
         <div className="my-4 flex w-full gap-x-4">
           <div
-            className="h-4 rounded-full bg-blue-700 transition-all duration-300"
+            className="h-4 rounded-full bg-blue-700 transition-all duration-slow"
             style={{
               width: `${openDuelWonPercentage}%`,
             }}
           />
           <div
-            className="h-4 rounded-full bg-red-700 transition-all duration-300"
+            className="h-4 rounded-full bg-red-700 transition-all duration-slow"
             style={{
               width: `${openDuelLostPercentage}%`,
             }}
@@ -127,7 +127,7 @@ function TeamChart({ teamName, players, kills, result, sides }: TeamChartProps) 
                   {lostCount > 0 && (
                     <Tooltip content={<Trans>Open duels lost: {lostCount}</Trans>} placement="top">
                       <div
-                        className="flex w-40 animate-grow-height justify-center bg-red-700 transition-all duration-300"
+                        className="flex w-40 animate-grow-height justify-center bg-red-700 transition-all duration-slow"
                         style={{
                           height: `calc(${lostCount}/var(--max-opening-duel-count) * 100%)`,
                         }}
@@ -139,7 +139,7 @@ function TeamChart({ teamName, players, kills, result, sides }: TeamChartProps) 
                   {wonCount > 0 && (
                     <Tooltip content={<Trans>Open duels won: {wonCount}</Trans>} placement="top">
                       <div
-                        className="flex w-40 animate-grow-height justify-center bg-blue-700 transition-all duration-300"
+                        className="flex w-40 animate-grow-height justify-center bg-blue-700 transition-all duration-slow"
                         style={{
                           height: `calc(${wonCount}/var(--max-opening-duel-count) * 100%)`,
                         }}

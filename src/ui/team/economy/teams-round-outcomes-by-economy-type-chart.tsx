@@ -33,7 +33,7 @@ function Bar({ max, value, colorClassName, tooltip }: BarProps) {
     <Tooltip content={tooltip} delay={0} placement="top">
       <div
         className={clsx(
-          'flex w-32 animate-grow-height items-center justify-center transition-all duration-300',
+          'flex w-32 animate-grow-height items-center justify-center transition-all duration-slow',
           className,
         )}
         style={{ height }}

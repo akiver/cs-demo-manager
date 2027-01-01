@@ -51,7 +51,7 @@ function Cell({ killCount, backgroundColor, killerName, victimName }: CellProps)
       renderInPortal={true}
     >
       <div
-        className="flex size-40 selectable items-center justify-center rounded-full transition-transform duration-100 hover:scale-110"
+        className="flex size-40 selectable items-center justify-center rounded-full transition-transform hover:scale-110"
         style={{ backgroundColor }}
       >
         <span className="text-subtitle text-white">{killCount}</span>

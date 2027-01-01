@@ -37,7 +37,7 @@ export function CollapsePanel({ header, children, isEnabled = true }: Props) {
       </div>
       <div
         ref={contentRef}
-        className="overflow-hidden transition-[height] duration-200 ease-linear"
+        className="overflow-hidden transition-[height] duration-normal ease-out"
         style={{
           height: `${height}px`,
         }}

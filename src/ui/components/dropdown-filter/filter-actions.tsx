@@ -9,7 +9,7 @@ type ButtonProps = {
 
 function Button({ children, onClick }: ButtonProps) {
   return (
-    <button className="cursor-auto text-caption duration-85 hover:text-gray-900" onClick={onClick}>
+    <button className="cursor-auto text-caption transition-colors hover:text-gray-900" onClick={onClick}>
       {children}
     </button>
   );
