@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { useNavigate } from 'react-router';
+import { useRouter } from '@tanstack/react-router';
 import { HistoryBackButton } from './history-back-button';
 import { HistoryForwardButton } from './history-forward-button';
 
@@ -36,14 +36,14 @@ function isForwardEvent(event: KeyboardEvent) {
 }
 
 function useNavigateWithKeyboard() {
-  const navigate = useNavigate();
+  const { history } = useRouter();
 
   useEffect(() => {
-    const onKeyDown = async (event: KeyboardEvent) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       if (isBackwardEvent(event)) {
-        await navigate(-1);
+        history.back();
       } else if (isForwardEvent(event)) {
-        await navigate(1);
+        history.forward();
       }
     };
 
@@ -52,7 +52,7 @@ function useNavigateWithKeyboard() {
     return () => {
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [navigate]);
+  }, [history]);
 }
 
 export function HistoryNavigation() {

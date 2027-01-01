@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router';
-import { buildMatchRoundPath, buildMatchRoundsPath } from 'csdm/ui/routes-paths';
+import { useNavigate, useParams } from '@tanstack/react-router';
+import { buildMatchRoundLink, buildMatchRoundsLink } from 'csdm/ui/links';
 import { useCurrentMatch } from 'csdm/ui/match/use-current-match';
 import { RoundTopBar } from './round-top-bar';
 import { KillFeed } from './kill-feed';
@@ -18,11 +18,9 @@ import { hasModifierKey, isEditableTarget } from 'csdm/ui/keyboard/keyboard';
 
 export function Round() {
   const match = useCurrentMatch();
-  const params = useParams<'checksum' | 'number'>();
-  const matchChecksum = params.checksum as string;
-  const roundNumber = Number.parseInt(params.number as string);
+  const params = useParams({ from: '/matches/$checksum/rounds/$number' });
+  const roundNumber = Number.parseInt(params.number);
   const navigate = useNavigate();
-  const { state } = useLocation();
 
   useEffect(() => {
     const onKeyDown = async (event: KeyboardEvent) => {
@@ -31,12 +29,12 @@ export function Round() {
       }
 
       if (event.key === 'ArrowRight' && match.rounds.length > roundNumber) {
-        await navigate(buildMatchRoundPath(matchChecksum, roundNumber + 1), { state });
+        await navigate({ ...buildMatchRoundLink(match.checksum, roundNumber + 1), state: true });
       } else if (event.key === 'ArrowLeft') {
         if (roundNumber > 1) {
-          await navigate(buildMatchRoundPath(matchChecksum, roundNumber - 1), { state });
+          await navigate({ ...buildMatchRoundLink(match.checksum, roundNumber - 1), state: true });
         } else {
-          await navigate(buildMatchRoundsPath(matchChecksum), { state });
+          await navigate({ ...buildMatchRoundsLink(match.checksum), state: true });
         }
       }
     };

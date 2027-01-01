@@ -2,28 +2,26 @@ import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import { TabLinks } from 'csdm/ui/components/tabs/tab-links';
 import { TabLink } from 'csdm/ui/components/tabs/tab-link';
-import { buildTeamPath, RoutePath } from 'csdm/ui/routes-paths';
 import { useCurrentTeamName } from './use-current-team-name';
 
 export function TeamTabs() {
-  const teamName = useCurrentTeamName();
-  const teamPath = buildTeamPath(teamName);
+  const params = { name: useCurrentTeamName() };
 
   return (
     <TabLinks>
-      <TabLink url={teamPath}>
+      <TabLink link={{ to: '/teams/$name', params }}>
         <Trans context="Tab link">Overview</Trans>
       </TabLink>
-      <TabLink url={`${teamPath}/${RoutePath.TeamMaps}`}>
+      <TabLink link={{ to: '/teams/$name/maps', params }}>
         <Trans context="Tab link">Maps</Trans>
       </TabLink>
-      <TabLink url={`${teamPath}/${RoutePath.TeamHeatmap}`}>
+      <TabLink link={{ to: '/teams/$name/heatmap', params }}>
         <Trans context="Tab link">Heatmap</Trans>
       </TabLink>
-      <TabLink url={`${teamPath}/${RoutePath.TeamPerformance}`}>
+      <TabLink link={{ to: '/teams/$name/performance', params }}>
         <Trans context="Tab link">Performance</Trans>
       </TabLink>
-      <TabLink url={`${teamPath}/${RoutePath.TeamMatches}`}>
+      <TabLink link={{ to: '/teams/$name/matches', params }}>
         <Trans context="Tab link">Matches</Trans>
       </TabLink>
     </TabLinks>

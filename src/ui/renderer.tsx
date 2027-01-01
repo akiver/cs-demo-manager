@@ -2,7 +2,7 @@ globalThis.logger = window.csdm.logger;
 document.title = 'CS Demo Manager';
 import React, { type ErrorInfo } from 'react';
 import ReactDOM from 'react-dom/client';
-import { RouterProvider } from 'react-router';
+import { RouterProvider } from '@tanstack/react-router';
 import { registerErrorHandlers } from 'csdm/common/register-error-handlers';
 import { router } from 'csdm/ui/router';
 import { ThemeName } from 'csdm/common/types/theme-name';

@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react';
 import React, { useEffect } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate } from '@tanstack/react-router';
 import type { IpcRendererEvent } from 'electron';
 import { useWebSocketClient } from '../hooks/use-web-socket-client';
 import { RendererClientMessageName } from 'csdm/server/messages/renderer-client-message-name';
 import { ServerPushMessageName } from 'csdm/server/messages/server-push-message-name';
-import { RoutePath, buildPendingDownloadPath } from '../routes-paths';
 import { useArgument } from './use-argument';
 import { ArgumentName } from 'csdm/common/argument/argument-name';
 import { useNavigateToMatch } from 'csdm/ui/hooks/use-navigate-to-match';
@@ -27,7 +26,7 @@ export function NavigationListener({ children }: Props) {
 
   useEffect(() => {
     const navigateToBans = async () => {
-      await navigate(RoutePath.Ban);
+      await navigate({ to: '/ban' });
     };
 
     const unListen = window.csdm.onNavigateToBans(navigateToBans);
@@ -39,7 +38,7 @@ export function NavigationListener({ children }: Props) {
 
   useEffect(() => {
     const navigateToPendingDownloads = async () => {
-      await navigate(buildPendingDownloadPath());
+      await navigate({ to: '/downloads/pending' });
     };
 
     const unListen = window.csdm.onNavigateToPendingDownloads(navigateToPendingDownloads);

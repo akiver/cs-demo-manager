@@ -1,9 +1,9 @@
 import React from 'react';
-import { Navigate } from 'react-router';
+import { Navigate } from '@tanstack/react-router';
 import { Trans } from '@lingui/react/macro';
 import { usePinnedPlayerSteamId } from 'csdm/ui/settings/use-pinned-player-steamid';
 import { CenteredContent } from 'csdm/ui/components/content';
-import { buildPlayerPath } from '../routes-paths';
+import { buildPlayerLink } from 'csdm/ui/links';
 import { isBlankString } from 'csdm/common/string/is-empty-string';
 
 export function PinnedPlayer() {
@@ -22,5 +22,5 @@ export function PinnedPlayer() {
     );
   }
 
-  return <Navigate to={buildPlayerPath(pinnedPlayerSteamId)} />;
+  return <Navigate {...buildPlayerLink(pinnedPlayerSteamId)} />;
 }

@@ -1,5 +1,5 @@
 import React from 'react';
-import { useParams } from 'react-router';
+import { useParams } from '@tanstack/react-router';
 import { Trans } from '@lingui/react/macro';
 import { Content } from 'csdm/ui/components/content';
 import { Message } from 'csdm/ui/components/message';
@@ -11,7 +11,7 @@ import { PlayerRounds } from './player-rounds';
 
 export function MatchPlayers() {
   const match = useCurrentMatch();
-  const { steamId } = useParams<{ steamId: string }>();
+  const { steamId } = useParams({ from: '/matches/$checksum/players/$steamId' });
   const player = match.players.find((player) => player.steamId === steamId);
 
   if (player === undefined) {

@@ -156,6 +156,10 @@
   ::view-transition-new(.page) {
     animation-duration: var(--transition-duration-300);
   }
+  html:active-view-transition-type(page-navigation)::view-transition-old(root),
+  html:active-view-transition-type(page-navigation)::view-transition-new(root) {
+    animation: none;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     * {

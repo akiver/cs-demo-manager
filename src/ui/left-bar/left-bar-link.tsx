@@ -1,31 +1,32 @@
 import type { ReactNode } from 'react';
 import React from 'react';
-import { NavLink } from 'react-router';
+import { Link, type RegisteredRouter, type ValidateLinkOptions } from '@tanstack/react-router';
 import { LeftBarTooltip } from './left-bar-tooltip';
+import { tw } from '../styles/tw';
 
-type Props = {
+type Props<Options = unknown> = {
   icon: ReactNode;
   tooltip: ReactNode;
-  url: string;
+  link: ValidateLinkOptions<RegisteredRouter, Options>;
   onClick?: (event: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => void;
   onContextMenu?: (event: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => void;
 };
 
-export function LeftBarLink({ url, tooltip, icon, onClick, onContextMenu }: Props) {
+export function LeftBarLink<Options>(props: Props<Options>): ReactNode;
+export function LeftBarLink({ link, tooltip, icon, onClick, onContextMenu }: Props) {
   return (
     <LeftBarTooltip content={tooltip}>
-      <NavLink
-        to={url}
+      <Link
+        {...link}
         onClick={onClick}
         onContextMenu={onContextMenu}
-        className={({ isActive }) => {
-          return `flex flex-col items-center w-full no-underline hover:text-gray-900 duration-85 transition-all py-12 outline-hidden ${
-            isActive ? 'text-gray-900' : 'text-gray-500'
-          }`;
-        }}
+        activeOptions={{ includeSearch: false }}
+        className="flex w-full flex-col items-center py-12 no-underline outline-hidden transition-all duration-85 hover:text-gray-900"
+        activeProps={{ className: tw`text-gray-900` }}
+        inactiveProps={{ className: tw`text-gray-500` }}
       >
         <div className="flex w-32 justify-center">{icon}</div>
-      </NavLink>
+      </Link>
     </LeftBarTooltip>
   );
 }

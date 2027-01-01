@@ -1,12 +1,11 @@
 import React, { type ReactNode } from 'react';
-import { useMatch } from 'react-router';
+import { useMatch } from '@tanstack/react-router';
 import { Trans } from '@lingui/react/macro';
 import { getPeriod } from 'csdm/common/date/get-period';
 import type { Period } from 'csdm/common/types/period';
 import { DropdownFilter } from 'csdm/ui/components/dropdown-filter/dropdown-filter';
 import { PeriodCalendarFilter } from 'csdm/ui/components/dropdown-filter/period-calendar-filter';
 import { useSelectedPeriodPreset } from 'csdm/ui/components/dropdown-filter/period-filter';
-import { RoutePath } from 'csdm/ui/routes-paths';
 import { usePlayerProfileSettings } from 'csdm/ui/settings/use-player-profile-settings';
 import { ComparisonPeriodFilter } from './comparison-period-filter';
 import { RECENT_MATCH_COUNT } from './overview/get-recent-stats';
@@ -17,7 +16,7 @@ import { usePlayerMatchDates } from './use-player-match-dates';
 import { useUnsafePlayer } from './use-unsafe-player';
 
 function useIsOverviewTab() {
-  return useMatch(`${RoutePath.Players}/:steamId`) !== null;
+  return useMatch({ from: '/players/$steamId/', shouldThrow: false }) !== undefined;
 }
 
 function PlayerPeriodFilters() {

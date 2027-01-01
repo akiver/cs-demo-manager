@@ -1,7 +1,7 @@
 import React from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate } from '@tanstack/react-router';
 import { Trans } from '@lingui/react/macro';
-import { buildPlayerMatchesPath } from 'csdm/ui/routes-paths';
+import { buildPlayerMatchesLink } from 'csdm/ui/links';
 import { ContextMenuItem } from 'csdm/ui/components/context-menu/context-menu-item';
 
 type Props = {
@@ -12,8 +12,7 @@ export function ShowPlayerMatchesItem({ steamIds }: Props) {
   const navigate = useNavigate();
 
   const onClick = async () => {
-    const url = buildPlayerMatchesPath(steamIds[0]);
-    await navigate(url);
+    await navigate(buildPlayerMatchesLink(steamIds[0]));
   };
 
   return (

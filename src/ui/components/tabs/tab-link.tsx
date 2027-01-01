@@ -1,28 +1,25 @@
 import type { ReactNode } from 'react';
 import React from 'react';
-import { NavLink, useLocation } from 'react-router';
+import { Link, type RegisteredRouter, type ValidateLinkOptions } from '@tanstack/react-router';
+import { tw } from 'csdm/ui/styles/tw';
 
-type Props = {
-  url: string;
+type Props<Options = unknown> = {
+  link: ValidateLinkOptions<RegisteredRouter, Options>;
   children: ReactNode;
-  end?: boolean;
+  exact?: boolean;
 };
 
-export function TabLink({ children, url, end = true }: Props) {
-  const { state } = useLocation();
-
+export function TabLink<Options>(props: Props<Options>): ReactNode;
+export function TabLink({ children, link, exact = true }: Props) {
   return (
-    <NavLink
-      to={url}
-      end={end}
-      state={state}
-      className={({ isActive }) => {
-        return `relative flex items-center h-full px-8 no-underline text-body-strong text-gray-900 hover:opacity-100 min-w-fit ${
-          isActive ? '' : 'opacity-60'
-        }`;
-      }}
+    <Link
+      {...link}
+      state={true}
+      activeOptions={{ exact, includeSearch: false }}
+      className="relative flex h-full min-w-fit items-center px-8 text-body-strong text-gray-900 no-underline hover:opacity-100"
+      inactiveProps={{ className: tw`opacity-60` }}
     >
       {children}
-    </NavLink>
+    </Link>
   );
 }

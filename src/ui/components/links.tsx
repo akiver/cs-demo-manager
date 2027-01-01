@@ -1,6 +1,5 @@
 import React, { useEffect, type ReactNode } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router';
-import clsx from 'clsx';
+import { Link, useNavigate, type LinkProps } from '@tanstack/react-router';
 import { LeftArrowIcon } from 'csdm/ui/icons/left-arrow-icon';
 import { RightArrowIcon } from '../icons/right-arrow-icon';
 import { Tooltip } from './tooltip';
@@ -26,36 +25,36 @@ function isNavigationEvent(event: KeyboardEvent) {
 type NavigationLinkProps = {
   children: React.ReactNode;
   ref?: React.Ref<HTMLAnchorElement>;
-  to: string;
-  isDisabled: boolean;
+  link: LinkProps | undefined;
 };
 
-function NavigationLink({ children, ref, to, isDisabled }: NavigationLinkProps) {
-  const { state } = useLocation();
+function NavigationLink({ children, ref, link }: NavigationLinkProps) {
+  if (link === undefined) {
+    return (
+      <a
+        ref={ref}
+        className="pointer-events-none flex h-full cursor-default items-center text-gray-600"
+        role="link"
+        aria-disabled={true}
+      >
+        {children}
+      </a>
+    );
+  }
 
   return (
-    <Link
-      ref={ref}
-      className={clsx(
-        'flex h-full items-center',
-        isDisabled ? 'pointer-events-none cursor-default text-gray-600' : 'cursor-pointer text-gray-900',
-      )}
-      to={to}
-      state={state}
-      aria-disabled={isDisabled}
-    >
+    <Link ref={ref} className="flex h-full cursor-pointer items-center text-gray-900" {...link} state={true}>
       {children}
     </Link>
   );
 }
 
 type Direction = 'left' | 'right';
-function useKeyboardNavigation(to: string, direction: Direction) {
+function useKeyboardNavigation(link: LinkProps | undefined, direction: Direction) {
   const navigate = useNavigate();
-  const location = useLocation();
 
   useEffect(() => {
-    if (to === '') {
+    if (link === undefined) {
       return;
     }
 
@@ -63,9 +62,7 @@ function useKeyboardNavigation(to: string, direction: Direction) {
 
     const onKeyDown = async (event: KeyboardEvent) => {
       if (isNavigationEvent(event) && event.key === directionKey) {
-        await navigate(to, {
-          state: location.state,
-        });
+        await navigate({ ...link, state: true });
       }
     };
 
@@ -74,42 +71,40 @@ function useKeyboardNavigation(to: string, direction: Direction) {
     return () => {
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [navigate, to, direction, location.state]);
+  }, [navigate, link, direction]);
 }
 
 type Props = {
   tooltip: string | ReactNode;
-  to: string;
+  link: LinkProps | undefined;
 };
 
-export function PreviousLink({ tooltip, to }: Props) {
-  useKeyboardNavigation(to, 'left');
-  const isDisabled = to === '';
-  const link = (
-    <NavigationLink to={to} isDisabled={isDisabled}>
+export function PreviousLink({ tooltip, link }: Props) {
+  useKeyboardNavigation(link, 'left');
+  const navigationLink = (
+    <NavigationLink link={link}>
       <LeftArrowIcon height={20} />
     </NavigationLink>
   );
 
-  if (isDisabled) {
-    return link;
+  if (link === undefined) {
+    return navigationLink;
   }
 
-  return <Tooltip content={tooltip}>{link}</Tooltip>;
+  return <Tooltip content={tooltip}>{navigationLink}</Tooltip>;
 }
 
-export function NextLink({ tooltip, to }: Props) {
-  useKeyboardNavigation(to, 'right');
-  const isDisabled = to === '';
-  const link = (
-    <NavigationLink to={to} isDisabled={isDisabled}>
+export function NextLink({ tooltip, link }: Props) {
+  useKeyboardNavigation(link, 'right');
+  const navigationLink = (
+    <NavigationLink link={link}>
       <RightArrowIcon height={20} />
     </NavigationLink>
   );
 
-  if (isDisabled) {
-    return link;
+  if (link === undefined) {
+    return navigationLink;
   }
 
-  return <Tooltip content={tooltip}>{link}</Tooltip>;
+  return <Tooltip content={tooltip}>{navigationLink}</Tooltip>;
 }

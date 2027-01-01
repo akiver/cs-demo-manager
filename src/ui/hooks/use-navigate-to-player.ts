@@ -1,10 +1,10 @@
-import { useNavigate } from 'react-router';
-import { buildPlayerPath } from 'csdm/ui/routes-paths';
+import { useNavigate } from '@tanstack/react-router';
+import { buildPlayerLink } from 'csdm/ui/links';
 
 export function useNavigateToPlayer() {
   const navigate = useNavigate();
 
   return async (steamId: string) => {
-    await navigate(buildPlayerPath(steamId));
+    await navigate(buildPlayerLink(steamId));
   };
 }

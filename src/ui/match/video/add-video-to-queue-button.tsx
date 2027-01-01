@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate } from '@tanstack/react-router';
 import { Trans } from '@lingui/react/macro';
 import { Button, ButtonVariant } from 'csdm/ui/components/buttons/button';
 import { useCurrentMatchSequences } from './sequences/use-current-match-sequences';
@@ -16,7 +16,6 @@ import { isErrorCode } from 'csdm/common/is-error-code';
 import { ErrorCode } from 'csdm/common/error-code';
 import { AddVideoToQueueErrorDialog } from './add-video-to-queue-error-dialog';
 import { getPlaybackErrorMessageFromErrorCode } from '../../shared/get-playback-error-from-error-code';
-import { RoutePath } from 'csdm/ui/routes-paths';
 import { bytesToGigabytes } from 'csdm/common/math/bytes-to-gigabytes';
 import { roundNumber } from 'csdm/common/math/round-number';
 import { useFormatNumber } from 'csdm/ui/hooks/use-format-number';
@@ -47,7 +46,8 @@ export function AddVideoToQueueButton() {
         name: RendererClientMessageName.AddVideoToQueue,
         payload,
       });
-      await navigate(RoutePath.Videos);
+      // Not awaited because the promise never settles when a dialog blocks the navigation.
+      void navigate({ to: '/videos' });
     } catch (error) {
       const errorCode = isErrorCode(error) ? error : ErrorCode.UnknownError;
       const message = getPlaybackErrorMessageFromErrorCode(errorCode, match.game);

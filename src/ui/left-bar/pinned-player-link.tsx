@@ -2,7 +2,6 @@ import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import { LeftBarLink } from './left-bar-link';
 import { UserIcon } from 'csdm/ui/icons/user-icon';
-import { RoutePath } from 'csdm/ui/routes-paths';
 import { usePinnedPlayerSteamId } from 'csdm/ui/settings/use-pinned-player-steamid';
 import { isBlankString } from 'csdm/common/string/is-empty-string';
 import { useContextMenu } from 'csdm/ui/components/context-menu/use-context-menu';
@@ -30,7 +29,7 @@ export function PinnedPlayerLink() {
     <LeftBarLink
       icon={<UserIcon />}
       tooltip={<Trans context="Tooltip">Pinned player</Trans>}
-      url={RoutePath.PinnerPlayer}
+      link={{ to: '/pinned-player' }}
       onContextMenu={onContextMenu}
     />
   );

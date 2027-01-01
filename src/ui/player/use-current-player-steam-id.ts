@@ -1,10 +1,7 @@
-import { useParams } from 'react-router';
+import { useParams } from '@tanstack/react-router';
 
 export function useCurrentPlayerSteamId() {
-  const { steamId } = useParams<'steamId'>();
-  if (typeof steamId !== 'string') {
-    throw new TypeError('steamId is not a string');
-  }
+  const { steamId } = useParams({ from: '/players/$steamId' });
 
   return steamId;
 }

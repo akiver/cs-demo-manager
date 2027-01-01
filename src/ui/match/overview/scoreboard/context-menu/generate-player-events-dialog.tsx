@@ -1,6 +1,6 @@
 import React, { useState, type ReactNode } from 'react';
 import { Trans } from '@lingui/react/macro';
-import { useNavigate } from 'react-router';
+import { useNavigate } from '@tanstack/react-router';
 import { Perspective } from 'csdm/common/types/perspective';
 import { useDialog } from 'csdm/ui/components/dialogs/use-dialog';
 import { useCurrentMatch } from 'csdm/ui/match/use-current-match';
@@ -8,7 +8,7 @@ import { useVideoSettings } from 'csdm/ui/settings/video/use-video-settings';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from 'csdm/ui/dialogs/dialog';
 import { PerspectiveSelect } from 'csdm/ui/components/inputs/select/perspective-select';
 import { SecondsInput } from 'csdm/ui/components/inputs/seconds-input';
-import { buildMatchVideoPath } from 'csdm/ui/routes-paths';
+import { buildMatchVideoLink } from 'csdm/ui/links';
 import { CancelButton } from 'csdm/ui/components/buttons/cancel-button';
 import type { GeneratePlayersEventPayload } from 'csdm/ui/match/video/sequences/sequences-actions';
 import { ConfirmButton } from 'csdm/ui/components/buttons/confirm-button';
@@ -49,7 +49,7 @@ export function GeneratePlayerEventsDialog({
     });
 
     setTimeout(async () => {
-      await navigate(buildMatchVideoPath(match.checksum));
+      await navigate(buildMatchVideoLink(match.checksum));
     }, 300);
   };
 

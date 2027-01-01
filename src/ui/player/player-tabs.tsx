@@ -2,34 +2,32 @@ import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import { TabLinks } from 'csdm/ui/components/tabs/tab-links';
 import { TabLink } from 'csdm/ui/components/tabs/tab-link';
-import { buildPlayerPath, RoutePath } from 'csdm/ui/routes-paths';
 import { useCurrentPlayerSteamId } from './use-current-player-steam-id';
 
 export function PlayerTabs() {
-  const steamId = useCurrentPlayerSteamId();
-  const playerPath = buildPlayerPath(steamId);
+  const params = { steamId: useCurrentPlayerSteamId() };
 
   return (
     <TabLinks>
-      <TabLink url={playerPath}>
+      <TabLink link={{ to: '/players/$steamId', params }}>
         <Trans context="Tab link">Overview</Trans>
       </TabLink>
-      <TabLink url={`${playerPath}/${RoutePath.PlayerCharts}`}>
+      <TabLink link={{ to: '/players/$steamId/charts', params }}>
         <Trans context="Tab link">Graphs</Trans>
       </TabLink>
-      <TabLink url={`${playerPath}/${RoutePath.PlayerMaps}`}>
+      <TabLink link={{ to: '/players/$steamId/maps', params }}>
         <Trans context="Tab link">Maps</Trans>
       </TabLink>
-      <TabLink url={`${playerPath}/${RoutePath.PlayerHeatmap}`}>
+      <TabLink link={{ to: '/players/$steamId/heatmap', params }}>
         <Trans context="Tab link">Heatmap</Trans>
       </TabLink>
-      <TabLink url={`${playerPath}/${RoutePath.PlayerAim}`}>
+      <TabLink link={{ to: '/players/$steamId/aim', params }}>
         <Trans context="Tab link">Aim</Trans>
       </TabLink>
-      <TabLink url={`${playerPath}/${RoutePath.PlayerRank}`}>
+      <TabLink link={{ to: '/players/$steamId/rank', params }}>
         <Trans context="Tab link">Rank</Trans>
       </TabLink>
-      <TabLink url={`${playerPath}/${RoutePath.PlayerMatches}`}>
+      <TabLink link={{ to: '/players/$steamId/matches', params }}>
         <Trans context="Tab link">Matches</Trans>
       </TabLink>
     </TabLinks>

@@ -1,12 +1,43 @@
 import { useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate } from '@tanstack/react-router';
 import { useUiSettings } from '../settings/ui/use-ui-settings';
 import { useArgument } from './use-argument';
 import { ArgumentName } from 'csdm/common/argument/argument-name';
-import { RoutePath, buildPendingDownloadPath } from '../routes-paths';
 import { StartPath } from 'csdm/common/argument/start-path';
 import { Page } from 'csdm/node/settings/page';
 import { useSettingsOverlay } from '../settings/use-settings-overlay';
+
+function getInitialPath(startPath: string | undefined, defaultPage: Page) {
+  switch (startPath) {
+    case StartPath.Bans:
+      return '/ban';
+    case StartPath.Demos:
+      return '/demos';
+    case StartPath.Downloads:
+      return '/downloads/pending';
+    case StartPath.Matches:
+      return '/matches';
+    case StartPath.Players:
+      return '/players';
+    case StartPath.Search:
+      return '/search';
+    case StartPath.Teams:
+      return '/teams';
+  }
+
+  switch (defaultPage) {
+    case Page.Demos:
+      return '/demos';
+    case Page.Download:
+      return '/downloads';
+    case Page.Players:
+      return '/players';
+    case Page.Teams:
+      return '/teams';
+    default:
+      return '/matches';
+  }
+}
 
 export function InitialRouteRedirector() {
   const { initialPage: defaultPage } = useUiSettings();
@@ -24,52 +55,11 @@ export function InitialRouteRedirector() {
       openSettings();
     }
 
-    let to: string = RoutePath.Matches;
-    if (startPathArgument && startPathArgument !== StartPath.Settings) {
-      switch (startPathArgument) {
-        case StartPath.Bans:
-          to = RoutePath.Ban;
-          break;
-        case StartPath.Demos:
-          to = RoutePath.Demos;
-          break;
-        case StartPath.Downloads:
-          to = buildPendingDownloadPath();
-          break;
-        case StartPath.Matches:
-          to = RoutePath.Matches;
-          break;
-        case StartPath.Players:
-          to = RoutePath.Players;
-          break;
-        case StartPath.Search:
-          to = RoutePath.Search;
-          break;
-        case StartPath.Teams:
-          to = RoutePath.Teams;
-          break;
-      }
-    } else {
-      switch (defaultPage) {
-        case Page.Demos:
-          to = RoutePath.Demos;
-          break;
-        case Page.Download:
-          to = RoutePath.Downloads;
-          break;
-        case Page.Players:
-          to = RoutePath.Players;
-          break;
-        case Page.Teams:
-          to = RoutePath.Teams;
-          break;
-      }
-    }
+    const to = getInitialPath(startPathArgument, defaultPage);
 
-    void (async () => {
-      await navigate(to, { replace: true });
-      hasRedirected.current = true;
-    })();
+    // Set before navigating because clearing the startup arguments runs this effect again before the navigation ends.
+    hasRedirected.current = true;
+    void navigate({ to, replace: true });
   }, [defaultPage, navigate, openSettings, startPathArgument]);
 
   return null;

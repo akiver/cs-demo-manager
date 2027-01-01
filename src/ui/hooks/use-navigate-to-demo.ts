@@ -1,12 +1,12 @@
-import type { NavigateOptions } from 'react-router';
-import { useNavigate } from 'react-router';
-import { buildDemoPath } from 'csdm/ui/routes-paths';
+import { useNavigate, type NavigateOptions } from '@tanstack/react-router';
+import { buildDemoLink } from 'csdm/ui/links';
+
+type Options = Pick<NavigateOptions, 'state'>;
 
 export function useNavigateToDemo() {
   const navigate = useNavigate();
 
-  return async (demoFilePath: string, options?: NavigateOptions) => {
-    const demoPath = buildDemoPath(demoFilePath);
-    await navigate(demoPath, options);
+  return async (demoFilePath: string, options?: Options) => {
+    await navigate({ ...buildDemoLink(demoFilePath), ...options });
   };
 }

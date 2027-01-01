@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import React, { createContext, useMemo, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { useNavigate } from '@tanstack/react-router';
 import type { BombDefused } from 'csdm/common/types/bomb-defused';
 import type { BombPlanted } from 'csdm/common/types/bomb-planted';
 import type { BombExploded } from 'csdm/common/types/bomb-exploded';
@@ -14,7 +14,7 @@ import type { PlayerTimeline } from 'csdm/common/types/player-timeline';
 import type { Round } from 'csdm/common/types/round';
 import type { Shot } from 'csdm/common/types/shot';
 import { useCurrentMatch } from '../use-current-match';
-import { buildMatch2dViewerRoundPath } from 'csdm/ui/routes-paths';
+import { buildMatch2dViewerRoundLink } from 'csdm/ui/links';
 import type { BombPlantStart } from 'csdm/common/types/bomb-plant-start';
 import type { BombDefuseStart } from 'csdm/common/types/bomb-defuse-start';
 import type { HostagePickUpStart } from 'csdm/common/types/hostage-pick-up-start';
@@ -208,7 +208,6 @@ export function ViewerProvider({
     [shouldDrawBombs, playerTimelines],
   );
   const navigate = useNavigate();
-  const { state: locationState } = useLocation();
   const { audioOffsetSeconds, volume } = viewerState;
 
   const clampAudioTime = (seconds: number): number => {
@@ -341,7 +340,7 @@ export function ViewerProvider({
         setDrawingSize,
         changeRound: async (roundNumber: number) => {
           audio?.pause();
-          await navigate(buildMatch2dViewerRoundPath(match.checksum, roundNumber), { state: locationState });
+          await navigate({ ...buildMatch2dViewerRoundLink(match.checksum, roundNumber), state: true });
         },
         speed: viewerState.speed,
         setSpeed: (speed: number) => {

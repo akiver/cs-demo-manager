@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { useLocation, useParams } from 'react-router';
+import { useLocation, useParams } from '@tanstack/react-router';
 import { Trans } from '@lingui/react/macro';
 import { useDispatch } from 'csdm/ui/store/use-dispatch';
 import { Demo } from 'csdm/ui/demo/demo';
@@ -15,18 +15,11 @@ import { useDemoState } from './use-demo-state';
 import { isErrorCode } from 'csdm/common/is-error-code';
 import { useNavigateToDemo } from 'csdm/ui/hooks/use-navigate-to-demo';
 
-type LocationState = {
-  state: null | {
-    checksum: string;
-  };
-};
-
 export function DemoLoader() {
   const client = useWebSocketClient();
   const dispatch = useDispatch();
-  const params = useParams<'path'>();
-  const demoPath = decodeURIComponent(params.path as string);
-  const location = useLocation() as LocationState;
+  const { path: demoPath } = useParams({ from: '/demos/$path' });
+  const { state } = useLocation();
   const { demo, status, errorCode } = useDemoState();
   const isCurrentDemo = demo?.filePath === demoPath;
   const navigateToDemo = useNavigateToDemo();
@@ -59,11 +52,11 @@ export function DemoLoader() {
 
   if (status === Status.Error) {
     if (errorCode === ErrorCode.DemoNotFound) {
-      if (location.state?.checksum !== undefined) {
+      if (state.checksum !== undefined) {
         return (
           <UpdateDemoLocation
             demoFilePath={demoPath}
-            checksum={location.state.checksum}
+            checksum={state.checksum}
             onUpdated={async (demoPath) => {
               await navigateToDemo(demoPath);
             }}

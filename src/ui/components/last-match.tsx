@@ -1,8 +1,8 @@
 import React from 'react';
 import clsx from 'clsx';
-import { Link } from 'react-router';
+import { Link } from '@tanstack/react-router';
 import type { LastMatch as Match } from 'csdm/common/types/last-match';
-import { buildMatchPath } from 'csdm/ui/routes-paths';
+import { buildMatchLink } from 'csdm/ui/links';
 import { useFormatDate } from 'csdm/ui/hooks/use-format-date';
 import { useFormatFullDate } from 'csdm/ui/hooks/use-format-full-date';
 import { Tooltip } from 'csdm/ui/components/tooltip';
@@ -25,7 +25,7 @@ export function LastMatch({ match }: Props) {
   return (
     <Link
       className="col-span-4 grid grid-cols-subgrid items-center rounded-4 p-4 tabular-nums hover:bg-gray-200"
-      to={buildMatchPath(match.checksum)}
+      {...buildMatchLink(match.checksum)}
     >
       <div className="min-w-16 text-center">
         {focusScores !== undefined && <MatchResult score={score} opponentScore={opponentScore} />}

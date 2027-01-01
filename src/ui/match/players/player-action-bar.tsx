@@ -1,9 +1,9 @@
 import React from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate } from '@tanstack/react-router';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { MatchPlayer } from 'csdm/common/types/match-player';
 import { ShieldIcon } from 'csdm/ui/icons/shield-icon';
-import { buildPlayerPath } from 'csdm/ui/routes-paths';
+import { buildPlayerLink } from 'csdm/ui/links';
 import { ActionBar } from 'csdm/ui/components/action-bar';
 import { Avatar } from 'csdm/ui/components/avatar';
 import { Tooltip } from 'csdm/ui/components/tooltip';
@@ -63,7 +63,7 @@ export function PlayerActionBar({ match, player }: Props) {
             <KebabMenu label={t`Player actions`}>
               <KebabMenuItem
                 onClick={async () => {
-                  await navigate(buildPlayerPath(player.steamId));
+                  await navigate(buildPlayerLink(player.steamId));
                 }}
               >
                 <Trans context="Button">See global stats</Trans>

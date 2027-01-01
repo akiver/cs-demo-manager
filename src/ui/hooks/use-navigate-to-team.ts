@@ -1,10 +1,10 @@
-import { useNavigate } from 'react-router';
-import { buildTeamPath } from 'csdm/ui/routes-paths';
+import { useNavigate } from '@tanstack/react-router';
+import { buildTeamLink } from 'csdm/ui/links';
 
 export function useNavigateToTeam() {
   const navigate = useNavigate();
 
   return async (name: string) => {
-    await navigate(buildTeamPath(name));
+    await navigate(buildTeamLink(name));
   };
 }

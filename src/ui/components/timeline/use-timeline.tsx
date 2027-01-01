@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { TimestampItem } from './timestamp-item';
+import { tw } from 'csdm/ui/styles/tw';
 
 export type Group = {
   id: string;
@@ -264,7 +265,7 @@ export function useTimeline({ ticksPerSecond, tickCount, onContextMenu }: Timeli
       onMouseDown,
       onMouseUp,
       onMouseMove,
-      className: 'relative overflow-hidden w-full',
+      className: tw`relative w-full overflow-hidden`,
       ref: (ref: HTMLDivElement | null) => {
         if (ref && wrapperRef.current === null) {
           wrapperRef.current = ref;
@@ -272,7 +273,7 @@ export function useTimeline({ ticksPerSecond, tickCount, onContextMenu }: Timeli
       },
     },
     timelineProps: {
-      className: 'h-full select-none origin-left',
+      className: tw`h-full origin-left select-none`,
       ref: (ref: HTMLDivElement | null) => {
         if (ref && timelineRef.current === null) {
           timelineRef.current = ref;

@@ -1,74 +1,67 @@
 import React from 'react';
-import { useParams, NavLink, useLocation } from 'react-router';
+import { Link, useParams, type LinkProps } from '@tanstack/react-router';
 import { Trans } from '@lingui/react/macro';
 import { useCurrentMatch } from '../use-current-match';
-import { buildMatchRoundPath, buildMatchRoundsPath } from 'csdm/ui/routes-paths';
+import { buildMatchRoundLink, buildMatchRoundsLink } from 'csdm/ui/links';
+import { tw } from 'csdm/ui/styles/tw';
 
-type LinkProps = {
+type RoundLinkProps = {
   children: React.ReactNode;
-  to: string;
-  end?: boolean;
+  link: LinkProps;
+  exact?: boolean;
 };
 
-function Link({ children, to, end }: LinkProps) {
-  const { state } = useLocation();
-
+function RoundLink({ children, link, exact }: RoundLinkProps) {
   return (
-    <NavLink
-      className={({ isActive }) => {
-        return `flex flex-col items-center justify-center h-[50px] cursor-pointer border-r border-r-gray-300 ${
-          isActive ? 'bg-gray-200 hover:bg-gray-200' : 'bg-gray-50 hover:bg-gray-100'
-        }`;
-      }}
-      to={to}
-      end={end}
-      state={state}
+    <Link
+      {...link}
+      state={true}
+      activeOptions={{ exact, includeSearch: false }}
+      className="flex h-[50px] cursor-pointer flex-col items-center justify-center border-r border-r-gray-300"
+      activeProps={{ className: tw`bg-gray-200 hover:bg-gray-200` }}
+      inactiveProps={{ className: tw`bg-gray-50 hover:bg-gray-100` }}
     >
       <div className="flex min-w-40 items-center justify-center px-8">{children}</div>
-    </NavLink>
+    </Link>
   );
 }
 
 export function RoundsNavigationBar() {
-  const match = useCurrentMatch();
-  const { number, checksum } = useParams<'number' | 'checksum'>();
-  if (typeof checksum !== 'string') {
-    throw new Error('Missing checksum parameter in url');
-  }
-  const { rounds } = match;
-  let previousRoundUrl: string;
-  let nextRoundUrl: string;
+  const { checksum, rounds } = useCurrentMatch();
+  const { number } = useParams({ strict: false });
+  let previousRoundLink: LinkProps;
+  let nextRoundLink: LinkProps;
   if (number) {
     const currentRoundNumber = Number(number);
-    previousRoundUrl = buildMatchRoundPath(checksum, Math.max(1, currentRoundNumber - 1));
-    nextRoundUrl = buildMatchRoundPath(checksum, Math.min(currentRoundNumber + 1, rounds.length));
+    previousRoundLink = buildMatchRoundLink(checksum, Math.max(1, currentRoundNumber - 1));
+    nextRoundLink = buildMatchRoundLink(checksum, Math.min(currentRoundNumber + 1, rounds.length));
   } else {
-    previousRoundUrl = buildMatchRoundsPath(checksum);
-    nextRoundUrl = buildMatchRoundPath(checksum, 1);
+    previousRoundLink = buildMatchRoundsLink(checksum);
+    nextRoundLink = buildMatchRoundLink(checksum, 1);
   }
 
   return (
     <div className="mt-auto flex h-[50px] border-t border-t-gray-300">
-      <Link to={buildMatchRoundsPath(checksum)} end={true}>
+      <RoundLink link={buildMatchRoundsLink(checksum)} exact={true}>
         <p>
           <Trans>Overview</Trans>
         </p>
-      </Link>
-      <Link to={previousRoundUrl}>
+      </RoundLink>
+      <RoundLink link={previousRoundLink}>
         <p className="text-body-strong">{`<`}</p>
-      </Link>
+      </RoundLink>
       <div className="flex overflow-x-auto overflow-y-hidden">
         {rounds.map((round) => {
           return (
-            <Link key={`round-${round.number}`} to={buildMatchRoundPath(checksum, round.number)} end={true}>
+            <RoundLink key={`round-${round.number}`} link={buildMatchRoundLink(checksum, round.number)} exact={true}>
               {round.number}
-            </Link>
+            </RoundLink>
           );
         })}
       </div>
-      <Link to={nextRoundUrl}>
+      <RoundLink link={nextRoundLink}>
         <p className="text-body-strong">{`>`}</p>
-      </Link>
+      </RoundLink>
     </div>
   );
 }

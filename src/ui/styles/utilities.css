@@ -93,3 +93,14 @@
     left: clamp(10px, calc(50% + var(--tooltip-arrow-offset, 0px)), calc(100% - 10px));
   }
 }
+
+/*
+ * The name is set only during a router navigation, otherwise the page would be painted above the settings overlay when
+ * switching between the settings categories.
+ */
+@utility page-transition {
+  html:active-view-transition-type(page-navigation) & {
+    view-transition-name: page;
+    view-transition-class: page;
+  }
+}

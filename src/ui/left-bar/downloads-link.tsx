@@ -3,7 +3,6 @@ import { Trans } from '@lingui/react/macro';
 import { DownloadIcon } from 'csdm/ui/icons/download-icon';
 import { LeftBarLink } from './left-bar-link';
 import { PendingDownloadsBadge } from './pending-downloads-badge';
-import { RoutePath } from 'csdm/ui/routes-paths';
 
 export function DownloadsLink() {
   return (
@@ -15,7 +14,7 @@ export function DownloadsLink() {
         </div>
       }
       tooltip={<Trans context="Tooltip">Downloads</Trans>}
-      url={RoutePath.Downloads}
+      link={{ to: '/downloads' }}
     />
   );
 }

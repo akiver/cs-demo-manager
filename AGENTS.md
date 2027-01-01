@@ -13,7 +13,7 @@ ban tracking, voice audio extraction and more.
 
 - **Desktop framework**: Electron.
 - **Languages**: TypeScript (app/CLI), C++ (CS2/CS:GO plugins and Node.js native addons).
-- **UI**: React, Redux Toolkit, React Router, Tailwind CSS, ECharts, Motion, etc.
+- **UI**: React, Redux Toolkit, TanStack Router, Tailwind CSS, ECharts, Motion, etc.
 - **Backend**: PostgreSQL database (`pg` + `kysely`), WebSocket server (`ws`). PostgreSQL is bundled with the app and started by the server daemon, an external mode also allows connecting to an existing PostgreSQL database.
 - **i18n**: LinguiJS + Crowdin.
 - **Linting**: oxlint with custom rules in `linter/`.

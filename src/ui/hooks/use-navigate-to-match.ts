@@ -1,12 +1,12 @@
-import { useNavigate } from 'react-router';
-import type { NavigateOptions } from 'react-router';
-import { buildMatchPath } from 'csdm/ui/routes-paths';
+import { useNavigate, type NavigateOptions } from '@tanstack/react-router';
+import { buildMatchLink } from 'csdm/ui/links';
+
+type Options = Pick<NavigateOptions, 'state'>;
 
 export function useNavigateToMatch() {
   const navigate = useNavigate();
 
-  return async (checksum: string, options?: NavigateOptions) => {
-    const matchPath = buildMatchPath(checksum);
-    await navigate(matchPath, options);
+  return async (checksum: string, options?: Options) => {
+    await navigate({ ...buildMatchLink(checksum), ...options });
   };
 }

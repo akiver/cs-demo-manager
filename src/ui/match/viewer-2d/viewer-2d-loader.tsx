@@ -21,7 +21,7 @@ import type { GrenadeTimeline } from 'csdm/common/types/grenade-timeline';
 import type { BombPlanted } from 'csdm/common/types/bomb-planted';
 import type { BombDefused } from 'csdm/common/types/bomb-defused';
 import type { Shot } from 'csdm/common/types/shot';
-import { useParams } from 'react-router';
+import { useParams } from '@tanstack/react-router';
 import type { BombPlantStart } from 'csdm/common/types/bomb-plant-start';
 import type { BombDefuseStart } from 'csdm/common/types/bomb-defuse-start';
 import type { HostagePickUpStart } from 'csdm/common/types/hostage-pick-up-start';
@@ -94,7 +94,7 @@ const defaultState: State = {
 };
 
 export function Viewer2DLoader() {
-  const { number: roundNumberParameter } = useParams();
+  const { number: roundNumberParameter } = useParams({ strict: false });
   const roundNumber = Number(roundNumberParameter || 1);
   const client = useWebSocketClient();
   const match = useCurrentMatch();

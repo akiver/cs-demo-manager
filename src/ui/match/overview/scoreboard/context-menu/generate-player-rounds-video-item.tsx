@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate } from '@tanstack/react-router';
 import { Trans } from '@lingui/react/macro';
 import { useCurrentMatch } from 'csdm/ui/match/use-current-match';
 import { generatePlayersRoundsSequences } from 'csdm/ui/match/video/sequences/sequences-actions';
-import { buildMatchVideoPath } from 'csdm/ui/routes-paths';
+import { buildMatchVideoLink } from 'csdm/ui/links';
 import { useDispatch } from 'csdm/ui/store/use-dispatch';
 import { ContextMenuItem } from 'csdm/ui/components/context-menu/context-menu-item';
 import { useVideoSettings } from 'csdm/ui/settings/video/use-video-settings';
@@ -40,7 +40,7 @@ function GeneratePlayerRoundsDialog({ steamId }: GeneratePlayerRoundsDialogProps
       }),
     );
     setTimeout(async () => {
-      await navigate(buildMatchVideoPath(match.checksum));
+      await navigate(buildMatchVideoLink(match.checksum));
     }, 300);
   };
 

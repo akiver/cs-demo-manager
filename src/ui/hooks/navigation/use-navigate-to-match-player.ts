@@ -1,10 +1,10 @@
-import { useNavigate } from 'react-router';
-import { buildMatchPlayerPath } from 'csdm/ui/routes-paths';
+import { useNavigate } from '@tanstack/react-router';
+import { buildMatchPlayerLink } from 'csdm/ui/links';
 
 export function useNavigateToMatchPlayer() {
   const navigate = useNavigate();
 
   return (checksum: string, steamId: string) => {
-    return navigate(buildMatchPlayerPath(checksum, steamId));
+    return navigate(buildMatchPlayerLink(checksum, steamId));
   };
 }

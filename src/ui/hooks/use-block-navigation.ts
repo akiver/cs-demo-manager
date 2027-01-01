@@ -1,7 +1,10 @@
-import { useBlocker } from 'react-router';
+import { useBlocker } from '@tanstack/react-router';
 
 export function useBlockNavigation(isNavigationBlocked: boolean) {
-  const blocker = useBlocker(isNavigationBlocked);
-
-  return blocker;
+  useBlocker({
+    shouldBlockFn: () => true,
+    disabled: !isNavigationBlocked,
+    // Enabled by default, it would prevent closing or reloading the window.
+    enableBeforeUnload: false,
+  });
 }

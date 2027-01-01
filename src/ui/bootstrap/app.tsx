@@ -1,4 +1,4 @@
-import React, { useEffect, ViewTransition } from 'react';
+import React, { useEffect } from 'react';
 import { LeftBar } from 'csdm/ui/left-bar/left-bar';
 import { AppWrapper } from './app-wrapper';
 import { AppContent } from './app-content';
@@ -6,7 +6,7 @@ import { NavigationListener } from './navigation-listener';
 import { DropZone } from './drop-zone';
 import { ContextMenuProvider } from '../components/context-menu/context-menu-provider';
 import { useArgumentsContext } from './use-arguments-context';
-import { Outlet } from 'react-router';
+import { Outlet } from '@tanstack/react-router';
 import { useDialog } from '../components/dialogs/use-dialog';
 import { ChangelogDialog } from '../changelog/changelog-dialog';
 
@@ -34,11 +34,9 @@ export function App() {
         <ContextMenuProvider>
           <AppWrapper>
             <LeftBar />
-            <ViewTransition default="page">
-              <AppContent>
-                <Outlet />
-              </AppContent>
-            </ViewTransition>
+            <AppContent>
+              <Outlet />
+            </AppContent>
           </AppWrapper>
         </ContextMenuProvider>
       </DropZone>

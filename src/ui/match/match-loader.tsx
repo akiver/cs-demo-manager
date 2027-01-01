@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Outlet, useParams } from 'react-router';
+import { Outlet, useParams } from '@tanstack/react-router';
 import { Trans } from '@lingui/react/macro';
 import { useDispatch } from 'csdm/ui/store/use-dispatch';
 import { useSelector } from 'csdm/ui/store/use-selector';
@@ -16,15 +16,11 @@ import { useIsDemoAnalysisInProgress } from 'csdm/ui/analyses/use-is-demo-analys
 
 export function MatchLoader() {
   const client = useWebSocketClient();
-  const { checksum } = useParams();
+  const { checksum } = useParams({ from: '/matches/$checksum' });
   const { match, status, errorCode } = useSelector((state) => state.match.entity);
   const isCurrentMatch = match?.checksum === checksum;
   const isDemoAnalysisInProgress = useIsDemoAnalysisInProgress();
   const dispatch = useDispatch();
-
-  if (checksum === undefined) {
-    throw new Error('Match checksum not provided in URL');
-  }
 
   const isAnalysisInProgress = isDemoAnalysisInProgress(checksum);
 

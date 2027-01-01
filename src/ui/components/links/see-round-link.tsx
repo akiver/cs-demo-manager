@@ -1,7 +1,7 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import { Link } from './link';
-import { buildMatchRoundPath } from 'csdm/ui/routes-paths';
+import { buildMatchRoundLink } from 'csdm/ui/links';
 
 type Props = {
   checksum: string;
@@ -10,7 +10,7 @@ type Props = {
 
 export function SeeRoundLink({ checksum, roundNumber }: Props) {
   return (
-    <Link to={buildMatchRoundPath(checksum, roundNumber)}>
+    <Link link={buildMatchRoundLink(checksum, roundNumber)}>
       <Trans context="Link">See round</Trans>
     </Link>
   );

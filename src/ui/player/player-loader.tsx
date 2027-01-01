@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Outlet } from 'react-router';
+import { Outlet } from '@tanstack/react-router';
 import { Trans } from '@lingui/react/macro';
 import { Status } from 'csdm/common/types/status';
 import { LoadingMessage } from 'csdm/ui/components/loading-message';

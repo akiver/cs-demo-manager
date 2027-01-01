@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useRef, type ReactNode, type Ref } from 'react';
-import { useLocation, useSearchParams } from 'react-router';
+import { useNavigate, useSearch } from '@tanstack/react-router';
 import clsx from 'clsx';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { plural } from '@lingui/core/macro';
@@ -7,6 +7,7 @@ import type { Match } from 'csdm/common/types/match';
 import type { MatchPlayer } from 'csdm/common/types/match-player';
 import { isDefuseMapFromName } from 'csdm/common/counter-strike/is-defuse-map-from-name';
 import { HelpTooltip } from 'csdm/ui/components/help-tooltip';
+import { buildMatchPlayerLink } from 'csdm/ui/links';
 import { Section } from 'csdm/ui/components/section';
 import { Tooltip } from 'csdm/ui/components/tooltip';
 import { isEditableTarget } from 'csdm/ui/keyboard/keyboard';
@@ -28,7 +29,6 @@ import { RoundDetail } from './round-detail';
 
 const ICON_SIZE = 20;
 const KILL_SLOT_HEIGHT = 24;
-const ROUND_SEARCH_PARAM = 'round';
 
 type RoundTooltipProps = {
   round: PlayerRound;
@@ -292,12 +292,16 @@ function getMaxDamage(match: Match) {
 }
 
 export function PlayerRounds({ match, player }: Props) {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const { state } = useLocation();
+  const navigate = useNavigate();
+  const { round: selectedRoundNumber } = useSearch({ from: '/matches/$checksum/players/$steamId' });
   const buttonsRef = useRef(new Map<number, HTMLButtonElement>());
-  const selectedRoundNumber = Number(searchParams.get(ROUND_SEARCH_PARAM));
   const setSelectedRoundNumber = (roundNumber: number) => {
-    setSearchParams({ [ROUND_SEARCH_PARAM]: String(roundNumber) }, { replace: true, state });
+    void navigate({
+      ...buildMatchPlayerLink(match.checksum, player.steamId),
+      search: { round: roundNumber },
+      replace: true,
+      state: true,
+    });
   };
   const rounds = buildPlayerRounds(match, player);
   const selectedRound = rounds.find((round) => round.number === selectedRoundNumber) ?? rounds.at(0);

@@ -1,10 +1,10 @@
 import React from 'react';
-import { Link } from 'react-router';
+import { Link } from '@tanstack/react-router';
 import { Trans } from '@lingui/react/macro';
 import type { BannedSteamAccount } from 'csdm/common/types/banned-steam-account';
 import { Panel, PanelTitle } from 'csdm/ui/components/panel';
 import { Avatar } from 'csdm/ui/components/avatar';
-import { buildPlayerPath } from 'csdm/ui/routes-paths';
+import { buildPlayerLink } from 'csdm/ui/links';
 import { useFormatDate } from 'csdm/ui/hooks/use-format-date';
 import { NoBanMessage } from './no-ban-message';
 
@@ -32,7 +32,7 @@ export function LastBans({ bannedAccounts }: Props) {
               <Link
                 key={account.steamId}
                 className="flex flex-none gap-x-4 rounded-4 p-8 hover:bg-gray-100"
-                to={buildPlayerPath(account.steamId)}
+                {...buildPlayerLink(account.steamId)}
               >
                 <Avatar avatarUrl={account.avatar} playerName={account.name} size={48} />
                 <div className="flex flex-col justify-center">

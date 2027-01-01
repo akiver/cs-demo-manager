@@ -1,9 +1,9 @@
 import React from 'react';
-import { useLocation, useParams } from 'react-router';
+import { useLocation, useParams } from '@tanstack/react-router';
 import { Trans } from '@lingui/react/macro';
 import { TabLinks } from 'csdm/ui/components/tabs/tab-links';
 import { TabLink } from 'csdm/ui/components/tabs/tab-link';
-import { buildMatchPath, RoutePath } from 'csdm/ui/routes-paths';
+import { buildMatchLink } from 'csdm/ui/links';
 import { NextLink, PreviousLink } from 'csdm/ui/components/links';
 import { useCurrentMatch } from './use-current-match';
 import { isCounterStrikeStartable } from 'csdm/ui/hooks/use-counter-strike';
@@ -13,72 +13,72 @@ import { modifierKey } from '../keyboard/keyboard-shortcut';
 
 function PreviousMatchLink() {
   const location = useLocation();
-  const siblingChecksums: string[] = location.state?.siblingChecksums ?? [];
-  const { checksum: currentChecksum } = useParams<string>();
-  const currentMatchIndex = siblingChecksums?.findIndex((checksum) => checksum === currentChecksum);
+  const siblingChecksums = location.state.siblingChecksums ?? [];
+  const { checksum: currentChecksum } = useParams({ from: '/matches/$checksum' });
+  const currentMatchIndex = siblingChecksums.findIndex((checksum) => checksum === currentChecksum);
   const previousMatchChecksum = siblingChecksums[currentMatchIndex - 1];
-  const to = previousMatchChecksum === undefined ? '' : buildMatchPath(previousMatchChecksum);
+  const link = previousMatchChecksum === undefined ? undefined : buildMatchLink(previousMatchChecksum);
   const shortcut = `${modifierKey}+←`;
 
-  return <PreviousLink to={to} tooltip={<Trans>Previous match ({shortcut})</Trans>} />;
+  return <PreviousLink link={link} tooltip={<Trans>Previous match ({shortcut})</Trans>} />;
 }
 
 function NextMatchLink() {
-  const { checksum: currentChecksum } = useParams<string>();
+  const { checksum: currentChecksum } = useParams({ from: '/matches/$checksum' });
   const location = useLocation();
-  const siblingChecksums: string[] = location.state?.siblingChecksums ?? [];
-  const currentMatchIndex = siblingChecksums?.findIndex((checksum) => checksum === currentChecksum);
+  const siblingChecksums = location.state.siblingChecksums ?? [];
+  const currentMatchIndex = siblingChecksums.findIndex((checksum) => checksum === currentChecksum);
   const nextMatchChecksum = siblingChecksums[currentMatchIndex + 1];
-  const to = nextMatchChecksum === undefined ? '' : buildMatchPath(nextMatchChecksum);
+  const link = nextMatchChecksum === undefined ? undefined : buildMatchLink(nextMatchChecksum);
   const shortcut = `${modifierKey}+→`;
 
-  return <NextLink to={to} tooltip={<Trans>Next match ({shortcut})</Trans>} />;
+  return <NextLink link={link} tooltip={<Trans>Next match ({shortcut})</Trans>} />;
 }
 
 export function MatchTabs() {
   const match = useCurrentMatch();
   const sequences = useCurrentMatchSequences();
-  const matchPath = buildMatchPath(match.checksum);
+  const params = { checksum: match.checksum };
 
   return (
     <TabLinks>
       <PreviousMatchLink />
-      <TabLink url={matchPath}>
+      <TabLink link={{ to: '/matches/$checksum', params }}>
         <Trans context="Tab link">Overview</Trans>
       </TabLink>
-      <TabLink url={`${matchPath}/${RoutePath.MatchRounds}`} end={false}>
+      <TabLink link={{ to: '/matches/$checksum/rounds', params }} exact={false}>
         <Trans context="Tab link">Rounds</Trans>
       </TabLink>
-      <TabLink url={`${matchPath}/${RoutePath.MatchPlayers}`} end={false}>
+      <TabLink link={{ to: '/matches/$checksum/players', params }} exact={false}>
         <Trans context="Tab link">Players</Trans>
       </TabLink>
-      <TabLink url={`${matchPath}/${RoutePath.MatchHeatmap}`}>
+      <TabLink link={{ to: '/matches/$checksum/heatmap', params }}>
         <Trans context="Tab link">Heatmap</Trans>
       </TabLink>
-      <TabLink url={`${matchPath}/${RoutePath.MatchWeapons}`}>
+      <TabLink link={{ to: '/matches/$checksum/weapons', params }}>
         <Trans context="Tab link">Weapons</Trans>
       </TabLink>
-      <TabLink url={`${matchPath}/${RoutePath.MatchDuels}`} end={false}>
+      <TabLink link={{ to: '/matches/$checksum/duels', params }} exact={false}>
         <Trans context="Tab link">Duels</Trans>
       </TabLink>
-      <TabLink url={`${matchPath}/${RoutePath.MatchGrenades}`} end={false}>
+      <TabLink link={{ to: '/matches/$checksum/grenades', params }} exact={false}>
         <Trans context="Tab link">Grenades</Trans>
       </TabLink>
-      <TabLink url={`${matchPath}/${RoutePath.MatchEconomy}`}>
+      <TabLink link={{ to: '/matches/$checksum/economy', params }}>
         <Trans context="Tab link">Economy</Trans>
       </TabLink>
-      <TabLink url={`${matchPath}/${RoutePath.Match2dViewer}`} end={false}>
+      <TabLink link={{ to: '/matches/$checksum/viewer-2d', params }} exact={false}>
         <Trans context="Tab link">2D viewer</Trans>
       </TabLink>
       {isCounterStrikeStartable(match.game) && (
         <div className="relative">
-          <TabLink url={`${matchPath}/${RoutePath.MatchVideo}`}>
+          <TabLink link={{ to: '/matches/$checksum/video', params }}>
             <Trans context="Tab link">Video</Trans>
           </TabLink>
           <TabLinkNumberBadge number={sequences.length} />
         </div>
       )}
-      <TabLink url={`${matchPath}/${RoutePath.MatchChat}`}>
+      <TabLink link={{ to: '/matches/$checksum/chat', params }}>
         <Trans context="Tab link">Chat</Trans>
       </TabLink>
       <NextMatchLink />

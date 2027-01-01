@@ -1,5 +1,4 @@
-import React from 'react';
-import { createHashRouter, createRoutesFromElements, Route } from 'react-router';
+import { createHashHistory, createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
 import { Root } from 'csdm/ui/bootstrap/root';
 import { Downloads } from 'csdm/ui/downloads/downloads';
 import { Matches } from 'csdm/ui/matches/matches';
@@ -35,7 +34,6 @@ import { MatchPlayers } from 'csdm/ui/match/players/match-players';
 import { MatchPlayersLoader } from 'csdm/ui/match/players/match-players-loader';
 import { Search } from 'csdm/ui/search/search';
 import { InitialRouteRedirector } from 'csdm/ui/bootstrap/initial-route-redirector';
-import { RoutePath } from 'csdm/ui/routes-paths';
 import { PlayerRank } from './player/rank/player-rank';
 import { ErrorBoundary } from './error-boundary';
 import { OpeningDuelsMapLoader } from 'csdm/ui/match/duels/opening-duels-map/opening-duels-map-loader';
@@ -54,72 +52,225 @@ import { TeamPerformance } from './team/performance/team-performance';
 import { PlayerHeatmap } from './player/heatmap/player-heatmap';
 import { PlayerAim } from './player/aim/player-aim';
 
-export const router = createHashRouter(
-  createRoutesFromElements(
-    <Route path="/" element={<Root />} errorElement={<ErrorBoundary />}>
-      <Route path={RoutePath.PinnerPlayer} element={<PinnedPlayer />} />
-      <Route path={RoutePath.Matches} element={<Matches />} />
-      <Route path={`${RoutePath.Matches}/:checksum`} element={<MatchLoader />}>
-        <Route index={true} element={<MatchOverview />} />
-        <Route path={RoutePath.MatchRounds}>
-          <Route index={true} element={<Rounds />} />
-          <Route path=":number" element={<Round />} />
-        </Route>
-        <Route path={RoutePath.MatchPlayers}>
-          <Route index={true} element={<MatchPlayersLoader />} />
-          <Route path=":steamId" element={<MatchPlayers />} />
-        </Route>
-        <Route path={RoutePath.MatchHeatmap} element={<MatchHeatmap />} />
-        <Route path={RoutePath.MatchDuels} element={<MatchDuels />}>
-          <Route index={true} element={<PlayersDuelsMatrix />} />
-          <Route path={RoutePath.MatchOpeningDuelsStats} element={<OpeningDuelsStats />} />
-          <Route path={RoutePath.MatchOpeningDuelsMap} element={<OpeningDuelsMapLoader />} />
-        </Route>
-        <Route path={RoutePath.MatchWeapons} element={<Weapons />} />
-        <Route path={RoutePath.MatchGrenades} element={<MatchGrenades />}>
-          <Route index={true} element={<GrenadesStats />} />
-          <Route path={RoutePath.MatchGrenadesFinder} element={<GrenadesFinderLoader />} />
-        </Route>
-        <Route path={RoutePath.Match2dViewer}>
-          <Route index={true} element={<Viewer2DLoader />} />
-          <Route path=":number" element={<Viewer2DLoader />} />
-        </Route>
-        <Route path={RoutePath.MatchVideo} element={<VideoLoader />} />
-        <Route path={RoutePath.MatchChat} element={<ChatMessages />} />
-        <Route path={RoutePath.MatchEconomy} element={<Economy />} />
-      </Route>
-      <Route path={RoutePath.Demos} element={<Demos />} />
-      <Route path={`${RoutePath.Demos}/:path`} element={<DemoLoader />} />
-      <Route path={RoutePath.Players} element={<Players />} />
-      <Route path={`${RoutePath.Players}/:steamId`} element={<Player />}>
-        <Route index={true} element={<PlayerOverview />} />
-        <Route path={RoutePath.PlayerCharts} element={<PlayerCharts />} />
-        <Route path={RoutePath.PlayerMaps} element={<PlayerMaps />} />
-        <Route path={RoutePath.PlayerHeatmap} element={<PlayerHeatmap />} />
-        <Route path={RoutePath.PlayerAim} element={<PlayerAim />} />
-        <Route path={RoutePath.PlayerRank} element={<PlayerRank />} />
-        <Route path={RoutePath.PlayerMatches} element={<PlayerMatchesTable />} />
-      </Route>
-      <Route path={RoutePath.Teams} element={<Teams />} />
-      <Route path={`${RoutePath.Teams}/:name`} element={<Team />}>
-        <Route index={true} element={<TeamOverview />} />
-        <Route path={RoutePath.TeamMaps} element={<TeamMaps />} />
-        <Route path={RoutePath.TeamHeatmap} element={<TeamHeatmap />} />
-        <Route path={RoutePath.TeamPerformance} element={<TeamPerformance />} />
-        <Route path={RoutePath.TeamMatches} element={<TeamMatchesTable />} />
-      </Route>
-      <Route path={RoutePath.Search} element={<Search />} />
-      <Route path={RoutePath.Ban} element={<BanStats />} />
-      <Route path={RoutePath.Analyses} element={<Analyses />} />
-      <Route path={RoutePath.Downloads} element={<Downloads />}>
-        <Route index={true} element={<ValveLastMatchesLoader />} />
-        <Route path={RoutePath.DownloadsFaceit} element={<FaceitLastMatches />} />
-        <Route path={RoutePath.DownloadsRenown} element={<RenownLastMatches />} />
-        <Route path={RoutePath.Downloads5EPlay} element={<FiveEPlayLastMatches />} />
-        <Route path={RoutePath.DownloadsPending} element={<PendingDownloads />} />
-      </Route>
-      <Route path={RoutePath.Videos} element={<Videos />} />
-      <Route index={true} element={<InitialRouteRedirector />} />
-    </Route>,
-  ),
-);
+type MatchPlayerSearch = {
+  round?: number;
+};
+
+const rootRoute = createRootRoute({ component: Root, errorComponent: ErrorBoundary });
+const initialRoute = createRoute({ getParentRoute: () => rootRoute, path: '/', component: InitialRouteRedirector });
+const pinnedPlayerRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/pinned-player',
+  component: PinnedPlayer,
+});
+const matchesRoute = createRoute({ getParentRoute: () => rootRoute, path: '/matches', component: Matches });
+const demosRoute = createRoute({ getParentRoute: () => rootRoute, path: '/demos', component: Demos });
+const demoRoute = createRoute({ getParentRoute: () => rootRoute, path: '/demos/$path', component: DemoLoader });
+const playersRoute = createRoute({ getParentRoute: () => rootRoute, path: '/players', component: Players });
+const teamsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/teams', component: Teams });
+const searchRoute = createRoute({ getParentRoute: () => rootRoute, path: '/search', component: Search });
+const banRoute = createRoute({ getParentRoute: () => rootRoute, path: '/ban', component: BanStats });
+const analysesRoute = createRoute({ getParentRoute: () => rootRoute, path: '/analyses', component: Analyses });
+const videosRoute = createRoute({ getParentRoute: () => rootRoute, path: '/videos', component: Videos });
+
+const matchRoute = createRoute({ getParentRoute: () => rootRoute, path: '/matches/$checksum', component: MatchLoader });
+const matchOverviewRoute = createRoute({ getParentRoute: () => matchRoute, path: '/', component: MatchOverview });
+const matchRoundsRoute = createRoute({ getParentRoute: () => matchRoute, path: 'rounds', component: Rounds });
+const matchRoundRoute = createRoute({ getParentRoute: () => matchRoute, path: 'rounds/$number', component: Round });
+const matchPlayersRoute = createRoute({
+  getParentRoute: () => matchRoute,
+  path: 'players',
+  component: MatchPlayersLoader,
+});
+const matchPlayerRoute = createRoute({
+  getParentRoute: () => matchRoute,
+  path: 'players/$steamId',
+  component: MatchPlayers,
+  validateSearch: (search: Record<string, unknown>): MatchPlayerSearch => {
+    return typeof search.round === 'number' ? { round: search.round } : {};
+  },
+});
+const matchHeatmapRoute = createRoute({ getParentRoute: () => matchRoute, path: 'heatmap', component: MatchHeatmap });
+const matchWeaponsRoute = createRoute({ getParentRoute: () => matchRoute, path: 'weapons', component: Weapons });
+const match2dViewerRoute = createRoute({
+  getParentRoute: () => matchRoute,
+  path: 'viewer-2d',
+  component: Viewer2DLoader,
+});
+const match2dViewerRoundRoute = createRoute({
+  getParentRoute: () => matchRoute,
+  path: 'viewer-2d/$number',
+  component: Viewer2DLoader,
+});
+const matchVideoRoute = createRoute({ getParentRoute: () => matchRoute, path: 'video', component: VideoLoader });
+const matchChatRoute = createRoute({ getParentRoute: () => matchRoute, path: 'chat', component: ChatMessages });
+const matchEconomyRoute = createRoute({ getParentRoute: () => matchRoute, path: 'economy', component: Economy });
+
+const matchDuelsRoute = createRoute({ getParentRoute: () => matchRoute, path: 'duels', component: MatchDuels });
+const matchDuelsMatrixRoute = createRoute({
+  getParentRoute: () => matchDuelsRoute,
+  path: '/',
+  component: PlayersDuelsMatrix,
+});
+const matchOpeningDuelsStatsRoute = createRoute({
+  getParentRoute: () => matchDuelsRoute,
+  path: 'opening-duels-stats',
+  component: OpeningDuelsStats,
+});
+const matchOpeningDuelsMapRoute = createRoute({
+  getParentRoute: () => matchDuelsRoute,
+  path: 'opening-duels-map',
+  component: OpeningDuelsMapLoader,
+});
+
+const matchGrenadesRoute = createRoute({
+  getParentRoute: () => matchRoute,
+  path: 'grenades',
+  component: MatchGrenades,
+});
+const matchGrenadesStatsRoute = createRoute({
+  getParentRoute: () => matchGrenadesRoute,
+  path: '/',
+  component: GrenadesStats,
+});
+const matchGrenadesFinderRoute = createRoute({
+  getParentRoute: () => matchGrenadesRoute,
+  path: 'finder',
+  component: GrenadesFinderLoader,
+});
+
+const playerRoute = createRoute({ getParentRoute: () => rootRoute, path: '/players/$steamId', component: Player });
+const playerOverviewRoute = createRoute({ getParentRoute: () => playerRoute, path: '/', component: PlayerOverview });
+const playerChartsRoute = createRoute({ getParentRoute: () => playerRoute, path: 'charts', component: PlayerCharts });
+const playerMapsRoute = createRoute({ getParentRoute: () => playerRoute, path: 'maps', component: PlayerMaps });
+const playerHeatmapRoute = createRoute({
+  getParentRoute: () => playerRoute,
+  path: 'heatmap',
+  component: PlayerHeatmap,
+});
+const playerAimRoute = createRoute({ getParentRoute: () => playerRoute, path: 'aim', component: PlayerAim });
+const playerRankRoute = createRoute({ getParentRoute: () => playerRoute, path: 'rank', component: PlayerRank });
+const playerMatchesRoute = createRoute({
+  getParentRoute: () => playerRoute,
+  path: 'matches',
+  component: PlayerMatchesTable,
+});
+
+const teamRoute = createRoute({ getParentRoute: () => rootRoute, path: '/teams/$name', component: Team });
+const teamOverviewRoute = createRoute({ getParentRoute: () => teamRoute, path: '/', component: TeamOverview });
+const teamMapsRoute = createRoute({ getParentRoute: () => teamRoute, path: 'maps', component: TeamMaps });
+const teamHeatmapRoute = createRoute({ getParentRoute: () => teamRoute, path: 'heatmap', component: TeamHeatmap });
+const teamPerformanceRoute = createRoute({
+  getParentRoute: () => teamRoute,
+  path: 'performance',
+  component: TeamPerformance,
+});
+const teamMatchesRoute = createRoute({ getParentRoute: () => teamRoute, path: 'matches', component: TeamMatchesTable });
+
+const downloadsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/downloads', component: Downloads });
+const valveDownloadsRoute = createRoute({
+  getParentRoute: () => downloadsRoute,
+  path: '/',
+  component: ValveLastMatchesLoader,
+});
+const faceitDownloadsRoute = createRoute({
+  getParentRoute: () => downloadsRoute,
+  path: 'faceit',
+  component: FaceitLastMatches,
+});
+const renownDownloadsRoute = createRoute({
+  getParentRoute: () => downloadsRoute,
+  path: 'renown',
+  component: RenownLastMatches,
+});
+const fiveEPlayDownloadsRoute = createRoute({
+  getParentRoute: () => downloadsRoute,
+  path: '5eplay',
+  component: FiveEPlayLastMatches,
+});
+const pendingDownloadsRoute = createRoute({
+  getParentRoute: () => downloadsRoute,
+  path: 'pending',
+  component: PendingDownloads,
+});
+
+const routeTree = rootRoute.addChildren([
+  initialRoute,
+  pinnedPlayerRoute,
+  matchesRoute,
+  matchRoute.addChildren([
+    matchOverviewRoute,
+    matchRoundsRoute,
+    matchRoundRoute,
+    matchPlayersRoute,
+    matchPlayerRoute,
+    matchHeatmapRoute,
+    matchWeaponsRoute,
+    match2dViewerRoute,
+    match2dViewerRoundRoute,
+    matchVideoRoute,
+    matchChatRoute,
+    matchEconomyRoute,
+    matchDuelsRoute.addChildren([matchDuelsMatrixRoute, matchOpeningDuelsStatsRoute, matchOpeningDuelsMapRoute]),
+    matchGrenadesRoute.addChildren([matchGrenadesStatsRoute, matchGrenadesFinderRoute]),
+  ]),
+  demosRoute,
+  demoRoute,
+  playersRoute,
+  playerRoute.addChildren([
+    playerOverviewRoute,
+    playerChartsRoute,
+    playerMapsRoute,
+    playerHeatmapRoute,
+    playerAimRoute,
+    playerRankRoute,
+    playerMatchesRoute,
+  ]),
+  teamsRoute,
+  teamRoute.addChildren([teamOverviewRoute, teamMapsRoute, teamHeatmapRoute, teamPerformanceRoute, teamMatchesRoute]),
+  searchRoute,
+  banRoute,
+  analysesRoute,
+  downloadsRoute.addChildren([
+    valveDownloadsRoute,
+    faceitDownloadsRoute,
+    renownDownloadsRoute,
+    fiveEPlayDownloadsRoute,
+    pendingDownloadsRoute,
+  ]),
+  videosRoute,
+]);
+
+export const router = createRouter({
+  routeTree,
+  history: createHashHistory(),
+  defaultViewTransition: {
+    types: ({ hrefChanged }) => {
+      // The router reloads the current page when a back/forward navigation is blocked, a transition would paint the page
+      // above the settings or the dialog that blocked it.
+      if (!hrefChanged) {
+        return false;
+      }
+
+      // Starting a transition aborts the running one, which would log an unhandled error on quick navigations.
+      if (document.activeViewTransition !== null) {
+        return false;
+      }
+
+      // Used in the CSS to animate only the content of the page.
+      return ['page-navigation'];
+    },
+  },
+});
+
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router;
+  }
+
+  interface HistoryState {
+    siblingChecksums?: string[];
+    siblingDemoPaths?: string[];
+    checksum?: string;
+  }
+}

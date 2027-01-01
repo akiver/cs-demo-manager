@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Trans } from '@lingui/react/macro';
-import { useLocation, useNavigate, useParams } from 'react-router';
-import { buildMatchRoundPath } from 'csdm/ui/routes-paths';
+import { useNavigate } from '@tanstack/react-router';
+import { buildMatchRoundLink } from 'csdm/ui/links';
 import { Content } from 'csdm/ui/components/content';
 import { useCurrentMatch } from '../../use-current-match';
 import { RoundsNavigationBar } from '../rounds-navigation-bar';
@@ -12,9 +12,7 @@ import { hasModifierKey, isEditableTarget } from 'csdm/ui/keyboard/keyboard';
 
 export function Rounds() {
   const match = useCurrentMatch();
-  const { checksum } = useParams<'checksum'>();
   const navigate = useNavigate();
-  const { state } = useLocation();
 
   useEffect(() => {
     const onKeyDown = async (event: KeyboardEvent) => {
@@ -24,7 +22,7 @@ export function Rounds() {
 
       const { rounds } = match;
       if (event.key === 'ArrowRight' && rounds.length > 1) {
-        await navigate(buildMatchRoundPath(checksum as string, 1), { state });
+        await navigate({ ...buildMatchRoundLink(match.checksum, 1), state: true });
       }
     };
 

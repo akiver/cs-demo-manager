@@ -1,16 +1,17 @@
 import React, { useEffect, type ReactNode } from 'react';
 import clsx from 'clsx';
-import { NavLink, useLocation, useNavigate } from 'react-router';
+import { Link, useNavigate } from '@tanstack/react-router';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { Match } from 'csdm/common/types/match';
 import type { MatchPlayer } from 'csdm/common/types/match-player';
-import { buildMatchPlayerPath } from 'csdm/ui/routes-paths';
+import { buildMatchPlayerLink } from 'csdm/ui/links';
 import { Avatar } from 'csdm/ui/components/avatar';
 import { Tooltip } from 'csdm/ui/components/tooltip';
 import { LeftArrowIcon } from 'csdm/ui/icons/left-arrow-icon';
 import { RightArrowIcon } from 'csdm/ui/icons/right-arrow-icon';
 import { getTeamScoreClassName } from 'csdm/ui/styles/get-team-score-class-name';
 import { hasModifierKey, isEditableTarget } from 'csdm/ui/keyboard/keyboard';
+import { tw } from 'csdm/ui/styles/tw';
 
 type TeamPlayers = {
   name: string;
@@ -80,16 +81,13 @@ type Props = {
 export function PlayerSwitcher({ match, player }: Props) {
   const { t } = useLingui();
   const navigate = useNavigate();
-  // Without the location state, the previous/next match arrows wouldn't work after switching player. The search is kept
-  // so that the selected round stays the same and what the players did in it can be compared.
-  const { state, search } = useLocation();
   const teams = buildTeams(match);
   const players = teams.flatMap((team) => team.players);
   const index = players.findIndex(({ steamId }) => steamId === player.steamId);
 
   const goToPlayer = async (offset: number) => {
     const nextPlayer = players[(index + offset + players.length) % players.length];
-    await navigate({ pathname: buildMatchPlayerPath(match.checksum, nextPlayer.steamId), search }, { state });
+    await navigate({ ...buildMatchPlayerLink(match.checksum, nextPlayer.steamId), search: true, state: true });
   };
 
   useEffect(() => {
@@ -136,17 +134,14 @@ export function PlayerSwitcher({ match, player }: Props) {
             <div className="flex items-center gap-x-4">
               {team.players.map((teamPlayer) => (
                 <Tooltip key={teamPlayer.steamId} content={<PlayerTooltip player={teamPlayer} />} delay={100}>
-                  <NavLink
-                    to={{ pathname: buildMatchPlayerPath(match.checksum, teamPlayer.steamId), search }}
-                    state={state}
-                    className={({ isActive }) => {
-                      return clsx(
-                        'flex rounded-4 p-4',
-                        isActive
-                          ? 'bg-gray-200 outline-2 outline-gray-900'
-                          : 'opacity-60 hover:bg-gray-200 hover:opacity-100',
-                      );
-                    }}
+                  <Link
+                    {...buildMatchPlayerLink(match.checksum, teamPlayer.steamId)}
+                    search={true}
+                    state={true}
+                    activeOptions={{ includeSearch: false }}
+                    className="flex rounded-4 p-4"
+                    activeProps={{ className: tw`bg-gray-200 outline-2 outline-gray-900` }}
+                    inactiveProps={{ className: tw`opacity-60 hover:bg-gray-200 hover:opacity-100` }}
                   >
                     <Avatar
                       avatarUrl={teamPlayer.avatar}
@@ -155,7 +150,7 @@ export function PlayerSwitcher({ match, player }: Props) {
                       size={24}
                       showNameOnHover={false}
                     />
-                  </NavLink>
+                  </Link>
                 </Tooltip>
               ))}
             </div>

@@ -1,13 +1,12 @@
 // Translation is not possible here as the locale provider is under the error boundary.
 /* oxlint-disable lingui/no-unlocalized-strings */
 import React, { useEffect } from 'react';
-import { useRouteError } from 'react-router';
+import type { ErrorComponentProps } from '@tanstack/react-router';
 import { Button, ButtonVariant } from './components/buttons/button';
 import { resetElementInert } from './shared/inert';
 import { APP_ELEMENT_ID } from './shared/element-ids';
 
-export function ErrorBoundary() {
-  const error = useRouteError();
+export function ErrorBoundary({ error }: ErrorComponentProps<unknown>) {
   const errorData = error instanceof Error ? (error.stack ?? error.message) : JSON.stringify(error);
 
   useEffect(() => {
