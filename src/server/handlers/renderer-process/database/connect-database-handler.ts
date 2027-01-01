@@ -1,6 +1,6 @@
 import type { DatabaseSettings } from 'csdm/node/settings/settings';
 import type { ErrorCode } from 'csdm/common/error-code';
-import { getErrorCodeFromError } from 'csdm/server/get-error-code-from-error';
+import { getErrorCodeFromError } from 'csdm/node/errors/get-error-code-from-error';
 import { startDatabaseConnection } from 'csdm/server/ensure-database-connection';
 import { getSettings } from 'csdm/node/settings/get-settings';
 import { DatabaseMode } from 'csdm/common/types/database-mode';

@@ -2,7 +2,7 @@ import { DownloadStatus } from 'csdm/common/types/download-status';
 import { downloadDemoQueue } from 'csdm/server/download-queue';
 import { ServerPushMessageName } from 'csdm/server/messages/server-push-message-name';
 import { server } from 'csdm/server/server';
-import { getErrorCodeFromError } from 'csdm/server/get-error-code-from-error';
+import { getErrorCodeFromError } from 'csdm/node/errors/get-error-code-from-error';
 import { fetchLastValveMatches } from 'csdm/node/valve-match/fetch-last-valve-matches';
 import { buildDownloadFromValveMatch } from 'csdm/common/download/build-download-from-valve-match';
 import { fetchDownloadHistories } from 'csdm/node/database/download-history/fetch-download-histories';

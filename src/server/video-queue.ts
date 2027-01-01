@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { server } from './server';
 import { ServerPushMessageName } from 'csdm/server/messages/server-push-message-name';
-import { getErrorCodeFromError } from './get-error-code-from-error';
+import { getErrorCodeFromError } from 'csdm/node/errors/get-error-code-from-error';
 import { ErrorCode } from 'csdm/common/error-code';
 import { VideoStatus } from 'csdm/common/types/video-status';
 import { generateVideo } from 'csdm/node/video/generation/generate-video';

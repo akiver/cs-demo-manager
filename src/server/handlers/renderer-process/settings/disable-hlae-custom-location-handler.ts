@@ -1,6 +1,6 @@
 import fs from 'fs-extra';
 import { ErrorCode } from 'csdm/common/error-code';
-import { getErrorCodeFromError } from 'csdm/server/get-error-code-from-error';
+import { getErrorCodeFromError } from 'csdm/node/errors/get-error-code-from-error';
 import { getHlaeVersionFromExecutable } from 'csdm/node/video/hlae/get-hlae-version-from-executable';
 import { updateSettingsAndNotifyRendererProcess } from 'csdm/server/update-settings-and-notify-renderer-process';
 import type { HlaeSettings } from 'csdm/node/settings/settings';

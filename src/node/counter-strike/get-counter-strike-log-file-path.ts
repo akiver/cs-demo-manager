@@ -4,7 +4,7 @@ import { Game } from 'csdm/common/types/counter-strike';
 import { getCounterStrikeExecutablePath } from './get-counter-strike-executable-path';
 import { FileNotFound } from '../filesystem/errors/file-not-found';
 import { ErrorCode } from 'csdm/common/error-code';
-import { getErrorCodeFromError } from 'csdm/server/get-error-code-from-error';
+import { getErrorCodeFromError } from 'csdm/node/errors/get-error-code-from-error';
 import { isLinux } from '../os/is-linux';
 
 // The CS:GO and CS2 plugins write their logs next to the game executable, in the game process working directory.

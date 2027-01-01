@@ -42,7 +42,7 @@ import { resetSettings } from 'csdm/node/settings/reset-settings';
 import { getDemoAudioData } from 'csdm/preload/get-demo-audio-data';
 import { getDemoAudioFilePath } from 'csdm/node/demo/get-demo-audio-file-path';
 import { getCounterStrikeLogFilePath } from 'csdm/node/counter-strike/get-counter-strike-log-file-path';
-import { getErrorCodeFromError } from 'csdm/server/get-error-code-from-error';
+import { getErrorCodeFromError } from 'csdm/node/errors/get-error-code-from-error';
 import { getCameraPreviewBase64 } from 'csdm/node/filesystem/cameras/get-camera-preview-base64';
 import { getImageInformation } from 'csdm/node/filesystem/get-image-information';
 import { readImageFile } from 'csdm/node/filesystem/image';

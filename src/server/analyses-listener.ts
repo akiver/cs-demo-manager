@@ -9,7 +9,7 @@ import { processMatchInsertion } from 'csdm/node/database/matches/process-match-
 import { CorruptedDemoError } from 'csdm/node/demo-analyzer/corrupted-demo-error';
 import { analyzeDemo } from 'csdm/node/demo/analyze-demo';
 import { getSettings } from 'csdm/node/settings/get-settings';
-import { getErrorCodeFromError } from './get-error-code-from-error';
+import { getErrorCodeFromError } from 'csdm/node/errors/get-error-code-from-error';
 import type { ErrorCode } from 'csdm/common/error-code';
 import { MAX_CONCURRENT_ANALYSES } from 'csdm/common/analyses';
 

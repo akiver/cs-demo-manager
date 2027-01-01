@@ -4,7 +4,7 @@ import { isTimestampExpired } from 'csdm/node/database/timestamps/is-timestamp-e
 import { TimestampName } from 'csdm/node/database/timestamps/timestamp-name';
 import { updateTimestamp } from 'csdm/node/database/timestamps/update-timestamp';
 import { NetworkError } from 'csdm/node/errors/network-error';
-import { getErrorCodeFromError } from '../get-error-code-from-error';
+import { getErrorCodeFromError } from 'csdm/node/errors/get-error-code-from-error';
 import { server } from '../server';
 import { SharedServerMessageName } from 'csdm/server/messages/shared-server-message-name';
 

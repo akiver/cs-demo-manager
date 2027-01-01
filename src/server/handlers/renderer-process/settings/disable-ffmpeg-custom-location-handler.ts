@@ -1,7 +1,7 @@
 import fs from 'fs-extra';
 import type { FfmpegSettings } from 'csdm/node/settings/settings';
 import { ErrorCode } from 'csdm/common/error-code';
-import { getErrorCodeFromError } from 'csdm/server/get-error-code-from-error';
+import { getErrorCodeFromError } from 'csdm/node/errors/get-error-code-from-error';
 import { checkForFfmpegUpdate } from 'csdm/node/video/ffmpeg/check-for-ffmpeg-update';
 import { getFfmpegVersionFromExecutable } from 'csdm/node/video/ffmpeg/get-ffmpeg-version-from-executable';
 import { updateSettingsAndNotifyRendererProcess } from 'csdm/server/update-settings-and-notify-renderer-process';

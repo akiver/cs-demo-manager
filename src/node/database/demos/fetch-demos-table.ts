@@ -7,7 +7,7 @@ import { insertDemos } from 'csdm/node/database/demos/insert-demos';
 import { getDemosFilePathsToLoad } from 'csdm/node/demo/get-demos-file-paths-to-load';
 import { fetchChecksumTags } from 'csdm/node/database/tags/fetch-checksum-tags';
 import { fetchComments } from 'csdm/node/database/comments/fetch-comments';
-import { getErrorCodeFromError } from 'csdm/server/get-error-code-from-error';
+import { getErrorCodeFromError } from 'csdm/node/errors/get-error-code-from-error';
 import type { DemosTableFilter } from 'csdm/node/database/demos/demos-table-filter';
 import { LoadDemosStep, type LoadDemosProgress } from 'csdm/common/types/load-demos-progress';
 

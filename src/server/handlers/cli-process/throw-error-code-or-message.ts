@@ -1,5 +1,5 @@
 import { ErrorCode } from 'csdm/common/error-code';
-import { getErrorCodeFromError } from 'csdm/server/get-error-code-from-error';
+import { getErrorCodeFromError } from 'csdm/node/errors/get-error-code-from-error';
 
 /**
  * Throws the error's ErrorCode when it has one or the error's message otherwise.

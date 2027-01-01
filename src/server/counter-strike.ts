@@ -1,6 +1,6 @@
 import { ErrorCode } from 'csdm/common/error-code';
 import type { Game } from 'csdm/common/types/counter-strike';
-import { getErrorCodeFromError } from 'csdm/server/get-error-code-from-error';
+import { getErrorCodeFromError } from 'csdm/node/errors/get-error-code-from-error';
 import { isValidGame } from 'csdm/common/types/is-valid-game';
 import { server, type GameListener, type SendableGameMessage } from 'csdm/server/server';
 import { ServerPushMessageName } from 'csdm/server/messages/server-push-message-name';

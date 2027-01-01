@@ -1,6 +1,6 @@
 import { ServerPushMessageName } from 'csdm/server/messages/server-push-message-name';
 import { server } from 'csdm/server/server';
-import { getErrorCodeFromError } from 'csdm/server/get-error-code-from-error';
+import { getErrorCodeFromError } from 'csdm/node/errors/get-error-code-from-error';
 import { fetchLastValveMatches } from 'csdm/node/valve-match/fetch-last-valve-matches';
 
 export async function fetchLastValveMatchesHandler() {

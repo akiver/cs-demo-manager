@@ -5,7 +5,7 @@ import { InvalidArgs } from 'csdm/node/csgo-voice-extractor/errors/invalid-args'
 import { LoadCsgoLibError } from 'csdm/node/csgo-voice-extractor/errors/load-csgo-lib-error';
 import type { ExportVoiceMode } from 'csdm/node/csgo-voice-extractor/export-voice-mode';
 import { startCsgoVoiceExtractor } from 'csdm/node/csgo-voice-extractor/start-csgo-voice-extractor';
-import { getErrorCodeFromError } from 'csdm/server/get-error-code-from-error';
+import { getErrorCodeFromError } from 'csdm/node/errors/get-error-code-from-error';
 import { ServerPushMessageName } from 'csdm/server/messages/server-push-message-name';
 import { server } from 'csdm/server/server';
 
