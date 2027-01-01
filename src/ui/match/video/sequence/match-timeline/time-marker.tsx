@@ -12,7 +12,7 @@ export function TimeMarker({ tick, pixelsPerTick, text }: Props) {
 
   return (
     <div
-      className="pointer-events-none absolute z-1 h-full w-px origin-left bg-gray-900"
+      className="pointer-events-none absolute z-local h-full w-px origin-left bg-gray-900"
       style={{
         ...scaleStyle,
         left: `${x}px`,

@@ -66,7 +66,7 @@ export function Table<DataType extends Data>({ table }: Props<DataType>) {
                 <th
                   key={column.id}
                   className={clsx(
-                    'sticky top-0 z-1 h-32 bg-gray-50 p-0 outline-hidden',
+                    'sticky top-0 z-local h-32 bg-gray-50 p-0 outline-hidden',
                     sortEnabled ? 'cursor-pointer' : 'cursor-default',
                     dragEnabled ? 'drag-element' : 'drag-none',
                   )}

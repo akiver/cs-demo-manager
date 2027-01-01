@@ -115,7 +115,7 @@ export function SearchInput<Value = unknown>({
     }
 
     return (
-      <div className="absolute z-10 w-full">
+      <div className="absolute z-select w-full">
         <div
           className="flex max-h-[200px] flex-col gap-y-4 overflow-auto rounded-4 border border-gray-400 bg-gray-50"
           ref={resultsRef}

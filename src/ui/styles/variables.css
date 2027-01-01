@@ -124,8 +124,17 @@
   /* Waits a bit before showing a loading message, so that it doesn't flash on pages that load quickly. */
   --animate-delayed-fade-in: fade-in 0.15s ease-out 0.3s backwards;
 
-  --z-index-menu-item: 10;
+  /* Stacking inside a component. */
+  --z-index-local: 1;
+  /* Same value as the overlays, so that an overlay opened while a menu is visible covers it (DOM order). */
+  --z-index-menu: 1;
+  --z-index-overlay: 1;
+  --z-index-dropdown: 2;
+  --z-index-dialog: 3;
   --z-index-select: 10;
+  --z-index-title-bar: 10;
+  --z-index-toast: 10;
+  --z-index-tooltip: 10;
 
   @keyframes grow-height {
     0% {

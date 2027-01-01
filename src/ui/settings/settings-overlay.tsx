@@ -22,7 +22,7 @@ export function SettingsOverlay({ onClose }: Props) {
 
   return ReactDOM.createPortal(
     <motion.div
-      className="absolute inset-0 z-1 bg-overlay focus-within:outline-hidden"
+      className="absolute inset-0 z-overlay bg-overlay focus-within:outline-hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { duration: 0.3 } }}
       onKeyDown={onKeyDown}

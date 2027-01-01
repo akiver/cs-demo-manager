@@ -117,7 +117,7 @@ export function ContextMenuProvider({ children }: Props) {
       {children}
       {contextMenu ? (
         <motion.div
-          className="absolute z-1"
+          className="absolute z-menu"
           ref={wrapperRef}
           onMouseDown={onWrapperMouseDown}
           initial={{ opacity: 0 }}

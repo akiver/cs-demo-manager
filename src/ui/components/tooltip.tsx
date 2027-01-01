@@ -58,7 +58,7 @@ function Wrapper({ x, y, refs, children, strategy, placement, arrowOffset, getFl
     <div
       ref={setFloating}
       className={clsx(
-        'z-10 rounded-4 border border-gray-400 bg-gray-75 p-8 transition-opacity duration-300 select-none',
+        'z-tooltip rounded-4 border border-gray-400 bg-gray-75 p-8 transition-opacity duration-300 select-none',
         arrowClassName,
       )}
       style={

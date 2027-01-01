@@ -12,7 +12,7 @@ export function CameraMarker({ tick, pixelsPerTick, backgroundColor }: Props) {
 
   return (
     <div
-      className="pointer-events-none absolute z-1 h-full w-px origin-left"
+      className="pointer-events-none absolute z-local h-full w-px origin-left"
       style={{
         ...scaleStyle,
         left: `${x}px`,
