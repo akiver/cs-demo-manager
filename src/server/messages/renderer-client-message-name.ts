@@ -25,6 +25,7 @@ export const RendererClientMessageName = {
   ExportMatchChatMessages: 'export-match-chat-messages',
   ExportMatchesChatMessages: 'export-matches-chat-messages',
   FetchDemosTable: 'fetch-demos-table',
+  CancelFetchDemosTable: 'cancel-fetch-demos-table',
   LoadDemoByPath: 'load-demo-by-path',
   NavigateToDemoOrMatch: 'navigate-to-demo-or-match',
   FetchPlayersTable: 'fetch-players-table',

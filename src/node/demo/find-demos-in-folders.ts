@@ -13,9 +13,10 @@ import {
 type ExtractDemosProgress = (extractingDemoNumber: number, demoToExtractCount: number) => void;
 type ScanArchivesProgress = (scannedArchiveNumber: number, archiveCount: number) => void;
 
-export type FindDemosProgressCallbacks = {
+export type FindDemosOptions = {
   onScanArchivesProgress?: ScanArchivesProgress;
   onExtractDemosProgress?: ExtractDemosProgress;
+  signal?: AbortSignal;
 };
 
 async function findArchivesInFolders(folders: Folder[], formats: ArchiveFormat[]): Promise<string[]> {
@@ -32,7 +33,7 @@ async function findArchivesInFolders(folders: Folder[], formats: ArchiveFormat[]
   return uniqueArray(archivePaths);
 }
 
-type ExtractDemosFromArchivesArgs = FindDemosProgressCallbacks & {
+type ExtractDemosFromArchivesArgs = FindDemosOptions & {
   folders: Folder[];
   formats: ArchiveFormat[];
 };
@@ -42,6 +43,7 @@ async function extractDemosFromArchives({
   formats,
   onScanArchivesProgress,
   onExtractDemosProgress,
+  signal,
 }: ExtractDemosFromArchivesArgs) {
   if (formats.length === 0) {
     return;
@@ -61,6 +63,10 @@ async function extractDemosFromArchives({
   const queuedDestinationPaths = new Set<string>();
   let scannedArchiveNumber = 0;
   for (const archivePath of archivePaths) {
+    if (signal?.aborted) {
+      return;
+    }
+
     try {
       const demosToExtract = await getDemosToExtractFromArchive(archivePath, queuedDestinationPaths);
       if (demosToExtract.length > 0) {
@@ -82,13 +88,25 @@ async function extractDemosFromArchives({
 
   let extractedDemoCount = 0;
   for (const { archivePath, demosToExtract } of archives) {
+    if (signal?.aborted) {
+      return;
+    }
+
     let extractedFromArchive = 0;
     try {
-      await extractDemosFromArchive(archivePath, demosToExtract, () => {
-        extractedFromArchive += 1;
-        onExtractDemosProgress?.(extractedDemoCount + extractedFromArchive, demoToExtractCount);
-      });
+      await extractDemosFromArchive(
+        archivePath,
+        demosToExtract,
+        () => {
+          extractedFromArchive += 1;
+          onExtractDemosProgress?.(extractedDemoCount + extractedFromArchive, demoToExtractCount);
+        },
+        signal,
+      );
     } catch (error) {
+      if (signal?.aborted) {
+        return;
+      }
       logger.error(`Error while extracting demos from archive ${archivePath}`);
       logger.error(error);
     } finally {
@@ -99,15 +117,19 @@ async function extractDemosFromArchives({
   }
 }
 
-export async function findDemosInFolders(folders: Folder[], progressCallbacks: FindDemosProgressCallbacks = {}) {
+export async function findDemosInFolders(folders: Folder[], options: FindDemosOptions = {}) {
   // Extract demos from compressed archives found in the folders, if any. This is done before searching for demos so
   // that demos in archives are also discovered. Only the archive formats enabled in the settings are extracted.
   const settings = await getSettings();
   await extractDemosFromArchives({
     folders,
     formats: settings.autoExtractDemosFromArchives,
-    ...progressCallbacks,
+    ...options,
   });
+
+  if (options.signal?.aborted) {
+    return [];
+  }
 
   const demoPaths: string[] = [];
   for (const folder of folders) {

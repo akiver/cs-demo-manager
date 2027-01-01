@@ -6,7 +6,18 @@ import { useDemosState } from '../use-demos-state';
 
 export function NoDemos() {
   const { hasActiveFilter } = useActiveDemosFilters();
-  const { fuzzySearchText } = useDemosState();
+  const { entities, fuzzySearchText, isLoadingCancelled } = useDemosState();
+
+  if (isLoadingCancelled && entities.length === 0) {
+    return (
+      <CenteredContent>
+        <p className="text-subtitle">
+          <Trans>Loading cancelled.</Trans>
+        </p>
+      </CenteredContent>
+    );
+  }
+
   const message =
     hasActiveFilter || fuzzySearchText !== '' ? (
       <Trans>No demos found with current filters.</Trans>

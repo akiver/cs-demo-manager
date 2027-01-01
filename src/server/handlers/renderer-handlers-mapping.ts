@@ -32,7 +32,10 @@ import type {
   InitializeVideoSuccessPayload,
 } from './renderer-process/video/initialize-video-handler';
 import { initializeVideoHandler } from './renderer-process/video/initialize-video-handler';
-import { fetchDemosTableHandler } from './renderer-process/demo/fetch-demos-table-handler';
+import {
+  cancelFetchDemosTableHandler,
+  fetchDemosTableHandler,
+} from './renderer-process/demo/fetch-demos-table-handler';
 import type { FetchDemosTableResponse } from './renderer-process/demo/fetch-demos-table-handler';
 import { loadDemoHandler } from './renderer-process/demo/load-demo-handler';
 import { navigateToDemoOrMatch } from './renderer-process/navigate-to-demo-or-match-handler';
@@ -267,6 +270,7 @@ export interface RendererMessageHandlers {
   [RendererClientMessageName.UpdateRoundComment]: Handler<UpdateRoundCommentPayload>;
   [RendererClientMessageName.InitializeVideo]: Handler<InitializeVideoPayload, InitializeVideoSuccessPayload>;
   [RendererClientMessageName.FetchDemosTable]: Handler<DemosTableFilter, FetchDemosTableResponse>;
+  [RendererClientMessageName.CancelFetchDemosTable]: Handler;
   [RendererClientMessageName.LoadDemoByPath]: Handler<string, Demo>;
   [RendererClientMessageName.NavigateToDemoOrMatch]: Handler<string>;
   [RendererClientMessageName.FetchPlayersTable]: Handler<PlayersTableFilter, PlayerTable[]>;
@@ -403,6 +407,7 @@ export const rendererHandlers: RendererMessageHandlers = {
   [RendererClientMessageName.UpdateRoundComment]: updateRoundCommentHandler,
   [RendererClientMessageName.InitializeVideo]: initializeVideoHandler,
   [RendererClientMessageName.FetchDemosTable]: fetchDemosTableHandler,
+  [RendererClientMessageName.CancelFetchDemosTable]: cancelFetchDemosTableHandler,
   [RendererClientMessageName.LoadDemoByPath]: loadDemoHandler,
   [RendererClientMessageName.NavigateToDemoOrMatch]: navigateToDemoOrMatch,
   [RendererClientMessageName.FetchPlayersTable]: fetchPlayersHandler,

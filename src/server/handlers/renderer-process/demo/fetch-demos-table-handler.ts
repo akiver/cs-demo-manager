@@ -11,11 +11,23 @@ export type FetchDemosTableResponse = {
   // The match checksums are included so the renderer process can refresh its cache: the database may have been
   // modified by another process (e.g. a CLI analysis) since the application started.
   matchChecksums: string[];
+  // When true, demos contains only the demos loaded before the cancellation.
+  isCancelled: boolean;
 };
+
+let abortController: AbortController | undefined;
+
+export async function cancelFetchDemosTableHandler() {
+  abortController?.abort();
+
+  return Promise.resolve();
+}
 
 export async function fetchDemosTableHandler(filter: DemosTableFilter): Promise<FetchDemosTableResponse> {
   try {
-    const demos = await fetchDemosTable(filter, {
+    abortController = new AbortController();
+    const { demos, isCancelled } = await fetchDemosTable(filter, {
+      signal: abortController.signal,
       onProgress: (progress) => {
         server.sendPushMessage({
           name: ServerPushMessageName.FetchDemosProgress,
@@ -25,7 +37,7 @@ export async function fetchDemosTableHandler(filter: DemosTableFilter): Promise<
     });
     const matchChecksums = await fetchMatchChecksums();
 
-    return { demos, matchChecksums };
+    return { demos, matchChecksums, isCancelled };
   } catch (error) {
     return handleError(error, 'Error while fetching demos table');
   }

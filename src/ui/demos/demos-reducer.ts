@@ -28,6 +28,7 @@ export type DemosState = {
   readonly selectedDemosPath: string[];
   readonly fuzzySearchText: string;
   readonly progress: LoadDemosProgress;
+  readonly isLoadingCancelled: boolean;
 };
 
 const initialState: DemosState = {
@@ -40,6 +41,7 @@ const initialState: DemosState = {
     current: 0,
     total: 0,
   },
+  isLoadingCancelled: false,
 };
 
 export const demosReducer = createReducer(initialState, (builder) => {
@@ -48,10 +50,12 @@ export const demosReducer = createReducer(initialState, (builder) => {
       state.status = Status.Loading;
       state.entities = [];
       state.progress = initialState.progress;
+      state.isLoadingCancelled = false;
     })
     .addCase(fetchDemosSuccess, (state, action) => {
       state.status = Status.Success;
       state.entities = action.payload.demos;
+      state.isLoadingCancelled = action.payload.isCancelled;
     })
     .addCase(fetchDemosError, (state) => {
       state.status = Status.Error;

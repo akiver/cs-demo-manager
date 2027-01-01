@@ -49,11 +49,13 @@ function applyFilters(filter: DemosTableFilter, demos: Demo[]) {
 
 type Options = {
   onProgress: (progress: LoadDemosProgress) => void;
+  signal: AbortSignal;
 };
 
-export async function fetchDemosTable(filter: DemosTableFilter, { onProgress }: Options) {
+export async function fetchDemosTable(filter: DemosTableFilter, { onProgress, signal }: Options) {
   try {
     const filePaths = await getDemosFilePathsToLoad({
+      signal,
       onScanArchivesProgress: (scannedArchiveNumber, archiveCount) => {
         onProgress({
           step: LoadDemosStep.ScanningArchives,
@@ -75,9 +77,15 @@ export async function fetchDemosTable(filter: DemosTableFilter, { onProgress }: 
 
     onProgress({ step: LoadDemosStep.LoadingDemos, current: 0, total: filePaths.length });
 
+    let isCancelled = signal.aborted;
     const demosToInsert: Demo[] = [];
     const demos: Demo[] = [];
     for (let i = 0; i < filePaths.length; i++) {
+      if (signal.aborted) {
+        isCancelled = true;
+        break;
+      }
+
       const filePath = filePaths[i];
       onProgress({ step: LoadDemosStep.LoadingDemos, current: i + 1, total: filePaths.length });
 
@@ -117,7 +125,7 @@ export async function fetchDemosTable(filter: DemosTableFilter, { onProgress }: 
 
     const filteredDemos = applyFilters(filter, demos);
 
-    return filteredDemos;
+    return { demos: filteredDemos, isCancelled };
   } catch (error) {
     logger.error('Error while loading demos');
     logger.error(error);

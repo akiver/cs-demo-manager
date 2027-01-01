@@ -2946,6 +2946,10 @@ msgstr "Not in database"
 msgid "{0, plural, one {# demo} other {# demos}}"
 msgstr "{0, plural, one {# demo} other {# demos}}"
 
+#: src/ui/demos/table/demos-table-status-bar.tsx
+msgid "Loading cancelled, some demos may be missing."
+msgstr "Loading cancelled, some demos may be missing."
+
 #: src/ui/demos/table/demos-table.tsx
 #: src/ui/settings/database/import-v2-data-button.tsx
 msgid "No folders found."
@@ -2966,6 +2970,10 @@ msgstr "Loading demos…"
 #: src/ui/demos/table/loading-demos-message.tsx
 msgid "Loading {current} of {total} demos…"
 msgstr "Loading {current} of {total} demos…"
+
+#: src/ui/demos/table/no-demos.tsx
+msgid "Loading cancelled."
+msgstr "Loading cancelled."
 
 #: src/ui/demos/table/no-demos.tsx
 msgid "No demos found with current filters."

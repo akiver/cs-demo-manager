@@ -4,6 +4,7 @@ import { createReadStream, createWriteStream } from 'node:fs';
 import fs from 'fs-extra';
 import StreamZip from 'node-stream-zip';
 import { type ArchiveFormat, isSingleStreamArchiveFormat } from 'csdm/common/types/archive-format';
+import { throwIfAborted } from 'csdm/node/errors/abort-error';
 import { createDecompressStream } from './create-decompress-stream';
 
 export type DemoArchiveEntry = {
@@ -93,6 +94,7 @@ export async function extractDemosFromArchive(
   archivePath: string,
   demosToExtract: DemoArchiveEntry[],
   onExtractingDemo?: () => void,
+  signal?: AbortSignal,
 ): Promise<void> {
   if (demosToExtract.length === 0) {
     return;
@@ -104,6 +106,7 @@ export async function extractDemosFromArchive(
     const zip = new StreamZip.async({ file: archivePath });
     try {
       for (const { entryName, destinationPath, infoFileName } of demosToExtract) {
+        throwIfAborted(signal);
         onExtractingDemo?.();
         const tempDestinationPath = `${destinationPath}.tmp`;
         const infoFileDestinationPath = `${destinationPath}.info`;
@@ -125,6 +128,7 @@ export async function extractDemosFromArchive(
     return;
   }
 
+  throwIfAborted(signal);
   const [{ destinationPath }] = demosToExtract;
   onExtractingDemo?.();
   const format = extension.slice(1);
@@ -136,7 +140,7 @@ export async function extractDemosFromArchive(
 
   const tempDestinationPath = `${destinationPath}.tmp`;
   try {
-    await pipeline(createReadStream(archivePath), decompressStream, createWriteStream(tempDestinationPath));
+    await pipeline(createReadStream(archivePath), decompressStream, createWriteStream(tempDestinationPath), { signal });
     await fs.rename(tempDestinationPath, destinationPath);
   } catch (error) {
     await fs.remove(tempDestinationPath);
