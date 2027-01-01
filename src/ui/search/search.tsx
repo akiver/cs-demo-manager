@@ -17,6 +17,7 @@ import {
   victimRemoved,
   weaponNamesChanged,
 } from './search-actions';
+import { useSearchSources } from './use-search-sources';
 import { useSearchState } from './use-search-state';
 import { Button, ButtonVariant } from 'csdm/ui/components/buttons/button';
 import { useWebSocketClient } from 'csdm/ui/hooks/use-web-socket-client';
@@ -62,6 +63,7 @@ export function Search() {
     teamKill,
     collateralKill,
   } = useSearchState();
+  const availableSources = useSearchSources();
   const isLoading = status === Status.Loading;
   const isEventWithKills = event.toLowerCase().includes('kill');
   const canFilterOnVictims = isEventWithKills;
@@ -236,7 +238,8 @@ export function Search() {
             <SourcesFilter
               selectedSources={demoSources}
               onChange={onDemoSourcesChanged}
-              hasActiveFilter={isSourcesFilterActive(demoSources)}
+              hasActiveFilter={isSourcesFilterActive(demoSources, availableSources)}
+              availableSources={availableSources}
             />
           </div>
           <div>
