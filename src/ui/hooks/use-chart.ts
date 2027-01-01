@@ -61,7 +61,12 @@ export function useChart({ option }: { option: ChartOption }) {
 
     const currentInstance = echarts.getInstanceByDom(domRef.current);
     if (currentInstance === undefined) {
-      instanceRef.current = echarts.init(domRef.current);
+      instanceRef.current = echarts.init(domRef.current, {
+        pie: {
+          animationDuration: 500,
+          animationDurationUpdate: 300,
+        },
+      });
     }
   });
 
