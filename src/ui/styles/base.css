@@ -161,7 +161,12 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    * {
+    *:not(.animate-spin),
+    ::before,
+    ::after,
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
       animation: none !important;
       transition: none !important;
     }

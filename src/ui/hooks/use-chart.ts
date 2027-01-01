@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useReducedMotion } from 'motion/react';
 import type {
   XAXisComponentOption,
   YAXisComponentOption,
@@ -53,6 +54,7 @@ type ChartOption = ComposeOption<
 export function useChart({ option }: { option: ChartOption }) {
   const domRef = useRef<HTMLDivElement | null>(null);
   const instanceRef = useRef<echarts.ECharts | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (domRef.current === null) {
@@ -73,13 +75,14 @@ export function useChart({ option }: { option: ChartOption }) {
   useEffect(() => {
     if (instanceRef.current !== null) {
       instanceRef.current.setOption({
+        animation: !shouldReduceMotion,
         ...option,
         textStyle: {
           fontFamily: 'Inter var',
         },
       });
     }
-  }, [option]);
+  }, [option, shouldReduceMotion]);
 
   useEffect(() => {
     return () => {
