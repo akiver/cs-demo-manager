@@ -38,46 +38,47 @@ function NextMatchLink() {
 export function MatchTabs() {
   const match = useCurrentMatch();
   const sequences = useCurrentMatchSequences();
+  const matchPath = buildMatchPath(match.checksum);
 
   return (
     <TabLinks>
       <PreviousMatchLink />
-      <TabLink url="">
+      <TabLink url={matchPath}>
         <Trans context="Tab link">Overview</Trans>
       </TabLink>
-      <TabLink url={RoutePath.MatchRounds} end={false}>
+      <TabLink url={`${matchPath}/${RoutePath.MatchRounds}`} end={false}>
         <Trans context="Tab link">Rounds</Trans>
       </TabLink>
-      <TabLink url={RoutePath.MatchPlayers} end={false}>
+      <TabLink url={`${matchPath}/${RoutePath.MatchPlayers}`} end={false}>
         <Trans context="Tab link">Players</Trans>
       </TabLink>
-      <TabLink url={RoutePath.MatchHeatmap}>
+      <TabLink url={`${matchPath}/${RoutePath.MatchHeatmap}`}>
         <Trans context="Tab link">Heatmap</Trans>
       </TabLink>
-      <TabLink url={RoutePath.MatchWeapons}>
+      <TabLink url={`${matchPath}/${RoutePath.MatchWeapons}`}>
         <Trans context="Tab link">Weapons</Trans>
       </TabLink>
-      <TabLink url={RoutePath.MatchDuels} end={false}>
+      <TabLink url={`${matchPath}/${RoutePath.MatchDuels}`} end={false}>
         <Trans context="Tab link">Duels</Trans>
       </TabLink>
-      <TabLink url={RoutePath.MatchGrenades} end={false}>
+      <TabLink url={`${matchPath}/${RoutePath.MatchGrenades}`} end={false}>
         <Trans context="Tab link">Grenades</Trans>
       </TabLink>
-      <TabLink url={RoutePath.MatchEconomy}>
+      <TabLink url={`${matchPath}/${RoutePath.MatchEconomy}`}>
         <Trans context="Tab link">Economy</Trans>
       </TabLink>
-      <TabLink url={RoutePath.Match2dViewer} end={false}>
+      <TabLink url={`${matchPath}/${RoutePath.Match2dViewer}`} end={false}>
         <Trans context="Tab link">2D viewer</Trans>
       </TabLink>
       {isCounterStrikeStartable(match.game) && (
         <div className="relative">
-          <TabLink url={RoutePath.MatchVideo}>
+          <TabLink url={`${matchPath}/${RoutePath.MatchVideo}`}>
             <Trans context="Tab link">Video</Trans>
           </TabLink>
           <TabLinkNumberBadge number={sequences.length} />
         </div>
       )}
-      <TabLink url={RoutePath.MatchChat}>
+      <TabLink url={`${matchPath}/${RoutePath.MatchChat}`}>
         <Trans context="Tab link">Chat</Trans>
       </TabLink>
       <NextMatchLink />

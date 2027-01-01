@@ -9,10 +9,10 @@ export function Downloads() {
   return (
     <>
       <TabLinks>
-        <TabLink url="">Valve</TabLink>
-        <TabLink url={RoutePath.DownloadsFaceit}>FACEIT</TabLink>
-        <TabLink url={RoutePath.DownloadsRenown}>Renown</TabLink>
-        <TabLink url={RoutePath.Downloads5EPlay}>5EPlay</TabLink>
+        <TabLink url={RoutePath.Downloads}>Valve</TabLink>
+        <TabLink url={`${RoutePath.Downloads}/${RoutePath.DownloadsFaceit}`}>FACEIT</TabLink>
+        <TabLink url={`${RoutePath.Downloads}/${RoutePath.DownloadsRenown}`}>Renown</TabLink>
+        <TabLink url={`${RoutePath.Downloads}/${RoutePath.Downloads5EPlay}`}>5EPlay</TabLink>
         <PendingDownloadsLink />
       </TabLinks>
       <Outlet />

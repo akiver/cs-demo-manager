@@ -1,6 +1,5 @@
 import React from 'react';
 import type { ReactNode } from 'react';
-import { useNavigate } from 'react-router';
 import type { MatchTable } from 'csdm/common/types/match-table';
 import { useTable } from '../components/table/use-table';
 import { MatchesTableContext } from './table/matches-table-context';
@@ -26,6 +25,7 @@ import type { MatchesFocus } from 'csdm/ui/components/matches/matches-focus';
 import { isCopyKeyboardEvent } from 'csdm/ui/keyboard/keyboard';
 import { isCellTextSelected } from 'csdm/ui/components/table/is-cell-text-selected';
 import { useCopyMatchesDemos } from './table/use-copy-matches-demos';
+import { useNavigateToMatch } from 'csdm/ui/hooks/use-navigate-to-match';
 
 function getRowId(match: MatchTable): string {
   return match.checksum;
@@ -49,7 +49,7 @@ export function MatchesTableProvider({ children }: Props) {
   const pinnedPlayerSteamId = usePinnedPlayerSteamId();
   const focus: MatchesFocus = { type: 'pinned-player', steamId: pinnedPlayerSteamId };
   const columns = useMatchesColumns(focus);
-  const navigate = useNavigate();
+  const navigateToMatch = useNavigateToMatch();
   const { showContextMenu } = useContextMenu();
   const { showDialog } = useDialog();
   const dispatch = useDispatch();
@@ -75,8 +75,8 @@ export function MatchesTableProvider({ children }: Props) {
     );
   };
 
-  const navigateToMatch = async (match: MatchTable) => {
-    await navigate(match.checksum, {
+  const handleNavigateToMatch = async (match: MatchTable) => {
+    await navigateToMatch(match.checksum, {
       state: {
         siblingChecksums: table.getRowIds(),
       },
@@ -124,8 +124,8 @@ export function MatchesTableProvider({ children }: Props) {
     rowSelection: 'multiple',
     fuzzySearchText,
     fuzzySearchColumnIds,
-    onRowDoubleClick: navigateToMatch,
-    onSelectWithKeyboard: navigateToMatch,
+    onRowDoubleClick: handleNavigateToMatch,
+    onSelectWithKeyboard: handleNavigateToMatch,
     onContextMenu,
     onKeyDown,
     persistStateKey: TableName.Matches,
