@@ -16,6 +16,9 @@ import { TableName } from 'csdm/node/settings/table/table-name';
 import { PlayersTableContext } from './players-table-context';
 import { useTableCommentWidgetVisibility } from 'csdm/ui/components/table/use-table-comment-widget-visibility';
 import { PlayerCommentWidget } from './player-comment-widget';
+import { isShortcutEvent } from 'csdm/ui/keyboard/keyboard-shortcut';
+import { useDialog } from 'csdm/ui/components/dialogs/use-dialog';
+import { PlayersTagsDialog } from '../players-tags-dialogs';
 
 function getRowId(row: PlayerTable) {
   return row.steamId;
@@ -30,6 +33,7 @@ type Props = {
 export function PlayersTableProvider({ children }: Props) {
   const dispatch = useDispatch();
   const { showContextMenu } = useContextMenu();
+  const { showDialog } = useDialog();
   const navigateToPlayer = useNavigateToPlayer();
   const players = usePlayers();
   const columns = usePlayersColumns();
@@ -50,11 +54,23 @@ export function PlayersTableProvider({ children }: Props) {
     showContextMenu(event, <PlayerContextMenu players={table.getSelectedRows()} onCommentClick={showWidget} />);
   };
 
-  const onKeyDown = (event: KeyboardEvent) => {
-    switch (event.key) {
-      default:
-        onKeyDownCommentWidget(event);
+  const onKeyDown = (event: KeyboardEvent, table: TableInstance<PlayerTable>) => {
+    if (!isShortcutEvent(event, 'editTags')) {
+      onKeyDownCommentWidget(event);
+      return;
     }
+
+    const players = table.getSelectedRows();
+    if (players.length === 0) {
+      return;
+    }
+
+    showDialog(
+      <PlayersTagsDialog
+        steamIds={players.map((player) => player.steamId)}
+        defaultTagIds={players.flatMap((player) => player.tagIds)}
+      />,
+    );
   };
 
   const onSelectionChanged = (table: TableInstance<PlayerTable>) => {

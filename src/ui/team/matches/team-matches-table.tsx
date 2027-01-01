@@ -16,7 +16,7 @@ import { useTableCommentWidgetVisibility } from 'csdm/ui/components/table/use-ta
 import { isShortcutEvent } from 'csdm/ui/keyboard/keyboard-shortcut';
 import { useTeam } from '../use-team';
 import { useDialog } from 'csdm/ui/components/dialogs/use-dialog';
-import { DeleteMatchesDialog } from 'csdm/ui/components/dialogs/delete-matches-dialog';
+import { TeamDeleteMatchesDialog } from './team-delete-matches-dialog';
 import { RenameMatchDialog } from 'csdm/ui/matches/dialogs/rename-match-dialog';
 import { MatchesTagsDialog } from 'csdm/ui/matches/dialogs/tags-dialog';
 import { MatchesFocusContext } from 'csdm/ui/components/matches/matches-focus-context';
@@ -42,7 +42,7 @@ export function TeamMatchesTable() {
     hideWidget,
   } = useTableCommentWidgetVisibility();
 
-  const onRowDoubleClick = async (match: MatchTable) => {
+  const handleNavigateToMatch = async (match: MatchTable) => {
     await navigateToMatch(match.checksum, {
       state: {
         siblingChecksums: table.getRowIds(),
@@ -70,7 +70,7 @@ export function TeamMatchesTable() {
     switch (true) {
       case isShortcutEvent(event, 'delete'): {
         const checksums = table.getSelectedRows().map((match) => match.checksum);
-        showDialog(<DeleteMatchesDialog checksums={checksums} />);
+        showDialog(<TeamDeleteMatchesDialog checksums={checksums} />);
         break;
       }
       case isShortcutEvent(event, 'rename'):
@@ -93,7 +93,8 @@ export function TeamMatchesTable() {
     getRowId,
     onContextMenu,
     onSelectionChanged,
-    onRowDoubleClick,
+    onRowDoubleClick: handleNavigateToMatch,
+    onSelectWithKeyboard: handleNavigateToMatch,
     onKeyDown,
   });
 
