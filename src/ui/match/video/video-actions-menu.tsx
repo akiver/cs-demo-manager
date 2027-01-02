@@ -139,24 +139,22 @@ export function VideoActionsMenu() {
     await updateSettings(defaultSettings.video);
   };
 
+  const hasSequences = sequences.length > 0;
+
   return (
     <KebabMenu label={t`Video actions`}>
-      <KebabMenuItem onClick={onCopyClick}>
+      <KebabMenuItem onClick={onCopyClick} isDisabled={!hasSequences}>
         <Trans context="Button">Copy as JSON</Trans>
       </KebabMenuItem>
-      <KebabMenuItem onClick={onExportClick}>
+      <KebabMenuItem onClick={onExportClick} isDisabled={!hasSequences}>
         <Trans context="Button">Export as JSON</Trans>
       </KebabMenuItem>
-      {sequences.length > 0 && (
-        <KebabMenuItem onClick={onExportAsCliCommandClick}>
-          <Trans context="Button">Export as CLI command</Trans>
-        </KebabMenuItem>
-      )}
-      {sequences.length > 0 && (
-        <KebabMenuItem onClick={onDeleteSequencesClick}>
-          <Trans context="Button">Delete sequences</Trans>
-        </KebabMenuItem>
-      )}
+      <KebabMenuItem onClick={onExportAsCliCommandClick} isDisabled={!hasSequences}>
+        <Trans context="Button">Export as CLI command</Trans>
+      </KebabMenuItem>
+      <KebabMenuItem onClick={onDeleteSequencesClick} isDisabled={!hasSequences}>
+        <Trans context="Button">Delete sequences</Trans>
+      </KebabMenuItem>
       <KebabMenuItem onClick={onResetSettingsClick}>
         <Trans context="Button">Reset settings</Trans>
       </KebabMenuItem>
