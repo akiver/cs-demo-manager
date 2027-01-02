@@ -64,6 +64,8 @@ export function useChart({ option }: { option: ChartOption }) {
     const currentInstance = echarts.getInstanceByDom(domRef.current);
     if (currentInstance === undefined) {
       instanceRef.current = echarts.init(domRef.current, {
+        animationDuration: 500,
+        animationDurationUpdate: 300,
         pie: {
           animationDuration: 500,
           animationDurationUpdate: 300,
