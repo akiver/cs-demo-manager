@@ -6451,17 +6451,22 @@ msgid "Enabling TrueView may lead to lags in recordings!"
 msgstr "Enabling TrueView may lead to lags in recordings!"
 
 #: src/ui/match/video/video-actions-menu.tsx
-msgctxt "Toast"
-msgid "File created, click here to reveal it"
-msgstr "File created, click here to reveal it"
-
-#: src/ui/match/video/video-actions-menu.tsx
 msgid "The exported data is not valid JSON."
 msgstr "The exported data is not valid JSON."
 
 #: src/ui/match/video/video-actions-menu.tsx
 msgid "The file extension must be <0>.json</0>"
 msgstr "The file extension must be <0>.json</0>"
+
+#: src/ui/match/video/video-actions-menu.tsx
+msgctxt "Toast"
+msgid "File created, click here to reveal it"
+msgstr "File created, click here to reveal it"
+
+#: src/ui/match/video/video-actions-menu.tsx
+msgctxt "Toast"
+msgid "Command copied to clipboard, click here to reveal its config file"
+msgstr "Command copied to clipboard, click here to reveal its config file"
 
 #: src/ui/match/video/video-actions-menu.tsx
 msgid "Video actions"
@@ -6476,6 +6481,11 @@ msgstr "Copy as JSON"
 msgctxt "Button"
 msgid "Export as JSON"
 msgstr "Export as JSON"
+
+#: src/ui/match/video/video-actions-menu.tsx
+msgctxt "Button"
+msgid "Export as CLI command"
+msgstr "Export as CLI command"
 
 #: src/ui/match/video/video-actions-menu.tsx
 msgctxt "Button"

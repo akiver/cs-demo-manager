@@ -13,6 +13,7 @@ import { useDispatch } from 'csdm/ui/store/use-dispatch';
 import { deleteSequences } from './sequences/sequences-actions';
 import { ErrorCode } from 'csdm/common/error-code';
 import { isSuccessResult } from 'csdm/preload/preload-result';
+import { buildVideoCliCommand } from 'csdm/common/video/build-video-cli-command';
 
 function useGetVideoCommandConfig(): () => VideoCommandConfig {
   const sequences = useCurrentMatchSequences();
@@ -54,48 +55,76 @@ export function VideoActionsMenu() {
     await copyToClipboard(JSON.stringify(getVideoCommandConfig(), null, 2));
   };
 
-  const onExportClick = async () => {
+  const exportConfigFile = async (): Promise<string | undefined> => {
     const options: SaveDialogOptions = {
       defaultPath: 'video.json',
       filters: [{ name: 'JSON', extensions: ['json'] }],
     };
     const { canceled, filePath } = await window.csdm.showSaveDialog(options);
-    if (!canceled && filePath) {
-      const result = await window.csdm.writeJsonFile(filePath, JSON.stringify(getVideoCommandConfig(), null, 2));
-      if (isSuccessResult(result)) {
-        return showToast({
-          id: 'export-video-json-success',
-          content: <Trans context="Toast">File created, click here to reveal it</Trans>,
-          type: 'success',
-          onClick: () => {
-            window.csdm.browseToFile(filePath);
-          },
-        });
-      }
-
-      let message: ReactNode;
-      switch (result.error.code) {
-        case ErrorCode.InvalidJson:
-          message = <Trans>The exported data is not valid JSON.</Trans>;
-          break;
-        case ErrorCode.InvalidFileExtension:
-          message = (
-            <Trans>
-              The file extension must be <strong>.json</strong>
-            </Trans>
-          );
-          break;
-        default:
-          message = <Trans>An error occurred</Trans>;
-          break;
-      }
-
-      showToast({
-        id: 'export-video-json-error',
-        content: message,
-        type: 'error',
-      });
+    if (canceled || !filePath) {
+      return;
     }
+
+    const result = await window.csdm.writeJsonFile(filePath, JSON.stringify(getVideoCommandConfig(), null, 2));
+    if (isSuccessResult(result)) {
+      return filePath;
+    }
+
+    let message: ReactNode;
+    switch (result.error.code) {
+      case ErrorCode.InvalidJson:
+        message = <Trans>The exported data is not valid JSON.</Trans>;
+        break;
+      case ErrorCode.InvalidFileExtension:
+        message = (
+          <Trans>
+            The file extension must be <strong>.json</strong>
+          </Trans>
+        );
+        break;
+      default:
+        message = <Trans>An error occurred</Trans>;
+        break;
+    }
+
+    showToast({
+      id: 'export-video-json-error',
+      content: message,
+      type: 'error',
+    });
+  };
+
+  const onExportClick = async () => {
+    const filePath = await exportConfigFile();
+    if (!filePath) {
+      return;
+    }
+
+    showToast({
+      id: 'export-video-json-success',
+      content: <Trans context="Toast">File created, click here to reveal it</Trans>,
+      type: 'success',
+      onClick: () => {
+        window.csdm.browseToFile(filePath);
+      },
+    });
+  };
+
+  const onExportAsCliCommandClick = async () => {
+    const filePath = await exportConfigFile();
+    if (!filePath) {
+      return;
+    }
+
+    await navigator.clipboard.writeText(buildVideoCliCommand(filePath, window.csdm.isWindows));
+    showToast({
+      id: 'export-video-cli-command-success',
+      content: <Trans context="Toast">Command copied to clipboard, click here to reveal its config file</Trans>,
+      type: 'success',
+      onClick: () => {
+        window.csdm.browseToFile(filePath);
+      },
+    });
   };
 
   const onDeleteSequencesClick = () => {
@@ -118,6 +147,11 @@ export function VideoActionsMenu() {
       <KebabMenuItem onClick={onExportClick}>
         <Trans context="Button">Export as JSON</Trans>
       </KebabMenuItem>
+      {sequences.length > 0 && (
+        <KebabMenuItem onClick={onExportAsCliCommandClick}>
+          <Trans context="Button">Export as CLI command</Trans>
+        </KebabMenuItem>
+      )}
       {sequences.length > 0 && (
         <KebabMenuItem onClick={onDeleteSequencesClick}>
           <Trans context="Button">Delete sequences</Trans>
