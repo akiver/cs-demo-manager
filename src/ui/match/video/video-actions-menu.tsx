@@ -33,6 +33,7 @@ function useGetVideoCommandConfig(): () => VideoCommandConfig {
       keepRawFilesOnGameError: settings.keepRawFilesOnGameError,
       trueView: settings.trueView,
       concatenateSequences: settings.concatenateSequences,
+      outputFileName: settings.outputFileName,
       ffmpegSettings: settings.ffmpegSettings,
       sequences,
     };
