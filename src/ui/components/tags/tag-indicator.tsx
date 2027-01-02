@@ -2,13 +2,13 @@ import React from 'react';
 import { Tooltip } from '../tooltip';
 import type { Tag } from 'csdm/common/types/tag';
 
-type CircleProps = {
+type TagCircleProps = {
   ref?: React.Ref<HTMLDivElement>;
   color: string;
   top?: number;
 };
 
-function Circle({ ref, color, top }: CircleProps) {
+export function TagCircle({ ref, color, top }: TagCircleProps) {
   return (
     <div
       ref={ref}
@@ -24,13 +24,12 @@ function Circle({ ref, color, top }: CircleProps) {
 
 type Props = {
   tag: Tag;
-  top?: number;
 };
 
-export function TagIndicator({ tag, top }: Props) {
+export function TagIndicator({ tag }: Props) {
   return (
     <Tooltip content={tag.name} key={tag.id} renderInPortal={true}>
-      <Circle color={tag.color} top={top} />
+      <TagCircle color={tag.color} />
     </Tooltip>
   );
 }
