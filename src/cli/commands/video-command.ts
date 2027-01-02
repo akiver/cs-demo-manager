@@ -36,6 +36,7 @@ import { getErrorCodeMessage } from 'csdm/cli/get-error-code-message';
 import { output, type TableCell } from 'csdm/cli/output';
 import { formatDate, formatDuration } from 'csdm/cli/format';
 import type { CommandOptions } from 'csdm/cli/parse-command-args';
+import { stripJsonComments } from 'csdm/cli/strip-json-comments';
 
 export type VideoCommandConfig = {
   demoPath: string;
@@ -714,13 +715,7 @@ export class VideoCommand extends Command {
     if (configFilePath) {
       try {
         const json = await fs.readFile(configFilePath, { encoding: 'utf8' });
-        const matchHashComment = new RegExp(/(#.*)/, 'gi');
-        // Remove comments (//, /* */ and #) from JSONC file
-        const commentFreeJson = json
-          .replace(matchHashComment, '')
-          .replace(/\/\/.*|\/\*[\s\S]*?\*\//g, '')
-          .trim();
-        this.config = JSON.parse(commentFreeJson) as VideoCommandConfig;
+        this.config = JSON.parse(stripJsonComments(json)) as VideoCommandConfig;
 
         const { demoPath } = this.config;
         if (typeof demoPath !== 'string' || !demoPath.endsWith('.dem')) {
